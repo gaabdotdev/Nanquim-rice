@@ -1,0 +1,15 @@
+[Unit]
+Description=RICE — observador de eventos do desktop
+Documentation=file://%h/Documentos/gitHub/RICE/docs/AUTOMATION.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/Documentos/gitHub/RICE/rice events watch
+Restart=on-failure
+RestartSec=5
+# O serviço não é habilitado automaticamente.
+
+[Install]
+WantedBy=graphical-session.target

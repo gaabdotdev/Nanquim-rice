@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rice://schemas/cli-envelope.json",
+  "title": "Envelope JSON do CLI, compatível com a v0.1",
+  "type": "object",
+  "required": [
+    "ok",
+    "command",
+    "exit_code"
+  ],
+  "properties": {
+    "ok": {
+      "type": "boolean"
+    },
+    "command": {
+      "type": "string"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data": {}
+  }
+}

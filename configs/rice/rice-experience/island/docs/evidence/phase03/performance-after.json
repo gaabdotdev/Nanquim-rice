@@ -1,0 +1,88 @@
+[
+  {
+    "label": "IDLE em repouso",
+    "seconds": 10.0,
+    "state": "IDLE",
+    "quickshell_cpu_percent": 0.3,
+    "quickshell_rss_mib": 231.0,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "EXPANDED, tab Início",
+    "seconds": 10.0,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 0.2,
+    "quickshell_rss_mib": 231.0,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "EXPANDED, tab Mídia",
+    "seconds": 10.0,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 0.4,
+    "quickshell_rss_mib": 230.9,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "EXPANDED, tab Sistema",
+    "seconds": 10.0,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 0.3,
+    "quickshell_rss_mib": 230.9,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "EXPANDED, tab Atividade",
+    "seconds": 10.0,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 0.3,
+    "quickshell_rss_mib": 230.9,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "troca de tabs consecutivas",
+    "seconds": 8.38,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 3.82,
+    "quickshell_rss_mib": 230.9,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "cem eventos de volume",
+    "seconds": 4.04,
+    "state": "COMPACT",
+    "quickshell_cpu_percent": 7.18,
+    "quickshell_rss_mib": 231.0,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "duzentas atualizações de progresso com painel aberto",
+    "seconds": 8.21,
+    "state": "EXPANDED",
+    "quickshell_cpu_percent": 7.06,
+    "quickshell_rss_mib": 231.0,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 46.8
+  },
+  {
+    "label": "tempo de resposta do comando de troca de tab",
+    "samples": 20,
+    "median_ms": 40.6,
+    "max_ms": 42.0
+  },
+  {
+    "label": "quadros durante troca de tab e recolhimento",
+    "frames": 162,
+    "median_frame_ms": 13.36,
+    "p95_frame_ms": 13.92,
+    "max_frame_ms": 14.16,
+    "frames_over_20ms": 0
+  }
+]

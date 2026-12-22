@@ -1,0 +1,6 @@
+# Managed by gaab-homelab — console + X11/Wayland keyboard
+XKBMODEL="pc105"
+XKBLAYOUT="br"
+XKBVARIANT="abnt2"
+XKBOPTIONS=""
+BACKSPACE="guess"

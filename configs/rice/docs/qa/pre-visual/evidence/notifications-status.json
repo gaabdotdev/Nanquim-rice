@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "command": "notifications status",
+  "exit_code": 0,
+  "message": "Estado das notificações.",
+  "data": {
+    "daemon_registered": true,
+    "daemon": {
+      "registered": true,
+      "pid": "1355582",
+      "comm": "mako",
+      "commandline": "/home/gaab/.local/bin/mako",
+      "unit": "user@1000.service"
+    },
+    "mako_installed": true,
+    "makoctl_installed": true,
+    "package_mako_notifier": false,
+    "notify_send": true,
+    "modes": [
+      "default"
+    ],
+    "do_not_disturb": false,
+    "alternatives_installed": {
+      "dunst": false,
+      "swaync": false
+    }
+  }
+}

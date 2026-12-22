@@ -1,0 +1,5 @@
+config/local.yaml
+state/
+*.gaab-bak.*
+.DS_Store
+*.log

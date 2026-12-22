@@ -1,0 +1,332 @@
+[
+  {
+    "status": "PASS",
+    "command": [
+      "health"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.477,
+    "query": "system",
+    "type_problems": [],
+    "fields": [
+      "battery",
+      "cpu",
+      "gpu",
+      "memory",
+      "storage",
+      "temperatures"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "network",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.193,
+    "query": "network",
+    "type_problems": [],
+    "fields": [
+      "connectivity",
+      "default_route",
+      "devices",
+      "dns",
+      "networkmanager_service",
+      "state",
+      "wifi",
+      "wifi_hw",
+      "wwan",
+      "wwan_hw"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "media",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.177,
+    "query": "media",
+    "type_problems": [],
+    "fields": [
+      "album",
+      "album_artist",
+      "artist",
+      "artists",
+      "artwork",
+      "bus_name",
+      "can_control",
+      "can_go_next",
+      "can_go_previous",
+      "can_seek",
+      "duration_ms",
+      "identity",
+      "player",
+      "position_ms",
+      "status",
+      "track",
+      "track_id",
+      "track_number",
+      "url",
+      "volume"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "workspace",
+      "list"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.148,
+    "query": "workspaces",
+    "type_problems": [],
+    "fields": [
+      "active",
+      "workspaces"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "workspace",
+      "monitors"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.147,
+    "query": "monitors",
+    "type_problems": [],
+    "items": 1
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "hyprland",
+      "windows"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": "2 janela(s).",
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.145,
+    "query": "windows",
+    "type_problems": [],
+    "items": 2
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "notifications",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": "Estado das notificações.",
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.174,
+    "query": "notifications",
+    "type_problems": [],
+    "fields": [
+      "alternatives_installed",
+      "daemon",
+      "daemon_registered",
+      "do_not_disturb",
+      "mako_installed",
+      "makoctl_installed",
+      "modes",
+      "notify_send",
+      "package_mako_notifier"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "services",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.272,
+    "query": "services",
+    "type_problems": [],
+    "fields": [
+      "dbus_session",
+      "lock",
+      "polkit_agents",
+      "user_services"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "modules",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": "14 módulo(s).",
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.168,
+    "query": "modules",
+    "type_problems": [],
+    "items": 14
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "terminal",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": "rice-terminal terminou com código 0",
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.16,
+    "query": "terminal",
+    "type_problems": [],
+    "fields": [
+      "command",
+      "exit_code",
+      "stderr",
+      "stdout"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "audio",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.181,
+    "query": "audio",
+    "type_problems": [],
+    "fields": [
+      "default_sink",
+      "default_source",
+      "server_name",
+      "services",
+      "sinks",
+      "sources"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "events",
+      "status"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": "Estado do sistema de eventos.",
+    "missing_envelope_fields": [],
+    "elapsed_s": 0.15,
+    "query": "events",
+    "type_problems": [],
+    "fields": [
+      "events_file",
+      "pid",
+      "running",
+      "socket",
+      "socket_mode",
+      "socket_present",
+      "stored_events"
+    ]
+  },
+  {
+    "status": "PASS",
+    "command": [
+      "network",
+      "ping",
+      "192.168.1.1",
+      "--count",
+      "2"
+    ],
+    "process_exit_code": 0,
+    "exit_code": 0,
+    "ok": true,
+    "message": null,
+    "missing_envelope_fields": [],
+    "elapsed_s": 1.178,
+    "query": "latency",
+    "latency_ms": 0.618,
+    "fields": [
+      "exit_code",
+      "jitter_ms",
+      "loss_percent",
+      "reachable",
+      "received",
+      "rtt_avg_ms",
+      "rtt_max_ms",
+      "rtt_min_ms",
+      "target",
+      "transmitted"
+    ]
+  },
+  {
+    "query": "stored-events",
+    "status": "PASS",
+    "count": 10,
+    "names": [
+      "window.focus.changed",
+      "window.opened",
+      "workspace.changed"
+    ],
+    "invalid": 0,
+    "events_file_mode": null
+  },
+  {
+    "query": "event-socket",
+    "socket": "/run/user/1000/rice/events.sock",
+    "status": "NOT_AVAILABLE",
+    "attempts": [
+      {
+        "attempt": 1,
+        "status": "NOT_AVAILABLE",
+        "error": "FileNotFoundError"
+      },
+      {
+        "attempt": 2,
+        "status": "NOT_AVAILABLE",
+        "error": "FileNotFoundError"
+      }
+    ],
+    "received": 0,
+    "names": [],
+    "invalid": 0
+  }
+]

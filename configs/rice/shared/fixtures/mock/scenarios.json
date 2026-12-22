@@ -1,0 +1,311 @@
+{
+  "schema_version": "1",
+  "description": "Cenários simulados do modo mock. Os dados seguem os campos retornados pelos módulos da v0.1.",
+  "domains": {
+    "network": {
+      "default": "wifi-connected",
+      "scenarios": {
+        "wifi-connected": {
+          "state": "connected",
+          "connectivity": "full",
+          "wifi_hw": "enabled",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [
+            {"device": "wlan0", "type": "wifi", "state": "connected", "connection": "Casa"},
+            {"device": "enp8s0", "type": "ethernet", "state": "unavailable", "connection": ""}
+          ],
+          "default_route": {"gateway": "192.168.1.1", "device": "wlan0", "metric": 600},
+          "dns": ["192.168.1.1"],
+          "wifi_status": {"ssid": "Casa", "signal": 78, "security": "WPA2", "frequency_mhz": 5180, "rate_mbps": 433},
+          "dns_result": {"name": "debian.org", "resolved": true, "addresses": ["203.0.113.10"]},
+          "latency_ms": 18.4,
+          "benchmark": {"kind": "internet", "download_mbps": 182.5, "upload_mbps": 91.2, "latency_ms": 18.4}
+        },
+        "wifi-disconnected": {
+          "state": "disconnected",
+          "connectivity": "none",
+          "wifi_hw": "enabled",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [
+            {"device": "wlan0", "type": "wifi", "state": "disconnected", "connection": ""},
+            {"device": "enp8s0", "type": "ethernet", "state": "unavailable", "connection": ""}
+          ],
+          "default_route": null,
+          "dns": [],
+          "wifi_status": {"ssid": null, "signal": 0, "security": null, "frequency_mhz": null, "rate_mbps": null},
+          "dns_result": {"name": "debian.org", "resolved": false, "addresses": []},
+          "latency_ms": null,
+          "benchmark": {"kind": "internet", "available": false, "reason": "sem conexão"}
+        },
+        "ethernet": {
+          "state": "connected",
+          "connectivity": "full",
+          "wifi_hw": "missing",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [
+            {"device": "enp8s0", "type": "ethernet", "state": "connected", "connection": "Wired connection 1"}
+          ],
+          "default_route": {"gateway": "192.168.1.1", "device": "enp8s0", "metric": 100},
+          "dns": ["192.168.1.1"],
+          "wifi_status": {"ssid": null, "signal": null},
+          "dns_result": {"name": "debian.org", "resolved": true, "addresses": ["203.0.113.10"]},
+          "latency_ms": 3.1,
+          "benchmark": {"kind": "lan", "mbps": 941.0}
+        },
+        "signal-change": {
+          "state": "connected",
+          "connectivity": "full",
+          "wifi_hw": "enabled",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [{"device": "wlan0", "type": "wifi", "state": "connected", "connection": "Casa"}],
+          "default_route": {"gateway": "192.168.1.1", "device": "wlan0", "metric": 600},
+          "dns": ["192.168.1.1"],
+          "wifi_status": {"ssid": "Casa", "signal": 31, "security": "WPA2", "frequency_mhz": 2437, "rate_mbps": 72},
+          "dns_result": {"name": "debian.org", "resolved": true, "addresses": ["203.0.113.10"]},
+          "latency_ms": 64.0,
+          "benchmark": {"kind": "internet", "download_mbps": 24.8, "upload_mbps": 9.1, "latency_ms": 64.0}
+        },
+        "dns-failure": {
+          "state": "connected",
+          "connectivity": "limited",
+          "wifi_hw": "enabled",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [{"device": "wlan0", "type": "wifi", "state": "connected", "connection": "Casa"}],
+          "default_route": {"gateway": "192.168.1.1", "device": "wlan0", "metric": 600},
+          "dns": [],
+          "wifi_status": {"ssid": "Casa", "signal": 70, "security": "WPA2", "frequency_mhz": 5180, "rate_mbps": 433},
+          "dns_result": {"name": "debian.org", "resolved": false, "addresses": [], "error": "falha na resolução DNS"},
+          "latency_ms": 21.0,
+          "benchmark": {"kind": "internet", "available": false, "reason": "falha DNS"}
+        },
+        "high-latency": {
+          "state": "connected",
+          "connectivity": "full",
+          "wifi_hw": "enabled",
+          "wifi": "enabled",
+          "wwan_hw": "missing",
+          "wwan": "enabled",
+          "networkmanager_service": "active",
+          "devices": [{"device": "wlan0", "type": "wifi", "state": "connected", "connection": "Casa"}],
+          "default_route": {"gateway": "192.168.1.1", "device": "wlan0", "metric": 600},
+          "dns": ["192.168.1.1"],
+          "wifi_status": {"ssid": "Casa", "signal": 55, "security": "WPA2", "frequency_mhz": 2437, "rate_mbps": 144},
+          "dns_result": {"name": "debian.org", "resolved": true, "addresses": ["203.0.113.10"]},
+          "latency_ms": 240.7,
+          "benchmark": {"kind": "internet", "download_mbps": 12.3, "upload_mbps": 3.4, "latency_ms": 240.7}
+        }
+      }
+    },
+    "media": {
+      "default": "playing",
+      "scenarios": {
+        "playing": {
+          "player": "spotify",
+          "bus_name": "org.mpris.MediaPlayer2.spotify",
+          "identity": "Spotify",
+          "status": "Playing",
+          "track": "Bar da Esquina",
+          "artist": "Banda Passarela",
+          "artists": ["Banda Passarela"],
+          "album": "Ame Quem Te Ama",
+          "album_artist": "Banda Passarela",
+          "duration_ms": 213000,
+          "position_ms": 42000,
+          "track_id": "/org/mpris/MediaPlayer2/Track/mock1",
+          "url": null,
+          "volume": 0.8,
+          "can_control": true,
+          "can_seek": true,
+          "can_go_next": true,
+          "can_go_previous": true,
+          "track_number": 3,
+          "artwork": {"available": true, "local_path": "shared/fixtures/mock/artwork.svg", "cached": true, "format": "svg", "width": 300, "height": 300},
+          "lyrics": {"provider": "lrclib", "found": true, "synced": false, "plain": "[letra simulada]\nPrimeira linha da letra simulada\nSegunda linha da letra simulada"},
+          "playlist": [
+            {"track": "Bar da Esquina", "artist": "Banda Passarela", "album": "Ame Quem Te Ama", "duration_ms": 213000},
+            {"track": "N: Rei de Unova", "artist": "Chrono Rapper", "album": "N: Rei de Unova", "duration_ms": 228110}
+          ]
+        },
+        "paused": {
+          "player": "spotify",
+          "bus_name": "org.mpris.MediaPlayer2.spotify",
+          "identity": "Spotify",
+          "status": "Paused",
+          "track": "Bar da Esquina",
+          "artist": "Banda Passarela",
+          "artists": ["Banda Passarela"],
+          "album": "Ame Quem Te Ama",
+          "duration_ms": 213000,
+          "position_ms": 80000,
+          "volume": 0.8,
+          "can_control": true,
+          "can_seek": true,
+          "can_go_next": true,
+          "can_go_previous": true,
+          "artwork": {"available": true, "local_path": "shared/fixtures/mock/artwork.svg", "cached": true, "format": "svg", "width": 300, "height": 300},
+          "lyrics": {"provider": "lrclib", "found": true, "plain": "[letra simulada]\nPrimeira linha da letra simulada"}
+        },
+        "track-changed": {
+          "player": "spotify",
+          "bus_name": "org.mpris.MediaPlayer2.spotify",
+          "identity": "Spotify",
+          "status": "Playing",
+          "track": "N: Rei de Unova",
+          "artist": "Chrono Rapper",
+          "artists": ["Chrono Rapper"],
+          "album": "N: Rei de Unova",
+          "duration_ms": 228110,
+          "position_ms": 1500,
+          "volume": 0.8,
+          "can_control": true,
+          "can_seek": true,
+          "can_go_next": true,
+          "can_go_previous": true,
+          "artwork": {"available": true, "local_path": "shared/fixtures/mock/artwork.svg", "cached": true, "format": "svg", "width": 300, "height": 300},
+          "lyrics": {"provider": "lrclib", "found": true, "plain": "[letra simulada da segunda faixa]"}
+        },
+        "disconnected": {
+          "players": [],
+          "status": "stopped",
+          "available": false
+        }
+      }
+    },
+    "system": {
+      "default": "normal",
+      "scenarios": {
+        "normal": {
+          "cpu": {"model": "AMD Ryzen 5 5500", "vendor": "AuthenticAMD", "cores": 6, "threads": 12, "usage_percent": 7.4,
+                  "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 44.1, "critical_celsius": null}]},
+          "gpu": [{"card": "card0", "vendor": "AMD", "driver": "amdgpu", "description": "AMD Radeon RX 7600", "usage_percent": 4,
+                   "memory": {"vram_total_mib": 8176, "vram_used_mib": 812},
+                   "temperatures": [{"label": "edge", "celsius": 35.0}]}],
+          "memory": {"total_mib": 31988, "used_mib": 10340, "available_mib": 21648, "used_percent": 32.3,
+                     "swap_total_mib": 11809, "swap_used_mib": 0},
+          "storage": {"filesystems": [{"mountpoint": "/", "size_gib": 219.0, "used_gib": 96.4, "used_percent": 46.0}]},
+          "battery": {"present": true, "percentage": 82, "state": "discharging", "time_to_empty_minutes": 310},
+          "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 44.1}, {"chip": "amdgpu", "label": "edge", "celsius": 35.0}]
+        },
+        "battery-low": {
+          "cpu": {"model": "AMD Ryzen 5 5500", "cores": 6, "threads": 12, "usage_percent": 12.0,
+                  "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 48.0}]},
+          "gpu": [{"card": "card0", "vendor": "AMD", "usage_percent": 6, "temperatures": [{"label": "edge", "celsius": 37.0}]}],
+          "memory": {"total_mib": 31988, "used_mib": 12100, "available_mib": 19888, "used_percent": 37.8},
+          "storage": {"filesystems": [{"mountpoint": "/", "size_gib": 219.0, "used_gib": 96.4, "used_percent": 46.0}]},
+          "battery": {"present": true, "percentage": 9, "state": "discharging", "time_to_empty_minutes": 22},
+          "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 48.0}]
+        },
+        "high-temperature": {
+          "cpu": {"model": "AMD Ryzen 5 5500", "cores": 6, "threads": 12, "usage_percent": 96.5,
+                  "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 89.5}]},
+          "gpu": [{"card": "card0", "vendor": "AMD", "usage_percent": 98, "temperatures": [{"label": "edge", "celsius": 84.0}]}],
+          "memory": {"total_mib": 31988, "used_mib": 24000, "available_mib": 7988, "used_percent": 75.0},
+          "storage": {"filesystems": [{"mountpoint": "/", "size_gib": 219.0, "used_gib": 201.0, "used_percent": 91.8}]},
+          "battery": {"present": true, "percentage": 54, "state": "charging"},
+          "temperatures": [{"chip": "k10temp", "label": "Tctl", "celsius": 89.5}, {"chip": "amdgpu", "label": "edge", "celsius": 84.0}]
+        }
+      }
+    },
+    "desktop": {
+      "default": "workspace-1",
+      "scenarios": {
+        "workspace-1": {
+          "workspaces": {"active": "1", "workspaces": [
+            {"id": 1, "name": "1", "monitor": "HDMI-A-1", "windows": 2},
+            {"id": 2, "name": "2", "monitor": "HDMI-A-1", "windows": 1},
+            {"id": 3, "name": "3", "monitor": "HDMI-A-1", "windows": 0}
+          ]},
+          "monitors": [{"name": "HDMI-A-1", "description": "LG Electronics LG FULL HD", "width": 1920, "height": 1080,
+                        "refresh_rate": 74.973, "scale": 1.0, "disabled": false, "available_modes": ["1920x1080@74.97Hz"]}],
+          "windows": [
+            {"address": "0xmock0001", "class": "kitty", "title": "rice — development", "workspace": "1", "floating": false, "monitor": 0, "focused": true},
+            {"address": "0xmock0002", "class": "firefox", "title": "Documentação", "workspace": "1", "floating": false, "monitor": 0, "focused": false},
+            {"address": "0xmock0003", "class": "spotify", "title": "Spotify", "workspace": "2", "floating": false, "monitor": 0, "focused": false}
+          ]
+        },
+        "focus-changed": {
+          "workspaces": {"active": "2", "workspaces": [
+            {"id": 1, "name": "1", "monitor": "HDMI-A-1", "windows": 2},
+            {"id": 2, "name": "2", "monitor": "HDMI-A-1", "windows": 1},
+            {"id": 3, "name": "3", "monitor": "HDMI-A-1", "windows": 0}
+          ]},
+          "monitors": [{"name": "HDMI-A-1", "description": "LG Electronics LG FULL HD", "width": 1920, "height": 1080,
+                        "refresh_rate": 74.973, "scale": 1.0, "disabled": false, "available_modes": ["1920x1080@74.97Hz"]}],
+          "windows": [
+            {"address": "0xmock0001", "class": "kitty", "title": "rice — development", "workspace": "1", "floating": false, "monitor": 0, "focused": false},
+            {"address": "0xmock0002", "class": "firefox", "title": "Documentação", "workspace": "1", "floating": false, "monitor": 0, "focused": false},
+            {"address": "0xmock0003", "class": "spotify", "title": "Spotify", "workspace": "2", "floating": false, "monitor": 0, "focused": true}
+          ]
+        }
+      }
+    },
+    "services": {
+      "default": "active",
+      "scenarios": {
+        "active": {
+          "user_services": {"pipewire.service": "active", "wireplumber.service": "active", "xdg-desktop-portal.service": "active",
+                            "rice-events.service": "active", "rice-daemon.service": "active"},
+          "dbus_session": true,
+          "polkit_agents": ["497233 /usr/libexec/hyprpolkitagent"]
+        },
+        "stopped": {
+          "user_services": {"pipewire.service": "active", "wireplumber.service": "active", "xdg-desktop-portal.service": "active",
+                            "rice-events.service": "inactive", "rice-daemon.service": "inactive"},
+          "dbus_session": true,
+          "polkit_agents": ["497233 /usr/libexec/hyprpolkitagent"]
+        },
+        "failed": {
+          "user_services": {"pipewire.service": "active", "wireplumber.service": "failed", "xdg-desktop-portal.service": "active",
+                            "rice-events.service": "failed", "rice-daemon.service": "active"},
+          "dbus_session": true,
+          "polkit_agents": []
+        },
+        "restarting": {
+          "user_services": {"pipewire.service": "active", "wireplumber.service": "activating", "xdg-desktop-portal.service": "active",
+                            "rice-events.service": "activating", "rice-daemon.service": "active"},
+          "dbus_session": true,
+          "polkit_agents": ["497233 /usr/libexec/hyprpolkitagent"]
+        }
+      }
+    },
+    "power": {
+      "default": "balanced",
+      "scenarios": {
+        "balanced": {"strategy": "power-profiles-daemon", "active_profile": "balanced",
+                     "available_profiles": [{"name": "power-saver", "active": false}, {"name": "balanced", "active": true}, {"name": "performance", "active": false}],
+                     "power": {"battery_present": true}},
+        "battery-saver": {"strategy": "power-profiles-daemon", "active_profile": "power-saver",
+                          "available_profiles": [{"name": "power-saver", "active": true}, {"name": "balanced", "active": false}, {"name": "performance", "active": false}],
+                          "power": {"battery_present": true}}
+      }
+    }
+  },
+  "events": {
+    "network.connected": {"domain": "network", "scenario": "wifi-connected", "source": "networkmanager", "payload": {"connection": "Casa", "device": "wlan0"}},
+    "network.disconnected": {"domain": "network", "scenario": "wifi-disconnected", "source": "networkmanager", "payload": {"device": "wlan0"}},
+    "network.signal.changed": {"domain": "network", "scenario": "signal-change", "source": "networkmanager", "payload": {"ssid": "Casa", "signal": 31}},
+    "media.track.changed": {"domain": "media", "scenario": "track-changed", "source": "mpris", "payload": {"player": "spotify", "track": "N: Rei de Unova", "artist": "Chrono Rapper"}},
+    "media.playback.paused": {"domain": "media", "scenario": "paused", "source": "mpris", "payload": {"player": "spotify"}},
+    "media.playback.started": {"domain": "media", "scenario": "playing", "source": "mpris", "payload": {"player": "spotify"}},
+    "media.player.disappeared": {"domain": "media", "scenario": "disconnected", "source": "mpris", "payload": {"player": "spotify"}},
+    "battery.low": {"domain": "system", "scenario": "battery-low", "source": "upower", "payload": {"percentage": 9}},
+    "system.service.failed": {"domain": "services", "scenario": "failed", "source": "systemd", "payload": {"unit": "wireplumber.service"}},
+    "window.focus.changed": {"domain": "desktop", "scenario": "focus-changed", "source": "hyprland", "payload": {"class": "spotify", "title": "Spotify"}},
+    "workspace.changed": {"domain": "desktop", "scenario": "focus-changed", "source": "hyprland", "payload": {"name": "2"}}
+  }
+}

@@ -1,0 +1,25 @@
+# Template de configuração do mise para um projeto.
+# Copie para a raiz do projeto como mise.toml somente quando quiser.
+# Este template não é aplicado automaticamente a projetos existentes.
+#
+# Ajuste as versões conforme o projeto. Versões já definidas em
+# .tool-versions, .nvmrc, .python-version ou mise.toml continuam sendo
+# a referência do projeto.
+
+[tools]
+# node = "22"
+# python = "3.13"
+# go = "1.24"
+# rust = "stable"
+
+[env]
+# Variáveis locais do projeto, sem credenciais.
+# APP_ENV = "development"
+
+[tasks.check]
+description = "Executa as verificações do projeto"
+run = "echo 'Defina aqui o comando de verificação do projeto'"
+
+[tasks.test]
+description = "Executa os testes do projeto"
+run = "echo 'Defina aqui o comando de testes do projeto'"

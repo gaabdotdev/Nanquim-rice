@@ -1,0 +1,24 @@
+# RICE — configuração global do mise.
+# Nenhuma versão de runtime é fixada aqui, para respeitar as definições
+# que cada projeto já possui e as versões instaladas no sistema.
+#
+# Templates de projeto: modules/terminal/templates/mise/
+
+[settings]
+# Não instala ferramentas automaticamente ao entrar em um projeto.
+auto_install = false
+disable_default_registry = false
+
+[settings.shims]
+# Configurações não confiáveis não carregam ferramentas pelos shims.
+untrusted_config = "error"
+
+[settings.status]
+# Mensagens de status discretas.
+missing_tools = "if_other_versions_installed"
+show_env = false
+show_tools = false
+
+[settings.task]
+# Tarefas de projetos desconhecidos continuam sujeitas à confiança do mise.
+output = "prefix"

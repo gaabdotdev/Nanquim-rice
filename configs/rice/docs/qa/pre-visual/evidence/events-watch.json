@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "command": "events watch --duration 10",
+  "exit_code": 0,
+  "message": "Observador de eventos encerrado.",
+  "data": {
+    "published": 4,
+    "duplicates": 0,
+    "dropped": 0,
+    "hyprland_connected": true,
+    "hyprland_error": null,
+    "dbus_sources": {
+      "mpris": "inscrito em NameOwnerChanged e PropertiesChanged",
+      "networkmanager": "inscrito em StateChanged e PropertiesChanged",
+      "upower": "inscrito em PropertiesChanged",
+      "power-profiles-daemon": "inscrito em PropertiesChanged de ActiveProfile",
+      "systemd": "inscrito em PropertiesChanged das unidades",
+      "notifications": "monitorando chamadas Notify",
+      "session": "inscrito em org.freedesktop.ScreenSaver.ActiveChanged"
+    },
+    "dbus_error": null,
+    "udev": "ativo"
+  }
+}

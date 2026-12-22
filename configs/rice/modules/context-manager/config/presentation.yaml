@@ -1,0 +1,10 @@
+name: presentation
+title: Presentation
+description: Apresentação. O perfil sugere o modo não perturbe, aplicado somente com --apply-settings.
+kitty_session: null
+applications: []
+workspaces: []
+tools: []
+optional_services: []
+do_not_disturb: true
+power_profile: null

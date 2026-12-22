@@ -1,0 +1,40 @@
+name: terminal
+version: 1.0.0
+description: Módulo de terminal baseado no Kitty, reaproveitado pelo RICE Core.
+entrypoint: python/commands.py
+cli:
+  names:
+    - terminal
+dependencies:
+  modules: []
+  commands:
+    - kitty
+packages:
+  required:
+    - kitty
+  optional: []
+deploy: []
+deploy_delegate:
+  install:
+    - ./install.sh
+    - --no-packages
+  dry_run:
+    - ./install.sh
+    - --dry-run
+    - --no-packages
+  uninstall:
+    - ./uninstall.sh
+services: []
+permissions:
+  - Controle remoto do Kitty somente por socket Unix em instâncias iniciadas explicitamente.
+optional_features:
+  - Painéis
+  - Sessões
+  - Acesso rápido
+tests:
+  - modules/terminal/scripts/validate-kitty.py
+installation_state: source
+notes: >
+  A instalação é feita pelo instalador existente do módulo. Ela aplica a
+  configuração funcional e a experiência visual Deep Atlantic, cujas fontes
+  ficam em modules/terminal/ e são ligadas aos destinos em ~/.config.

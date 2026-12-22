@@ -1,0 +1,30 @@
+name: media
+version: 1.0.0
+description: Controle de mídia por MPRIS, reprodução atual, capas, letras e integração opcional com o Spotify.
+entrypoint: python/commands.py
+cli:
+  names:
+    - media
+dependencies:
+  modules: []
+  commands:
+    - playerctl
+packages:
+  required:
+    - playerctl
+  optional: []
+deploy:
+  - source: config/media.yaml
+    destination: ${XDG_CONFIG_HOME}/rice/media.yaml
+    method: symlink
+services: []
+permissions:
+  - Leitura de metadados MPRIS no D-Bus da sessão.
+  - Consulta ao LRCLIB somente quando as letras são solicitadas.
+  - Tokens do Spotify armazenados no Secret Service, nunca no repositório.
+optional_features:
+  - Spotify Web API com OAuth e PKCE
+  - Letras pelo LRCLIB
+tests:
+  - tests/unit/test_media.py
+installation_state: source

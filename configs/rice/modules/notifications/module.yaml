@@ -1,0 +1,38 @@
+name: notifications
+version: 1.0.0
+description: Notificações da sessão Wayland pelo mako, com modo não perturbe.
+entrypoint: python/commands.py
+cli:
+  names:
+    - notifications
+dependencies:
+  modules: []
+  commands:
+    - notify-send
+packages:
+  required: []
+  optional:
+    - mako-notifier
+    - libnotify-bin
+deploy:
+  - source: config/mako/config
+    destination: ${XDG_CONFIG_HOME}/mako/config
+    method: symlink
+  - source: config/dbus-1/services/fr.emersion.mako.service
+    destination: ${XDG_DATA_HOME}/dbus-1/services/fr.emersion.mako.service
+    method: symlink
+services: []
+permissions:
+  - Controle do daemon de notificações da sessão do usuário.
+optional_features:
+  - Modo não perturbe
+  - Histórico de notificações do mako
+tests:
+  - tests/integration/test_live_readonly.py
+installation_state: source
+notes: >
+  O daemon escolhido é o mako, pacote Debian mako-notifier. Nesta máquina,
+  o pacote 1.10.0-1 foi extraído em ~/.local/opt/mako-notifier, sem alterar
+  o banco de pacotes do sistema. ~/.local/bin/mako e ~/.local/bin/makoctl
+  apontam para os executáveis extraídos. O arquivo de ativação do D-Bus
+  inicia esse mako quando uma aplicação solicita org.freedesktop.Notifications.

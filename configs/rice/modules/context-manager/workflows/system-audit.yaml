@@ -1,0 +1,27 @@
+name: system-audit
+version: 1
+description: Consulta o estado do RICE, os serviços, a configuração e o diagnóstico, e reúne o resultado.
+timeout: 300
+steps:
+  - id: state
+    operation: status
+    description: Consulta o estado geral do RICE.
+  - id: services
+    operation: services.status
+    description: Consulta os serviços da sessão.
+  - id: configuration
+    operation: config.validate
+    description: Valida manifestos e configuração do Hyprland.
+    depends_on: [state]
+  - id: diagnostics
+    operation: doctor
+    arguments:
+      only_problems: true
+    description: Executa o diagnóstico unificado.
+    depends_on: [services]
+    on_failure: continue
+  - id: security
+    operation: security.audit
+    description: Auditoria de segurança somente leitura.
+    depends_on: [state]
+    on_failure: continue

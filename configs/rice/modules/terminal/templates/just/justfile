@@ -1,0 +1,25 @@
+# Template de receitas do just para projetos de desenvolvimento.
+# Copie para a raiz de um projeto como justfile quando o projeto ainda
+# não tiver um executor de tarefas.
+#
+# Listar: just --list
+# Selecionar: jpick
+
+set shell := ["bash", "-cu"]
+
+# Lista as receitas disponíveis.
+default:
+    @just --list
+
+# Executa os testes do projeto.
+test:
+    @echo "Defina aqui o comando de testes do projeto"
+
+# Verifica a formatação e a análise estática.
+check:
+    @echo "Defina aqui o comando de verificação do projeto"
+
+# Observa os arquivos do projeto e executa os testes ao salvar.
+# O observador só inicia quando esta receita é executada.
+watch-test:
+    watchexec --restart --exts py,js,ts,rs,go,sh -- just test

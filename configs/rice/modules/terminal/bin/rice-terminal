@@ -1,0 +1,1445 @@
+#!/usr/bin/env bash
+# RICE — interface de comandos do módulo de terminal.
+#
+# Uso: rice-terminal COMANDO [argumentos]
+# Ajuda: rice-terminal help
+
+set -Eeuo pipefail
+
+resolve_root() {
+    if [[ -n "${RICE_TERMINAL_HOME:-}" && -d "${RICE_TERMINAL_HOME}" ]]; then
+        printf '%s\n' "$RICE_TERMINAL_HOME"
+        return
+    fi
+    local source="${BASH_SOURCE[0]}"
+    while [[ -L "$source" ]]; do
+        local dir
+        dir="$(cd -P -- "$(dirname -- "$source")" && pwd)"
+        source="$(readlink -- "$source")"
+        [[ "$source" == /* ]] || source="$dir/$source"
+    done
+    local here
+    here="$(cd -P -- "$(dirname -- "$source")" && pwd)"
+    if [[ -d "$here/../kitty/sessions" ]]; then
+        cd -P -- "$here/.." && pwd
+        return
+    fi
+    if [[ -d "$here/kitty/sessions" ]]; then
+        printf '%s\n' "$here"
+        return
+    fi
+    printf '%s\n' "${XDG_DATA_HOME:-$HOME/.local/share}/rice-terminal"
+}
+
+ROOT="$(resolve_root)"
+CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}/rice-terminal"
+RUNTIME_BASE="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+RUNTIME_DIR="$RUNTIME_BASE/rice-terminal"
+KITTY_CONFIG_DIR="$CONFIG_HOME/kitty"
+USER_KITTY_CONF="$KITTY_CONFIG_DIR/kitty.conf"
+MANAGED_DIR="$KITTY_CONFIG_DIR/rice"
+
+usage() {
+    cat <<'EOF'
+RICE — módulo de terminal baseado no Kitty
+
+Uso:
+  rice-terminal help
+  rice-terminal status
+  rice-terminal doctor
+  rice-terminal features
+  rice-terminal shortcuts [--pager]
+
+  rice-terminal panel list
+  rice-terminal panel cava|btop|monitor|shell [opções]
+  rice-terminal panel stop NOME|all
+  rice-terminal panel status
+
+  rice-terminal session list
+  rice-terminal session general|development|homelab|ai-lab|media [--directory CAMINHO] [--print]
+  rice-terminal session ARQUIVO.kitty-session [--directory CAMINHO]
+  rice-terminal session save ARQUIVO [--instance NOME]
+
+  rice-terminal quick-access [toggle|show|hide|status|stop]
+  rice-terminal quick-access run [--tab|--window] -- COMANDO [argumentos]
+
+  rice-terminal remote start [--instance NOME] [-- COMMAND ...]
+  rice-terminal remote stop [--instance NOME]
+  rice-terminal remote status
+  rice-terminal remote ls|windows|processes|text|title|tab|split|window|send|run|layout [opções]
+  rice-terminal remote call COMANDO [argumentos]
+
+  rice-terminal diff [--] [argumentos do git difftool]
+  rice-terminal diff files ARQUIVO_ESQUERDO ARQUIVO_DIREITO
+  rice-terminal choose [files|dirs|all] [--multi] [--directory CAMINHO]
+  rice-terminal open-file CAMINHO [LINHA]
+  rice-terminal image ARQUIVO...
+  rice-terminal image --check
+  rice-terminal kittens
+
+  rice-terminal benchmark [--shell|--plugins|--completion]
+  rice-terminal doctor --performance
+  rice-terminal palette [--list]
+  rice-terminal shader [list|cursor-trail]
+  rice-terminal recipes
+  rice-terminal experience [status|diff|verify|deploy|rollback] [--dry-run]
+
+Opções comuns dos painéis:
+  --edge top|bottom|left|right|center|none
+  --layer background|bottom|top|overlay
+  --lines N
+  --columns N
+  --focus on-demand|exclusive|not-allowed
+  --dry-run
+
+O controle remoto global do Kitty permanece desabilitado. Os comandos de
+automação usam instâncias iniciadas com o perfil socket-only e sockets Unix
+em $XDG_RUNTIME_DIR/rice-terminal.
+EOF
+}
+
+die() {
+    printf 'rice-terminal: %s\n' "$*" >&2
+    exit 1
+}
+
+warn() {
+    printf 'rice-terminal: aviso: %s\n' "$*" >&2
+}
+
+need() {
+    command -v "$1" >/dev/null 2>&1 || die "comando necessário não encontrado: $1"
+}
+
+kitty_version() {
+    kitty --version 2>/dev/null | awk '{print $2; exit}'
+}
+
+version_ge() {
+    # version_ge INSTALADA MINIMA
+    [[ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n 1)" == "$2" ]]
+}
+
+kitten_available() {
+    local name="$1"
+    case "$name" in
+        panel) kitty +kitten panel --help >/dev/null 2>&1 ;;
+        quick-access-terminal|choose-files|dnd)
+            kitten "$name" --help >/dev/null 2>&1
+            ;;
+        *)
+            kitten --help 2>/dev/null | awk -v n="$name" '$1 == n { found = 1 } END { exit !found }'
+            ;;
+    esac
+}
+
+session_dir() {
+    if [[ -d "$MANAGED_DIR/sessions" ]]; then
+        printf '%s\n' "$MANAGED_DIR/sessions"
+    else
+        printf '%s\n' "$ROOT/kitty/sessions"
+    fi
+}
+
+profile_file() {
+    if [[ -f "$MANAGED_DIR/profiles/remote-control.conf" ]]; then
+        printf '%s\n' "$MANAGED_DIR/profiles/remote-control.conf"
+    else
+        printf '%s\n' "$ROOT/kitty/profiles/remote-control.conf"
+    fi
+}
+
+ensure_runtime_dir() {
+    [[ -d "$RUNTIME_BASE" ]] || die "diretório de execução indisponível: $RUNTIME_BASE"
+    if [[ -L "$RUNTIME_DIR" ]]; then
+        die "o diretório de sockets é um link simbólico e não será usado: $RUNTIME_DIR"
+    fi
+    mkdir -p -- "$RUNTIME_DIR"
+    local owner
+    owner="$(stat -c '%u' -- "$RUNTIME_DIR")"
+    [[ "$owner" == "$(id -u)" ]] || die "o diretório de sockets pertence a outro usuário: $RUNTIME_DIR"
+    chmod 700 -- "$RUNTIME_DIR"
+}
+
+valid_instance_name() {
+    [[ "$1" =~ ^[A-Za-z0-9][A-Za-z0-9._-]{0,48}$ ]]
+}
+
+socket_for() {
+    local name="$1"
+    valid_instance_name "$name" || die "nome de instância inválido: $name"
+    if [[ "$name" == panel-* && -f "$STATE_HOME/panels/${name#panel-}.socket" ]]; then
+        local recorded
+        recorded="$(cat -- "$STATE_HOME/panels/${name#panel-}.socket")"
+        if [[ "$recorded" == "$RUNTIME_DIR"/panel-*.sock* ]]; then
+            printf '%s\n' "$recorded"
+            return
+        fi
+    fi
+    printf '%s/%s.sock\n' "$RUNTIME_DIR" "$name"
+}
+
+socket_alive() {
+    local socket="$1"
+    [[ -S "$socket" ]] || return 1
+    kitten @ --to "unix:$socket" ls >/dev/null 2>&1
+}
+
+socket_owner_ok() {
+    local socket="$1"
+    [[ -S "$socket" && ! -L "$socket" ]] || return 1
+    [[ "$(stat -c '%u' -- "$socket")" == "$(id -u)" ]]
+}
+
+clean_stale_socket() {
+    local socket="$1"
+    [[ -e "$socket" || -L "$socket" ]] || return 0
+    case "$socket" in
+        "$RUNTIME_DIR"/*.sock|"$RUNTIME_DIR"/*.sock-[0-9]*) ;;
+        *) die "recusa de remover socket fora de $RUNTIME_DIR: $socket" ;;
+    esac
+    if [[ "$socket" == */*/* && "${socket%/*}" != "$RUNTIME_DIR" ]]; then
+        die "recusa de remover socket fora de $RUNTIME_DIR: $socket"
+    fi
+    if [[ ! -S "$socket" || -L "$socket" ]]; then
+        die "o caminho existe e não é um socket Unix: $socket"
+    fi
+    socket_owner_ok "$socket" || die "o socket pertence a outro usuário: $socket"
+    if socket_alive "$socket"; then
+        return 1
+    fi
+    rm -f -- "$socket"
+    return 0
+}
+
+secure_socket() {
+    local socket="$1"
+    local attempt
+    for attempt in $(seq 1 50); do
+        if [[ -S "$socket" ]]; then
+            chmod 600 -- "$socket"
+            return 0
+        fi
+        sleep 0.1
+    done
+    return 1
+}
+
+reject_tcp() {
+    local arg
+    for arg in "$@"; do
+        case "$arg" in
+            tcp:*|*--to=tcp:*|*--listen-on=tcp:*)
+                die "endereços TCP não são permitidos pelo módulo. Use um socket Unix em $RUNTIME_DIR."
+                ;;
+        esac
+    done
+}
+
+pid_alive() {
+    local pid="$1"
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+    kill -0 "$pid" 2>/dev/null
+}
+
+pid_matches() {
+    local pid="$1"
+    local marker="$2"
+    pid_alive "$pid" || return 1
+    [[ -r "/proc/$pid/cmdline" ]] || return 1
+    tr '\0' ' ' <"/proc/$pid/cmdline" | grep -Fq -- "$marker"
+}
+
+kitty_config_args() {
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        printf '%s\0' --config "$USER_KITTY_CONF"
+    fi
+}
+
+# ---------------------------------------------------------------------------
+# Status e diagnóstico
+# ---------------------------------------------------------------------------
+
+cmd_features() {
+    local version
+    version="$(kitty_version)"
+    printf 'Kitty instalado: %s\n\n' "${version:-não encontrado}"
+    printf '%-26s %-12s %-12s %s\n' "RECURSO" "ESTADO" "DESDE" "INVOCAÇÃO OU ALTERNATIVA"
+
+    local row name since invocation
+    local rows=(
+        "@|presente|kitten @"
+        "hints|presente|kitten hints"
+        "icat|presente|kitten icat"
+        "diff|presente|kitten diff"
+        "unicode-input|presente|kitten unicode-input"
+        "ssh|presente|kitten ssh"
+        "panel|presente|kitty +kitten panel"
+        "quick-access-terminal|0.42.0|alternativa: rice-terminal quick-access"
+        "choose-files|0.45.0|alternativa: rice-terminal choose, com fzf"
+        "dnd|0.47.0|arrastar arquivos para a janela do Kitty já é aceito"
+    )
+    for row in "${rows[@]}"; do
+        IFS='|' read -r name since invocation <<<"$row"
+        if kitten_available "$name"; then
+            printf '%-26s %-12s %-12s %s\n' "$name" "disponível" "$since" "$invocation"
+        else
+            printf '%-26s %-12s %-12s %s\n' "$name" "indisponível" "$since" "$invocation"
+        fi
+    done
+
+    if [[ -n "$version" ]] && version_ge "$version" 0.46.0; then
+        printf '%-26s %-12s %-12s %s\n' "command palette" "disponível" "0.46.0" "ctrl+shift+f3"
+    else
+        printf '%-26s %-12s %-12s %s\n' "command palette" "indisponível" "0.46.0" "alternativa: rice-terminal shortcuts"
+    fi
+    if [[ -n "$version" ]] && version_ge "$version" 0.43.0; then
+        printf '%-26s %-12s %-12s %s\n' "save_as_session" "disponível" "0.43.0" "ação save_as_session"
+    else
+        printf '%-26s %-12s %-12s %s\n' "save_as_session" "indisponível" "0.43.0" "alternativa: rice-terminal session save"
+    fi
+    printf '%-26s %-12s %-12s %s\n' "startup sessions" "disponível" "presente" "kitty --session ARQUIVO"
+}
+
+cmd_status() {
+    printf 'Módulo: %s\n' "$ROOT"
+    printf 'Kitty: %s\n' "$(kitty --version 2>/dev/null || printf 'não encontrado')"
+    printf 'Shell de login: %s\n' "$(getent passwd "$(id -un)" | awk -F: '{print $7}')"
+    if [[ -f "$USER_KITTY_CONF" ]] && grep -Fq '# >>> rice-terminal >>>' "$USER_KITTY_CONF"; then
+        printf 'Bloco gerenciado em kitty.conf: presente\n'
+    else
+        printf 'Bloco gerenciado em kitty.conf: ausente\n'
+    fi
+    if [[ -f "$MANAGED_DIR/kitty.conf" ]]; then
+        printf 'Configuração gerenciada: %s\n' "$MANAGED_DIR/kitty.conf"
+    else
+        printf 'Configuração gerenciada: não instalada em %s\n' "$MANAGED_DIR"
+    fi
+    if command -v rice-terminal >/dev/null 2>&1; then
+        printf 'Comando rice-terminal no PATH: %s\n' "$(command -v rice-terminal)"
+    else
+        printf 'Comando rice-terminal no PATH: não encontrado\n'
+    fi
+
+    printf '\nSockets em %s:\n' "$RUNTIME_DIR"
+    local found=0 socket
+    if [[ -d "$RUNTIME_DIR" ]]; then
+        for socket in "$RUNTIME_DIR"/*.sock "$RUNTIME_DIR"/*.sock-[0-9]*; do
+            [[ -e "$socket" ]] || continue
+            found=1
+            if socket_alive "$socket"; then
+                printf '  ativo    %s  permissões %s\n' "$socket" "$(stat -c '%a' -- "$socket")"
+            else
+                printf '  obsoleto %s  permissões %s\n' "$socket" "$(stat -c '%a' -- "$socket")"
+            fi
+        done
+    fi
+    [[ "$found" -eq 1 ]] || printf '  nenhum\n'
+
+    printf '\nPainéis registrados:\n'
+    found=0
+    local pidfile pid name
+    if [[ -d "$STATE_HOME/panels" ]]; then
+        for pidfile in "$STATE_HOME/panels"/*.pid; do
+            [[ -f "$pidfile" ]] || continue
+            found=1
+            name="$(basename -- "$pidfile" .pid)"
+            pid="$(cat -- "$pidfile")"
+            if pid_matches "$pid" "rice-panel-$name"; then
+                printf '  %-10s em execução, PID %s\n' "$name" "$pid"
+            else
+                printf '  %-10s parado\n' "$name"
+            fi
+        done
+    fi
+    [[ "$found" -eq 1 ]] || printf '  nenhum\n'
+}
+
+cmd_doctor() {
+    local problems=0
+    check() {
+        local label="$1"
+        shift
+        if "$@" >/dev/null 2>&1; then
+            printf '  OK     %s\n' "$label"
+        else
+            printf '  FALHA  %s\n' "$label"
+            problems=$((problems + 1))
+        fi
+    }
+
+    printf 'Diagnóstico do módulo de terminal\n'
+    check "Kitty instalado" command -v kitty
+    check "kitten instalado" command -v kitten
+    check "painel nativo: kitty +kitten panel" kitty +kitten panel --help
+    check "sessões do módulo presentes" test -f "$(session_dir)/development.conf"
+    check "perfil de controle remoto presente" test -f "$(profile_file)"
+    check "diretório de execução do usuário" test -d "$RUNTIME_BASE"
+    if [[ -d "$RUNTIME_BASE" ]]; then
+        local mode
+        mode="$(stat -c '%a' -- "$RUNTIME_BASE")"
+        if [[ "$mode" == "700" ]]; then
+            printf '  OK     %s tem permissão 700\n' "$RUNTIME_BASE"
+        else
+            printf '  AVISO  %s tem permissão %s\n' "$RUNTIME_BASE" "$mode"
+        fi
+    fi
+    if [[ -d "$RUNTIME_DIR" ]]; then
+        mode="$(stat -c '%a' -- "$RUNTIME_DIR")"
+        if [[ "$mode" == "700" ]]; then
+            printf '  OK     %s tem permissão 700\n' "$RUNTIME_DIR"
+        else
+            printf '  FALHA  %s tem permissão %s; esperado 700\n' "$RUNTIME_DIR" "$mode"
+            problems=$((problems + 1))
+        fi
+        local socket
+        for socket in "$RUNTIME_DIR"/*.sock "$RUNTIME_DIR"/*.sock-[0-9]*; do
+            [[ -S "$socket" ]] || continue
+            mode="$(stat -c '%a' -- "$socket")"
+            if [[ "$mode" == "600" ]]; then
+                printf '  OK     socket %s tem permissão 600\n' "$(basename -- "$socket")"
+            else
+                printf '  FALHA  socket %s tem permissão %s; esperado 600\n' "$(basename -- "$socket")" "$mode"
+                problems=$((problems + 1))
+            fi
+        done
+    fi
+
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        if kitty +runpy "
+import contextlib, io, sys
+from kitty.config import load_config
+err = io.StringIO()
+with contextlib.redirect_stderr(err), contextlib.redirect_stdout(io.StringIO()):
+    load_config(sys.argv[1])
+text = err.getvalue()
+bad = [line for line in text.splitlines() if 'Could not find included' in line or 'Ignoring unknown' in line or 'Ignoring invalid' in line]
+if bad:
+    print('\n'.join(bad))
+    raise SystemExit(1)
+" "$USER_KITTY_CONF" >/dev/null 2>&1; then
+            printf '  OK     configuração ativa do Kitty carregada sem avisos: %s\n' "$USER_KITTY_CONF"
+        else
+            printf '  FALHA  configuração ativa do Kitty produziu avisos: %s\n' "$USER_KITTY_CONF"
+            problems=$((problems + 1))
+        fi
+    fi
+
+    printf '\nFerramentas:\n'
+    local tool
+    for tool in fastfetch btop eza batcat fzf zoxide rg fdfind tree tldr jq yq cava cmatrix; do
+        if command -v "$tool" >/dev/null 2>&1; then
+            printf '  OK     %s\n' "$tool"
+        else
+            printf '  AVISO  %s não encontrado\n' "$tool"
+        fi
+    done
+    if [[ -x /usr/games/cbonsai ]] || command -v cbonsai >/dev/null 2>&1; then
+        printf '  OK     cbonsai\n'
+    else
+        printf '  AVISO  cbonsai não encontrado\n'
+    fi
+
+    printf '\nRecursos dependentes de versão:\n'
+    cmd_features | sed -n '3,40p' | sed 's/^/  /'
+
+    if [[ "$problems" -gt 0 ]]; then
+        printf '\nDiagnóstico concluído com %s falha(s).\n' "$problems"
+        return 1
+    fi
+    printf '\nDiagnóstico concluído sem falhas.\n'
+}
+
+cmd_shortcuts() {
+    local pager=0
+    [[ "${1:-}" == "--pager" ]] && pager=1
+    local output
+    output="$(cat <<'EOF'
+Atalhos do Kitty usados pelo módulo RICE
+kitty_mod = ctrl+shift
+
+Splits
+  ctrl+alt+enter          dividir verticalmente
+  ctrl+alt+shift+enter    dividir horizontalmente
+  ctrl+alt+setas          focar o split vizinho
+  ctrl+alt+shift+setas    mover o split em foco
+
+Hints
+  ctrl+shift+e            abrir uma URL
+  ctrl+shift+p > f        inserir um caminho no prompt
+  ctrl+shift+p > shift+f  abrir um caminho com o programa padrão
+  ctrl+shift+p > c        copiar um caminho
+  ctrl+shift+p > e        abrir um caminho no editor
+  ctrl+shift+p > n        abrir um caminho com número de linha
+  ctrl+shift+p > shift+n  abrir um caminho com número de linha no editor
+  ctrl+shift+p > l        inserir uma linha
+  ctrl+shift+p > w        inserir uma palavra
+  ctrl+shift+p > y        abrir um hyperlink
+
+Outros
+  ctrl+shift+u            entrada de caracteres Unicode
+  ctrl+shift+escape       shell de comandos do Kitty
+  ctrl+shift+f3           lista de atalhos do módulo
+  ctrl+shift+t            nova aba
+  ctrl+shift+enter        nova janela
+
+Shell
+  rice-terminal choose files --multi
+  rice-terminal choose dirs
+  rice-terminal diff
+  kitten diff ARQUIVO_A ARQUIVO_B
+  kitten icat IMAGEM
+  kitten ssh USUARIO@HOST
+
+A paleta nativa de comandos existe a partir do Kitty 0.46.0.
+EOF
+)"
+    if [[ "$pager" -eq 1 && -t 1 ]]; then
+        printf '%s\n' "$output" | "${PAGER:-less}"
+    else
+        printf '%s\n' "$output"
+    fi
+}
+
+cmd_kittens() {
+    cmd_features
+}
+
+# ---------------------------------------------------------------------------
+# Painéis
+# ---------------------------------------------------------------------------
+
+panel_program() {
+    case "$1" in
+        cava)
+            command -v cava >/dev/null 2>&1 || die "cava não está instalado."
+            printf '%s\0' cava
+            ;;
+        btop)
+            command -v btop >/dev/null 2>&1 || die "btop não está instalado."
+            printf '%s\0' btop
+            ;;
+        monitor)
+            printf '%s\0' "$ROOT/scripts/utilities/system-monitor.sh"
+            ;;
+        shell)
+            printf '%s\0' "${SHELL:-/bin/sh}"
+            ;;
+        *) die "painel desconhecido: $1. Use cava, btop, monitor ou shell." ;;
+    esac
+}
+
+panel_defaults() {
+    case "$1" in
+        cava) printf 'bottom 8 0 on-demand' ;;
+        btop) printf 'right 0 70 on-demand' ;;
+        monitor) printf 'top 6 0 not-allowed' ;;
+        shell) printf 'none 24 90 on-demand' ;;
+    esac
+}
+
+cmd_panel() {
+    local action="${1:-list}"
+    [[ $# -gt 0 ]] && shift
+    case "$action" in
+        list)
+            printf 'Painéis disponíveis:\n'
+            printf '  cava     visualizador de áudio, borda inferior\n'
+            printf '  btop     monitor de recursos, borda direita\n'
+            printf '  monitor  monitor simples do sistema, borda superior\n'
+            printf '  shell    shell auxiliar, painel sem ancoragem em borda\n'
+            printf '\nNenhum painel é iniciado automaticamente.\n'
+            return
+            ;;
+        status)
+            cmd_status | sed -n '/Painéis registrados/,$p'
+            return
+            ;;
+        stop)
+            panel_stop "${1:-}"
+            return
+            ;;
+        cava|btop|monitor|shell) ;;
+        *) die "painel desconhecido: $action. Use list, status, stop, cava, btop, monitor ou shell." ;;
+    esac
+
+    need kitty
+    kitten_available panel || die "o painel do Kitty não está disponível nesta versão."
+
+    local name="$action"
+    local edge lines columns focus layer="" dry=0
+    read -r edge lines columns focus <<<"$(panel_defaults "$name")"
+
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --edge) [[ $# -ge 2 ]] || die "--edge exige um valor."; edge="$2"; shift ;;
+            --layer) [[ $# -ge 2 ]] || die "--layer exige um valor."; layer="$2"; shift ;;
+            --lines) [[ $# -ge 2 ]] || die "--lines exige um valor."; lines="$2"; shift ;;
+            --columns) [[ $# -ge 2 ]] || die "--columns exige um valor."; columns="$2"; shift ;;
+            --focus) [[ $# -ge 2 ]] || die "--focus exige um valor."; focus="$2"; shift ;;
+            --dry-run) dry=1 ;;
+            *) die "opção desconhecida para panel: $1" ;;
+        esac
+        shift
+    done
+
+    case "$edge" in top|bottom|left|right|center|none|background) ;; *) die "borda inválida: $edge" ;; esac
+    case "$focus" in on-demand|exclusive|not-allowed) ;; *) die "política de foco inválida: $focus" ;; esac
+    if [[ -n "$layer" ]]; then
+        case "$layer" in background|bottom|top|overlay) ;; *) die "camada inválida: $layer" ;; esac
+    fi
+    [[ "$lines" =~ ^[0-9]+$ ]] || die "--lines exige um número."
+    [[ "$columns" =~ ^[0-9]+$ ]] || die "--columns exige um número."
+
+    local class="rice-panel-$name"
+    local pidfile="$STATE_HOME/panels/$name.pid"
+    if [[ "$dry" -eq 0 && -f "$pidfile" ]] && pid_matches "$(cat -- "$pidfile")" "$class"; then
+        printf 'O painel %s já está em execução, PID %s.\n' "$name" "$(cat -- "$pidfile")"
+        return 0
+    fi
+
+    local -a cmd=(kitty +kitten panel --class "$class" --name "$class" --edge "$edge" --focus-policy "$focus")
+    [[ "$lines" != 0 ]] && cmd+=(--lines "$lines")
+    [[ "$columns" != 0 ]] && cmd+=(--columns "$columns")
+    [[ -n "$layer" ]] && cmd+=(--layer "$layer")
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        cmd+=(--config "$USER_KITTY_CONF")
+    fi
+    # Controle remoto do painel somente por socket Unix, restrito ao usuário.
+    # O perfil não é carregado pela configuração global.
+    local panel_socket="$RUNTIME_DIR/panel-$name.sock"
+    cmd+=(--config "$(profile_file)")
+    cmd+=(--override allow_remote_control=socket-only)
+    cmd+=(--override "listen_on=unix:$panel_socket")
+    local -a program=()
+    mapfile -d '' -t program < <(panel_program "$name")
+    cmd+=("${program[@]}")
+
+    if [[ "$dry" -eq 1 ]]; then
+        printf 'Comando:'
+        printf ' %q' "${cmd[@]}"
+        printf '\n'
+        printf 'Socket previsto: %s\n' "$panel_socket"
+        return 0
+    fi
+
+    ensure_runtime_dir
+    clean_stale_socket "$panel_socket" || true
+    mkdir -p -- "$STATE_HOME/panels"
+    setsid -f "${cmd[@]}" >/dev/null 2>&1
+    local attempt pid=""
+    for attempt in $(seq 1 30); do
+        pid="$(pgrep -u "$(id -u)" -f -- "--class $class" | head -n 1 || true)"
+        [[ -n "$pid" ]] && break
+        sleep 0.1
+    done
+    if [[ -z "$pid" ]]; then
+        die "não foi possível confirmar a inicialização do painel $name."
+    fi
+    printf '%s\n' "$pid" >"$pidfile"
+    local actual_socket=""
+    local candidate
+    for attempt in $(seq 1 30); do
+        for candidate in "$panel_socket" "$panel_socket"-*; do
+            if [[ -S "$candidate" ]]; then
+                actual_socket="$candidate"
+                break
+            fi
+        done
+        [[ -n "$actual_socket" ]] && break
+        sleep 0.1
+    done
+    if [[ -n "$actual_socket" ]]; then
+        chmod 600 -- "$actual_socket"
+        printf '%s\n' "$actual_socket" >"$STATE_HOME/panels/$name.socket"
+        printf 'Painel %s iniciado, PID %s. Socket: %s, permissões %s\n' "$name" "$pid" "$actual_socket" "$(stat -c '%a' -- "$actual_socket")"
+    else
+        printf 'Painel %s iniciado, PID %s. O socket de controle remoto não foi criado.\n' "$name" "$pid"
+    fi
+}
+
+panel_stop() {
+    local name="$1"
+    [[ -n "$name" ]] || die "informe o painel a encerrar: cava, btop, monitor, shell ou all."
+    local names=()
+    if [[ "$name" == all ]]; then
+        names=(cava btop monitor shell)
+    else
+        case "$name" in cava|btop|monitor|shell) names=("$name") ;; *) die "painel desconhecido: $name" ;; esac
+    fi
+    local item pidfile pid
+    for item in "${names[@]}"; do
+        pidfile="$STATE_HOME/panels/$item.pid"
+        if [[ ! -f "$pidfile" ]]; then
+            printf 'Painel %s: nenhum registro.\n' "$item"
+            continue
+        fi
+        pid="$(cat -- "$pidfile")"
+        if pid_matches "$pid" "rice-panel-$item"; then
+            kill "$pid"
+            printf 'Painel %s encerrado, PID %s.\n' "$item" "$pid"
+        else
+            printf 'Painel %s: o processo registrado não está mais em execução.\n' "$item"
+        fi
+        rm -f -- "$pidfile"
+        local socket_record="$STATE_HOME/panels/$item.socket"
+        if [[ -f "$socket_record" ]]; then
+            local recorded_socket
+            recorded_socket="$(cat -- "$socket_record")"
+            sleep 0.2
+            if [[ "$recorded_socket" == "$RUNTIME_DIR"/panel-*.sock* ]]; then
+                clean_stale_socket "$recorded_socket" || true
+            fi
+            rm -f -- "$socket_record"
+        fi
+    done
+}
+
+# ---------------------------------------------------------------------------
+# Sessões
+# ---------------------------------------------------------------------------
+
+cmd_session() {
+    local name="${1:-list}"
+    [[ $# -gt 0 ]] && shift
+    local dir
+    dir="$(session_dir)"
+
+    case "$name" in
+        list)
+            printf 'Sessões em %s:\n' "$dir"
+            local file
+            for file in "$dir"/*.conf "$dir"/*.kitty-session; do
+                [[ -f "$file" ]] || continue
+                printf '  %s\n' "$(basename -- "$file" | sed 's/\.conf$//; s/\.kitty-session$//')"
+            done
+            return
+            ;;
+        save)
+            session_save "$@"
+            return
+            ;;
+    esac
+
+    local directory="" print_only=0
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --directory) [[ $# -ge 2 ]] || die "--directory exige um caminho."; directory="$2"; shift ;;
+            --print) print_only=1 ;;
+            *) die "opção desconhecida para session: $1" ;;
+        esac
+        shift
+    done
+
+    local file=""
+    if [[ -f "$dir/$name.conf" ]]; then
+        file="$dir/$name.conf"
+    elif [[ -f "$name" ]]; then
+        file="$name"
+    elif [[ -f "$dir/$name" ]]; then
+        file="$dir/$name"
+    else
+        die "sessão não encontrada: $name. Use rice-terminal session list."
+    fi
+
+    local -a cmd=(kitty)
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        cmd+=(--config "$USER_KITTY_CONF")
+    fi
+    if [[ -n "$directory" ]]; then
+        [[ -d "$directory" ]] || die "diretório inexistente: $directory"
+        cmd+=(--directory "$directory")
+    fi
+    cmd+=(--session "$file")
+
+    if [[ "$print_only" -eq 1 ]]; then
+        printf 'Comando:'
+        printf ' %q' "${cmd[@]}"
+        printf '\n'
+        return
+    fi
+    need kitty
+    setsid -f "${cmd[@]}" >/dev/null 2>&1
+    printf 'Sessão iniciada: %s\n' "$file"
+}
+
+session_save() {
+    local output="${1:-}"
+    [[ -n "$output" ]] || die "uso: rice-terminal session save ARQUIVO [--instance NOME]"
+    shift
+    local instance="automation"
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --instance) [[ $# -ge 2 ]] || die "--instance exige um nome."; instance="$2"; shift ;;
+            *) die "opção desconhecida: $1" ;;
+        esac
+        shift
+    done
+    [[ -e "$output" ]] && die "o arquivo já existe e não será sobrescrito: $output"
+    local socket
+    socket="$(socket_for "$instance")"
+    socket_alive "$socket" || die "a instância $instance não está acessível em $socket. Inicie com: rice-terminal remote start --instance $instance"
+    need python3
+    kitten @ --to "unix:$socket" ls | python3 "$ROOT/scripts/utilities/session-from-ls.py" >"$output"
+    printf 'Sessão salva em %s\n' "$output"
+}
+
+# ---------------------------------------------------------------------------
+# Terminal de acesso rápido
+# ---------------------------------------------------------------------------
+
+QA_CLASS="rice-quick-access"
+QA_WORKSPACE="rice-quick-access"
+
+qa_socket() {
+    printf '%s/quick-access.sock\n' "$RUNTIME_DIR"
+}
+
+qa_window_json() {
+    command -v hyprctl >/dev/null 2>&1 || return 1
+    hyprctl clients -j 2>/dev/null | python3 -c '
+import json, sys
+target = sys.argv[1]
+for c in json.load(sys.stdin):
+    if c.get("class") == target or c.get("initialClass") == target:
+        print(json.dumps({"address": c.get("address"), "workspace": c.get("workspace", {}).get("name", ""), "pid": c.get("pid")}))
+        break
+' "$QA_CLASS"
+}
+
+qa_move() {
+    local address="$1"
+    local workspace="$2"
+    hyprctl dispatch "hl.dsp.window.move({ workspace = \"$workspace\", window = \"address:$address\", follow = false })" >/dev/null
+}
+
+qa_start() {
+    ensure_runtime_dir
+    local socket
+    socket="$(qa_socket)"
+    if socket_alive "$socket"; then
+        return 0
+    fi
+    clean_stale_socket "$socket" || true
+    local profile
+    profile="$(profile_file)"
+    local -a cmd=(kitty --class "$QA_CLASS" --name "$QA_CLASS" --title "RICE acesso rápido" --single-instance --instance-group "$QA_CLASS")
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        cmd+=(--config "$USER_KITTY_CONF")
+    fi
+    cmd+=(--config "$profile" --override "allow_remote_control=socket-only" --listen-on "unix:$socket")
+    if [[ -f "$MANAGED_DIR/../quick-access-terminal.conf" ]]; then
+        :
+    fi
+    setsid -f "${cmd[@]}" >/dev/null 2>&1
+    secure_socket "$socket" || die "o terminal de acesso rápido não criou o socket $socket."
+    local attempt info
+    for attempt in $(seq 1 40); do
+        info="$(qa_window_json || true)"
+        [[ -n "$info" ]] && break
+        sleep 0.1
+    done
+}
+
+cmd_quick_access() {
+    local action="${1:-toggle}"
+    [[ $# -gt 0 ]] && shift
+
+    if kitten_available quick-access-terminal && [[ "$action" != run && "$action" != status && "$action" != stop ]]; then
+        local conf="$KITTY_CONFIG_DIR/quick-access-terminal.conf"
+        if [[ "$action" == toggle || "$action" == show || "$action" == hide ]]; then
+            exec kitten quick-access-terminal
+        fi
+    fi
+
+    case "$action" in
+        toggle|show|hide)
+            need kitty
+            command -v hyprctl >/dev/null 2>&1 || die "hyprctl não está disponível. A alternativa de acesso rápido usa o Hyprland para ocultar e exibir a janela."
+            local info address workspace
+            info="$(qa_window_json || true)"
+            if [[ -z "$info" ]]; then
+                if [[ "$action" == hide ]]; then
+                    printf 'O terminal de acesso rápido não está aberto.\n'
+                    return 0
+                fi
+                qa_start
+                info="$(qa_window_json || true)"
+                [[ -n "$info" ]] || die "a janela do terminal de acesso rápido não foi encontrada."
+                printf 'Terminal de acesso rápido iniciado.\n'
+                return 0
+            fi
+            address="$(printf '%s' "$info" | python3 -c 'import json,sys; print(json.load(sys.stdin)["address"])')"
+            workspace="$(printf '%s' "$info" | python3 -c 'import json,sys; print(json.load(sys.stdin)["workspace"])')"
+            local hidden=0
+            [[ "$workspace" == special:* ]] && hidden=1
+            case "$action" in
+                show)
+                    if [[ "$hidden" -eq 1 ]]; then
+                        local current
+                        current="$(hyprctl activeworkspace -j | python3 -c 'import json,sys; print(json.load(sys.stdin)["name"])')"
+                        qa_move "$address" "$current"
+                        hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" >/dev/null || true
+                    fi
+                    printf 'Terminal de acesso rápido visível.\n'
+                    ;;
+                hide)
+                    if [[ "$hidden" -eq 0 ]]; then
+                        qa_move "$address" "special:$QA_WORKSPACE"
+                    fi
+                    printf 'Terminal de acesso rápido oculto.\n'
+                    ;;
+                toggle)
+                    if [[ "$hidden" -eq 1 ]]; then
+                        local current
+                        current="$(hyprctl activeworkspace -j | python3 -c 'import json,sys; print(json.load(sys.stdin)["name"])')"
+                        qa_move "$address" "$current"
+                        hyprctl dispatch "hl.dsp.focus({ window = \"address:$address\" })" >/dev/null || true
+                        printf 'Terminal de acesso rápido visível.\n'
+                    else
+                        qa_move "$address" "special:$QA_WORKSPACE"
+                        printf 'Terminal de acesso rápido oculto.\n'
+                    fi
+                    ;;
+            esac
+            ;;
+        status)
+            local info
+            info="$(qa_window_json || true)"
+            if [[ -z "$info" ]]; then
+                printf 'Terminal de acesso rápido: fechado.\n'
+            else
+                printf 'Terminal de acesso rápido: %s\n' "$info"
+            fi
+            local socket
+            socket="$(qa_socket)"
+            if socket_alive "$socket"; then
+                printf 'Socket: %s, permissões %s\n' "$socket" "$(stat -c '%a' -- "$socket")"
+            fi
+            ;;
+        stop)
+            local socket
+            socket="$(qa_socket)"
+            if socket_alive "$socket"; then
+                kitten @ --to "unix:$socket" close-window --match all >/dev/null 2>&1 || true
+            fi
+            local info pid
+            info="$(qa_window_json || true)"
+            if [[ -n "$info" ]]; then
+                pid="$(printf '%s' "$info" | python3 -c 'import json,sys; print(json.load(sys.stdin)["pid"])')"
+                if pid_matches "$pid" "$QA_CLASS"; then
+                    kill "$pid" 2>/dev/null || true
+                fi
+            fi
+            sleep 0.3
+            clean_stale_socket "$socket" || true
+            printf 'Terminal de acesso rápido encerrado.\n'
+            ;;
+        run)
+            local where="tab"
+            while [[ $# -gt 0 ]]; do
+                case "$1" in
+                    --tab) where="tab"; shift ;;
+                    --window) where="window"; shift ;;
+                    --) shift; break ;;
+                    *) break ;;
+                esac
+            done
+            [[ $# -gt 0 ]] || die "uso: rice-terminal quick-access run [--tab|--window] -- COMANDO [argumentos]"
+            ensure_runtime_dir
+            local socket
+            socket="$(qa_socket)"
+            if ! socket_alive "$socket"; then
+                qa_start
+            fi
+            socket_alive "$socket" || die "o terminal de acesso rápido não está acessível."
+            kitten @ --to "unix:$socket" launch --type="$where" --hold -- "$@" >/dev/null
+            cmd_quick_access show
+            ;;
+        *) die "ação desconhecida para quick-access: $action" ;;
+    esac
+}
+
+# ---------------------------------------------------------------------------
+# Controle remoto
+# ---------------------------------------------------------------------------
+
+VISUAL_RC_COMMANDS=" set-colors set-background-opacity set-font-size set-spacing disable-ligatures set-background-image set-window-logo set-tab-color load-config "
+
+cmd_remote() {
+    local action="${1:-status}"
+    [[ $# -gt 0 ]] && shift
+    reject_tcp "$@"
+    local instance="automation"
+    local -a rest=()
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+            --instance)
+                [[ $# -ge 2 ]] || die "--instance exige um nome."
+                instance="$2"
+                shift 2
+                ;;
+            --instance=*)
+                instance="${1#--instance=}"
+                shift
+                ;;
+            *)
+                rest+=("$1")
+                shift
+                ;;
+        esac
+    done
+    set -- "${rest[@]+"${rest[@]}"}"
+    valid_instance_name "$instance" || die "nome de instância inválido: $instance"
+    local socket
+    socket="$(socket_for "$instance")"
+
+    case "$action" in
+        start)
+            remote_start "$instance" "$socket" "$@"
+            ;;
+        stop)
+            if socket_alive "$socket"; then
+                kitten @ --to "unix:$socket" close-window --match all >/dev/null 2>&1 || true
+                local attempt
+                for attempt in $(seq 1 30); do
+                    socket_alive "$socket" || break
+                    sleep 0.1
+                done
+            fi
+            clean_stale_socket "$socket" || true
+            rm -f -- "$STATE_HOME/remote/$instance.pid"
+            printf 'Instância %s encerrada.\n' "$instance"
+            ;;
+        status)
+            if [[ -d "$RUNTIME_DIR" ]]; then
+                local found=0 item
+                for item in "$RUNTIME_DIR"/*.sock "$RUNTIME_DIR"/*.sock-[0-9]*; do
+                    [[ -S "$item" ]] || continue
+                    found=1
+                    if socket_alive "$item"; then
+                        printf 'ativo     %s  %s\n' "$item" "$(stat -c '%a' -- "$item")"
+                    else
+                        printf 'obsoleto  %s  %s\n' "$item" "$(stat -c '%a' -- "$item")"
+                    fi
+                done
+                [[ "$found" -eq 1 ]] || printf 'Nenhum socket em %s.\n' "$RUNTIME_DIR"
+            else
+                printf 'Nenhum socket em %s.\n' "$RUNTIME_DIR"
+            fi
+            ;;
+        cleanup)
+            ensure_runtime_dir
+            local item
+            for item in "$RUNTIME_DIR"/*.sock "$RUNTIME_DIR"/*.sock-[0-9]*; do
+                [[ -S "$item" ]] || continue
+                if socket_alive "$item"; then
+                    printf 'mantido, em uso: %s\n' "$item"
+                elif clean_stale_socket "$item"; then
+                    printf 'removido, obsoleto: %s\n' "$item"
+                fi
+            done
+            ;;
+        ls|windows)
+            rc "$socket" ls "$@"
+            ;;
+        processes)
+            rc "$socket" ls | python3 -c '
+import json, sys
+for osw in json.load(sys.stdin):
+    for tab in osw.get("tabs", []):
+        for w in tab.get("windows", []):
+            procs = ", ".join(" ".join(p.get("cmdline", [])) for p in w.get("foreground_processes", []))
+            print("janela {}\tpid {}\t{}\t{}".format(w.get("id"), w.get("pid"), w.get("title"), procs))
+'
+            ;;
+        text)
+            rc "$socket" get-text "$@"
+            ;;
+        title|tab-title)
+            local -a title_options=()
+            local title=""
+            local have_title=0
+            while [[ $# -gt 0 ]]; do
+                case "$1" in
+                    --match-tab|-t)
+                        die "set-tab-title no Kitty 0.41.1 aceita --match, que seleciona a aba pela janela correspondente."
+                        ;;
+                    --match|-m)
+                        [[ $# -ge 2 ]] || die "$1 exige uma expressão."
+                        title_options+=("$1" "$2")
+                        shift 2
+                        ;;
+                    --match=*|--match-tab=*|--temporary)
+                        title_options+=("$1")
+                        shift
+                        ;;
+                    --)
+                        shift
+                        if [[ $# -gt 0 ]]; then
+                            title="$*"
+                            have_title=1
+                        fi
+                        break
+                        ;;
+                    *)
+                        if [[ "$have_title" -eq 0 ]]; then
+                            title="$1"
+                            have_title=1
+                        else
+                            title="$title $1"
+                        fi
+                        shift
+                        ;;
+                esac
+            done
+            [[ "$have_title" -eq 1 ]] || die "uso: rice-terminal remote $action TÍTULO [--match EXPRESSÃO]"
+            if [[ "$action" == title ]]; then
+                rc "$socket" set-window-title "${title_options[@]+"${title_options[@]}"}" -- "$title"
+            else
+                rc "$socket" set-tab-title "${title_options[@]+"${title_options[@]}"}" -- "$title"
+            fi
+            ;;
+        tab)
+            rc "$socket" launch --type=tab "$@"
+            ;;
+        window)
+            rc "$socket" launch --type=os-window "$@"
+            ;;
+        split)
+            local location="vsplit"
+            if [[ "${1:-}" == "--horizontal" ]]; then
+                location="hsplit"
+                shift
+            elif [[ "${1:-}" == "--vertical" ]]; then
+                shift
+            fi
+            rc "$socket" launch --type=window --location="$location" "$@"
+            ;;
+        send)
+            [[ $# -ge 1 ]] || die "uso: rice-terminal remote send TEXTO [--match EXPRESSÃO]"
+            rc "$socket" send-text "$@"
+            ;;
+        run)
+            [[ $# -ge 1 ]] || die "uso: rice-terminal remote run COMANDO [argumentos]"
+            rc "$socket" launch --type=tab --hold -- "$@"
+            ;;
+        layout)
+            [[ $# -ge 1 ]] || die "uso: rice-terminal remote layout NOME"
+            rc "$socket" goto-layout "$@"
+            ;;
+        session)
+            [[ $# -ge 1 ]] || die "uso: rice-terminal remote session NOME"
+            local file
+            file="$(session_dir)/$1.conf"
+            [[ -f "$file" || -f "$1" ]] || die "sessão não encontrada: $1"
+            [[ -f "$file" ]] || file="$1"
+            socket_alive "$socket" || die "instância indisponível em $socket. Inicie com: rice-terminal remote start"
+            local version
+            version="$(kitty_version)"
+            if [[ -n "$version" ]] && version_ge "$version" 0.43.0; then
+                rc "$socket" action goto_session "$file"
+            else
+                # A troca de sessão dentro de uma instância foi adicionada no
+                # Kitty 0.43.0. No 0.41.1, a sessão é aberta em um processo
+                # próprio com kitty --session.
+                warn "a ação goto_session existe a partir do Kitty 0.43.0; versão instalada: ${version:-desconhecida}. A sessão será aberta em uma nova janela do Kitty."
+                cmd_session "$1"
+            fi
+            ;;
+        call)
+            [[ $# -ge 1 ]] || die "uso: rice-terminal remote call COMANDO [argumentos]"
+            if [[ "$VISUAL_RC_COMMANDS" == *" $1 "* ]]; then
+                die "o comando $1 altera a aparência e não é oferecido por este módulo."
+            fi
+            rc "$socket" "$@"
+            ;;
+        *)
+            die "ação desconhecida para remote: $action"
+            ;;
+    esac
+}
+
+# O Kitty separa expressões de correspondência por espaços. Um valor com
+# espaços, como title:Split remoto, precisa ficar entre aspas:
+# title:"Split remoto". Esta função acrescenta essas aspas quando o valor
+# foi informado sem elas. Expressões que já contêm aspas são mantidas.
+normalize_match_expression() {
+    local expression="$1"
+    if [[ "$expression" == *'"'* || "$expression" != *[[:space:]]* ]]; then
+        printf '%s' "$expression"
+        return
+    fi
+
+    local -a tokens=()
+    read -r -a tokens <<<"$expression"
+    local -a output=()
+    local index=0 token next field query
+    local locations=' id title pid cwd cmdline num env var state neighbor recent index window_id window_title '
+
+    while [[ "$index" -lt "${#tokens[@]}" ]]; do
+        token="${tokens[$index]}"
+        if [[ "$token" == *:* ]]; then
+            field="${token%%:*}"
+            query="${token#*:}"
+            if [[ "$locations" == *" ${field,,} "* ]]; then
+                local consumed=0
+                while [[ $((index + 1)) -lt "${#tokens[@]}" ]]; do
+                    next="${tokens[$((index + 1))]}"
+                    case "${next,,}" in
+                        and|or|not|'('|')') break ;;
+                    esac
+                    [[ "$next" == *:* || "$next" == '('* || "$next" == *')' ]] && break
+                    query="$query $next"
+                    index=$((index + 1))
+                    consumed=1
+                done
+                if [[ "$consumed" -eq 1 ]]; then
+                    query="${query//\\/\\\\}"
+                    output+=("$field:\"$query\"")
+                else
+                    output+=("$token")
+                fi
+                index=$((index + 1))
+                continue
+            fi
+        fi
+        output+=("$token")
+        index=$((index + 1))
+    done
+
+    local joined=""
+    local item
+    for item in "${output[@]}"; do
+        joined+="${joined:+ }$item"
+    done
+    printf '%s' "$joined"
+}
+
+normalize_match_arguments() {
+    NORMALIZED_ARGS=()
+    local expect_match=0
+    local after_separator=0
+    local arg
+    for arg in "$@"; do
+        if [[ "$after_separator" -eq 1 ]]; then
+            NORMALIZED_ARGS+=("$arg")
+            continue
+        fi
+        if [[ "$expect_match" -eq 1 ]]; then
+            NORMALIZED_ARGS+=("$(normalize_match_expression "$arg")")
+            expect_match=0
+            continue
+        fi
+        case "$arg" in
+            --)
+                NORMALIZED_ARGS+=("$arg")
+                after_separator=1
+                ;;
+            --match|-m|--match-tab|-t)
+                NORMALIZED_ARGS+=("$arg")
+                expect_match=1
+                ;;
+            --match=*|--match-tab=*)
+                NORMALIZED_ARGS+=("${arg%%=*}=$(normalize_match_expression "${arg#*=}")")
+                ;;
+            *)
+                NORMALIZED_ARGS+=("$arg")
+                ;;
+        esac
+    done
+}
+
+rc() {
+    local socket="$1"
+    shift
+    [[ "$socket" == "$RUNTIME_DIR/"* ]] || die "socket fora do diretório permitido: $socket"
+    normalize_match_arguments "$@"
+    set -- "${NORMALIZED_ARGS[@]+"${NORMALIZED_ARGS[@]}"}"
+    if ! socket_alive "$socket"; then
+        if [[ -S "$socket" ]]; then
+            die "o socket $socket não responde. Remova sockets obsoletos com: rice-terminal remote cleanup"
+        fi
+        die "instância indisponível em $socket. Inicie com: rice-terminal remote start"
+    fi
+    socket_owner_ok "$socket" || die "o socket pertence a outro usuário: $socket"
+    kitten @ --to "unix:$socket" "$@"
+}
+
+remote_start() {
+    local instance="$1"
+    local socket="$2"
+    shift 2
+    need kitty
+    ensure_runtime_dir
+    if socket_alive "$socket"; then
+        printf 'A instância %s já está em execução: %s\n' "$instance" "$socket"
+        return 0
+    fi
+    clean_stale_socket "$socket" || true
+    if [[ "${1:-}" == "--" ]]; then
+        shift
+    fi
+    local -a cmd=(kitty --class "rice-remote-$instance" --title "RICE $instance")
+    if [[ -f "$USER_KITTY_CONF" ]]; then
+        cmd+=(--config "$USER_KITTY_CONF")
+    fi
+    cmd+=(--config "$(profile_file)" --override allow_remote_control=socket-only --listen-on "unix:$socket")
+    if [[ $# -gt 0 ]]; then
+        cmd+=("$@")
+    fi
+    setsid -f "${cmd[@]}" >/dev/null 2>&1
+    secure_socket "$socket" || die "a instância $instance não criou o socket $socket."
+    local attempt
+    for attempt in $(seq 1 50); do
+        socket_alive "$socket" && break
+        sleep 0.1
+    done
+    socket_alive "$socket" || die "a instância $instance não respondeu pelo socket $socket."
+    mkdir -p -- "$STATE_HOME/remote"
+    pgrep -u "$(id -u)" -f -- "rice-remote-$instance" | head -n 1 >"$STATE_HOME/remote/$instance.pid" || true
+    printf 'Instância %s iniciada. Socket: %s, permissões %s\n' "$instance" "$socket" "$(stat -c '%a' -- "$socket")"
+}
+
+# ---------------------------------------------------------------------------
+# Utilitários
+# ---------------------------------------------------------------------------
+
+cmd_diff() {
+    need kitten
+    if [[ "${1:-}" == "files" ]]; then
+        shift
+        [[ $# -eq 2 ]] || die "uso: rice-terminal diff files ARQUIVO_ESQUERDO ARQUIVO_DIREITO"
+        exec kitten diff "$1" "$2"
+    fi
+    need git
+    [[ "${1:-}" == "--" ]] && shift
+    # A ferramenta é definida apenas para esta execução. ~/.gitconfig não é alterado.
+    exec git \
+        -c diff.tool=rice-kitty \
+        -c difftool.prompt=false \
+        -c 'difftool.rice-kitty.cmd=kitten diff "$LOCAL" "$REMOTE"' \
+        difftool --no-symlinks --dir-diff "$@"
+}
+
+cmd_choose() {
+    if kitten_available choose-files; then
+        local mode="file"
+        case "${1:-files}" in
+            files) mode=file ;;
+            dirs) mode=dir ;;
+            all) mode=all ;;
+        esac
+        exec kitten choose-files --mode="$mode"
+    fi
+    exec "$ROOT/scripts/utilities/choose-files.sh" "$@"
+}
+
+cmd_open_file() {
+    [[ $# -ge 1 ]] || die "uso: rice-terminal open-file CAMINHO [LINHA]"
+    local path="$1"
+    local line="${2:-}"
+    # O hints com --type linenum pode entregar argumentos no formato chave=valor.
+    if [[ "$path" == path=* ]]; then path="${path#path=}"; fi
+    if [[ "$line" == line=* ]]; then line="${line#line=}"; fi
+    if [[ "$line" == +[0-9]* ]]; then line="${line#+}"; fi
+    if [[ "$path" == +[0-9]* && $# -ge 2 ]]; then
+        line="${path#+}"
+        path="$2"
+        if [[ "$path" == path=* ]]; then path="${path#path=}"; fi
+    fi
+    if [[ -z "$line" && $# -ge 2 && "$2" == path=* ]]; then
+        path="${2#path=}"
+    fi
+    for arg in "$@"; do
+        case "$arg" in
+            path=*) path="${arg#path=}" ;;
+            line=*) line="${arg#line=}" ;;
+        esac
+    done
+
+    local editor=""
+    if command -v nvim >/dev/null 2>&1; then
+        editor=nvim
+    elif [[ -n "${VISUAL:-}" ]]; then
+        editor="$VISUAL"
+    elif [[ -n "${EDITOR:-}" ]]; then
+        editor="$EDITOR"
+    elif command -v nano >/dev/null 2>&1; then
+        editor=nano
+    else
+        die "nenhum editor encontrado: nvim, \$VISUAL, \$EDITOR ou nano."
+    fi
+
+    if [[ -n "$line" && "$line" =~ ^[0-9]+$ ]]; then
+        case "$(basename -- "$editor")" in
+            nvim|vim|vi|nano) exec "$editor" "+$line" -- "$path" ;;
+            *) exec "$editor" "$path" ;;
+        esac
+    fi
+    exec "$editor" -- "$path"
+}
+
+cmd_image() {
+    need kitten
+    if [[ "${1:-}" == "--check" ]]; then
+        exec kitten icat --detect-support
+    fi
+    [[ $# -ge 1 ]] || die "uso: rice-terminal image ARQUIVO... ou rice-terminal image --check"
+    exec kitten icat "$@"
+}
+
+main() {
+    local command="${1:-help}"
+    [[ $# -gt 0 ]] && shift
+    case "$command" in
+        help|-h|--help) usage ;;
+        status) cmd_status "$@" ;;
+        doctor)
+            if [[ "${1:-}" == "--performance" ]]; then
+                shift
+                exec bash "$ROOT/scripts/benchmarks/benchmark.sh" --all "$@"
+            fi
+            cmd_doctor "$@"
+            ;;
+        benchmark) exec bash "$ROOT/scripts/benchmarks/benchmark.sh" "$@" ;;
+        palette) exec bash "$ROOT/scripts/pickers/command-palette.sh" "$@" ;;
+        shader) exec bash "$ROOT/scripts/utilities/shader.sh" "$@" ;;
+        recipes)
+            if command -v just >/dev/null 2>&1; then
+                exec just --justfile "$ROOT/justfile" --list
+            fi
+            die "just não está instalado."
+            ;;
+        experience)
+            local action="${1:-status}"
+            [[ $# -gt 0 ]] && shift
+            case "$action" in
+                status|verify) exec python3 "$ROOT/experience/deploy.py" --verify "$@" ;;
+                diff) exec python3 "$ROOT/experience/deploy.py" --diff "$@" ;;
+                deploy) exec python3 "$ROOT/experience/deploy.py" "$@" ;;
+                rollback|uninstall) exec python3 "$ROOT/experience/deploy.py" --rollback "$@" ;;
+                *) die "ação desconhecida para experience: $action" ;;
+            esac
+            ;;
+        features|kittens) cmd_features "$@" ;;
+        shortcuts) cmd_shortcuts "$@" ;;
+        panel) cmd_panel "$@" ;;
+        session) cmd_session "$@" ;;
+        quick-access) cmd_quick_access "$@" ;;
+        remote) cmd_remote "$@" ;;
+        diff) cmd_diff "$@" ;;
+        choose) cmd_choose "$@" ;;
+        open-file) cmd_open_file "$@" ;;
+        image) cmd_image "$@" ;;
+        *)
+            printf 'rice-terminal: comando desconhecido: %s\n\n' "$command" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+}
+
+main "$@"

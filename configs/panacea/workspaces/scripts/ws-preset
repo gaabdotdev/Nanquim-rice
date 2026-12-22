@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""ws-preset — Workspace Snapshots / Presets engine for Panacea (Hyprland).
+
+Stdlib-only CLI managing declarative workspace presets stored in
+~/.config/panacea/workspaces.json.
+
+Subcommands:
+  ws-preset list [--human]
+  ws-preset load <id> [--workspace N] [--dry-run]
+  ws-preset capture <workspace_id|active> <id> [label]
+  ws-preset delete <id>
+"""
+
+import argparse
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+
+DEFAULT_CONFIG = Path.home() / ".config" / "panacea" / "workspaces.json"
+
+TERMINAL_CLASSES = {
+    "kitty",
+    "alacritty",
+    "foot",
+    "wezterm",
+    "org.wezfurlong.wezterm",
+    "ghostty",
+    "com.mitchellh.ghostty",
+}
+
+KNOWN_CLASS_COMMANDS = {
+    "com.github.wwmm.easyeffects": "easyeffects",
+    "easyeffects": "easyeffects",
+    "spotify": "spotify",
+    "cursor": "cursor",
+    "code": "code",
+    "brave-browser": "brave-browser",
+    "firefox": "firefox",
+    "chromium": "chromium",
+    "discord": "discord",
+    "vesktop": "vesktop",
+    "obsidian": "obsidian",
+    "org.telegram.desktop": "telegram-desktop",
+    "thunar": "thunar",
+    "nautilus": "nautilus",
+}
+
+
+def load_config(path: Path) -> Dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            data = json.load(f)
+        if not isinstance(data, dict):
+            raise ValueError("workspaces.json root must be a JSON object")
+        return data
+    except Exception as exc:
+        print(f"ws-preset: failed to read {path}: {exc}", file=sys.stderr)
+        sys.exit(1)
+
+
+def save_config(path: Path, data: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(prefix=".workspaces.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        os.replace(tmp_name, path)
+    except Exception:
+        try:
+            os.unlink(tmp_name)
+        except OSError:
+            pass
+        raise
+
+
+def run_cmd(args: List[str], timeout: float = 5.0) -> Tuple[int, str, str]:
+    try:
+        proc = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
+        )
+        return proc.returncode, proc.stdout, proc.stderr
+    except FileNotFoundError:
+        return 127, "", f"command not found: {args[0]}"
+    except subprocess.TimeoutExpired:
+        return 124, "", f"command timed out: {' '.join(args)}"
+    except Exception as exc:
+        return 1, "", str(exc)
+
+
+def hypr_clients() -> List[Dict[str, Any]]:
+    rc, out, err = run_cmd(["hyprctl", "clients", "-j"])
+    if rc != 0:
+        print(f"ws-preset: hyprctl clients -j failed ({rc}): {err.strip()}", file=sys.stderr)
+        return []
+    try:
+        data = json.loads(out)
+        return data if isinstance(data, list) else []
+    except json.JSONDecodeError as exc:
+        print(f"ws-preset: invalid JSON from hyprctl clients: {exc}", file=sys.stderr)
+        return []
+
+
+def hypr_active_workspace_id() -> Optional[int]:
+    rc, out, err = run_cmd(["hyprctl", "activeworkspace", "-j"])
+    if rc != 0:
+        print(f"ws-preset: hyprctl activeworkspace -j failed ({rc}): {err.strip()}", file=sys.stderr)
+        return None
+    try:
+        data = json.loads(out)
+        ws_id = data.get("id")
+        return int(ws_id) if ws_id is not None else None
+    except Exception as exc:
+        print(f"ws-preset: invalid JSON from hyprctl activeworkspace: {exc}", file=sys.stderr)
+        return None
+
+
+def match_client(client: Dict[str, Any], needle: str) -> bool:
+    if not needle:
+        return False
+    n = needle.lower()
+    fields = (
+        client.get("class") or "",
+        client.get("initialClass") or "",
+        client.get("title") or "",
+        client.get("initialTitle") or "",
+    )
+    return any(n in str(val).lower() for val in fields if val)
+
+
+def infer_cmd_from_pid(pid: Any) -> Optional[str]:
+    try:
+        pid_int = int(pid)
+        if pid_int <= 0:
+            return None
+        raw = Path(f"/proc/{pid_int}/cmdline").read_bytes()
+        if not raw:
+            return None
+        parts = [p.decode("utf-8", errors="ignore") for p in raw.split(b"\x00") if p]
+        if not parts:
+            return None
+        exe = os.path.basename(parts[0])
+        if not exe:
+            return None
+        # Avoid noisy Electron/Chromium flag dumps; return clean binary name.
+        if exe in ("electron", "node", "python", "python3", "bash", "sh", "zsh"):
+            return None
+        return exe
+    except Exception:
+        return None
+
+
+def slugify(value: str) -> str:
+    s = re.sub(r"[^a-zA-Z0-9_-]+", "-", value.strip().lower()).strip("-_")
+    return s
+
+
+def infer_app_entry(client: Dict[str, Any], index: int) -> Dict[str, str]:
+    cls = str(client.get("class") or client.get("initialClass") or "").strip()
+    title = str(client.get("title") or client.get("initialTitle") or "").strip()
+    cls_low = cls.lower()
+
+    if cls_low in TERMINAL_CLASSES:
+        tag = slugify(title[:24]) if title else f"term-{index}"
+        if not tag:
+            tag = f"term-{index}"
+        bin_name = "kitty" if cls_low == "kitty" else cls_low
+        if bin_name == "kitty":
+            cmd = f"kitty --title {shlex.quote(tag)}"
+        else:
+            cmd = bin_name
+        return {"match": tag, "cmd": cmd}
+
+    if cls_low in KNOWN_CLASS_COMMANDS:
+        cmd = KNOWN_CLASS_COMMANDS[cls_low]
+    else:
+        pid_cmd = infer_cmd_from_pid(client.get("pid"))
+        cmd = pid_cmd or (cls_low if cls_low else "kitty")
+
+    match = cls if cls else (title or cmd)
+    return {"match": match, "cmd": cmd}
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    data = load_config(args.config)
+    items = []
+    for preset_id, entry in data.items():
+        if not isinstance(entry, dict):
+            continue
+        apps = entry.get("apps")
+        if not isinstance(apps, list):
+            apps = []
+        items.append({
+            "id": preset_id,
+            "label": str(entry.get("label") or preset_id),
+            "icon": str(entry.get("icon") or ""),
+            "workspace": int(entry.get("workspace", 1)),
+            "audio_preset": entry.get("audio_preset"),
+            "switch_on_load": bool(entry.get("switch_on_load", True)),
+            "apps": apps,
+            "app_count": len(apps),
+        })
+
+    if args.human:
+        if not items:
+            print("No workspace presets configured.")
+            return 0
+        print(f"{'ID':<16} {'LABEL':<18} {'WS':<4} {'AUDIO':<14} {'APPS'}")
+        print("-" * 68)
+        for it in items:
+            audio = it["audio_preset"] or "-"
+            print(f"{it['id']:<16} {it['label']:<18} {it['workspace']:<4} {audio:<14} {it['app_count']}")
+        return 0
+
+    print(json.dumps(items, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_load(args: argparse.Namespace) -> int:
+    data = load_config(args.config)
+    preset_id = args.id
+    if preset_id not in data or not isinstance(data[preset_id], dict):
+        print(f"ws-preset: preset '{preset_id}' not found in {args.config}", file=sys.stderr)
+        return 1
+
+    preset = data[preset_id]
+    ws_id = int(args.workspace) if args.workspace is not None else int(preset.get("workspace", 1))
+    audio_preset = preset.get("audio_preset")
+    switch_on_load = bool(preset.get("switch_on_load", True))
+    apps = preset.get("apps") or []
+    dry_run = bool(args.dry_run)
+
+    actions: List[Dict[str, Any]] = []
+
+    # 1. Optional EasyEffects preset
+    if isinstance(audio_preset, str) and audio_preset.strip():
+        ee_cmd = ["easyeffects", "-l", audio_preset.strip()]
+        if dry_run:
+            print(f"[dry-run] {' '.join(shlex.quote(x) for x in ee_cmd)}")
+            actions.append({"type": "audio", "cmd": ee_cmd, "dry_run": True})
+        else:
+            rc, _out, err = run_cmd(ee_cmd, timeout=4.0)
+            if rc != 0:
+                print(
+                    f"ws-preset: warning: easyeffects -l {audio_preset!r} failed ({rc}): {err.strip()}",
+                    file=sys.stderr,
+                )
+            actions.append({"type": "audio", "cmd": ee_cmd, "ok": rc == 0})
+
+    # 2. Query open Hyprland windows
+    clients = hypr_clients()
+    used_addresses = set()
+
+    for app in apps:
+        if not isinstance(app, dict):
+            continue
+        needle = str(app.get("match") or "").strip()
+        launch_cmd = str(app.get("cmd") or "").strip()
+
+        matched = None
+        for client in clients:
+            addr = client.get("address")
+            if not addr or addr in used_addresses:
+                continue
+            if match_client(client, needle):
+                matched = client
+                used_addresses.add(addr)
+                break
+
+        if matched is not None:
+            addr = matched["address"]
+            hypr_cmd = [
+                "hyprctl",
+                "dispatch",
+                "movetoworkspacesilent",
+                f"{ws_id},address:{addr}",
+            ]
+            if dry_run:
+                print(
+                    f"[dry-run] {' '.join(shlex.quote(x) for x in hypr_cmd)}  "
+                    f"# matched '{needle}' ({matched.get('class', '')}: {matched.get('title', '')[:40]})"
+                )
+                actions.append({"type": "move", "match": needle, "address": addr, "cmd": hypr_cmd, "dry_run": True})
+            else:
+                rc, _out, err = run_cmd(hypr_cmd)
+                if rc != 0:
+                    print(f"ws-preset: warning: move failed for {needle}: {err.strip()}", file=sys.stderr)
+                actions.append({"type": "move", "match": needle, "address": addr, "ok": rc == 0})
+        elif launch_cmd:
+            exec_arg = f"[workspace {ws_id} silent] {launch_cmd}"
+            hypr_cmd = ["hyprctl", "dispatch", "exec", exec_arg]
+            if dry_run:
+                print(f"[dry-run] {' '.join(shlex.quote(x) for x in hypr_cmd)}  # launch '{needle}'")
+                actions.append({"type": "exec", "match": needle, "launch": launch_cmd, "cmd": hypr_cmd, "dry_run": True})
+            else:
+                rc, _out, err = run_cmd(hypr_cmd)
+                if rc != 0:
+                    print(f"ws-preset: warning: exec failed for {launch_cmd}: {err.strip()}", file=sys.stderr)
+                actions.append({"type": "exec", "match": needle, "launch": launch_cmd, "ok": rc == 0})
+
+    # 3. Switch focus if requested
+    if switch_on_load:
+        sw_cmd = ["hyprctl", "dispatch", "workspace", str(ws_id)]
+        if dry_run:
+            print(f"[dry-run] {' '.join(shlex.quote(x) for x in sw_cmd)}")
+            actions.append({"type": "workspace", "workspace": ws_id, "cmd": sw_cmd, "dry_run": True})
+        else:
+            rc, _out, err = run_cmd(sw_cmd)
+            if rc != 0:
+                print(f"ws-preset: warning: switch workspace failed: {err.strip()}", file=sys.stderr)
+            actions.append({"type": "workspace", "workspace": ws_id, "ok": rc == 0})
+
+    if not dry_run:
+        print(json.dumps({"ok": True, "id": preset_id, "workspace": ws_id, "actions": actions}, ensure_ascii=False))
+    return 0
+
+
+def cmd_capture(args: argparse.Namespace) -> int:
+    raw_ws = str(args.workspace_id).strip().lower()
+    if raw_ws == "active":
+        ws_id = hypr_active_workspace_id()
+        if ws_id is None:
+            print("ws-preset: could not determine active workspace", file=sys.stderr)
+            return 1
+    else:
+        try:
+            ws_id = int(raw_ws)
+        except ValueError:
+            print(f"ws-preset: invalid workspace_id '{args.workspace_id}'", file=sys.stderr)
+            return 1
+
+    preset_id = slugify(args.id)
+    if not preset_id:
+        print("ws-preset: preset id must contain alphanumeric characters", file=sys.stderr)
+        return 1
+
+    label = " ".join(args.label).strip() if args.label else preset_id.replace("-", " ").title()
+
+    clients = hypr_clients()
+    ws_clients = [
+        c for c in clients
+        if isinstance(c.get("workspace"), dict) and c["workspace"].get("id") == ws_id
+    ]
+
+    apps: List[Dict[str, str]] = []
+    seen = set()
+    for idx, client in enumerate(ws_clients, start=1):
+        entry = infer_app_entry(client, idx)
+        key = (entry["match"].lower(), entry["cmd"])
+        if key in seen:
+            continue
+        seen.add(key)
+        apps.append(entry)
+
+    data = load_config(args.config)
+    existing = data.get(preset_id) if isinstance(data.get(preset_id), dict) else {}
+    preset = {
+        "label": label,
+        "icon": existing.get("icon", ""),
+        "workspace": ws_id,
+        "audio_preset": existing.get("audio_preset", None),
+        "switch_on_load": bool(existing.get("switch_on_load", True)),
+        "apps": apps,
+    }
+    data[preset_id] = preset
+    save_config(args.config, data)
+
+    print(json.dumps({"ok": True, "id": preset_id, "preset": preset}, ensure_ascii=False, indent=2))
+    return 0
+
+
+def cmd_delete(args: argparse.Namespace) -> int:
+    data = load_config(args.config)
+    preset_id = args.id
+    if preset_id not in data:
+        print(f"ws-preset: preset '{preset_id}' not found", file=sys.stderr)
+        return 1
+    del data[preset_id]
+    save_config(args.config, data)
+    print(json.dumps({"ok": True, "deleted": preset_id}, ensure_ascii=False))
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="ws-preset",
+        description="Workspace Snapshots / Presets engine for Panacea (Hyprland).",
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=DEFAULT_CONFIG,
+        help=f"Path to workspaces.json (default: {DEFAULT_CONFIG})",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_list = sub.add_parser("list", help="List configured workspace presets")
+    p_list.add_argument("--human", "-H", action="store_true", help="Print human-readable table")
+    p_list.set_defaults(func=cmd_list)
+
+    p_load = sub.add_parser("load", help="Load a workspace preset")
+    p_load.add_argument("id", help="Preset identifier")
+    p_load.add_argument("--workspace", "-w", type=int, default=None, help="Override target workspace id")
+    p_load.add_argument("--dry-run", "-n", action="store_true", help="Print commands without executing them")
+    p_load.set_defaults(func=cmd_load)
+
+    p_cap = sub.add_parser("capture", help="Capture windows from a workspace into a preset")
+    p_cap.add_argument("workspace_id", help="Workspace number or 'active'")
+    p_cap.add_argument("id", help="Preset identifier")
+    p_cap.add_argument("label", nargs="*", help="Optional display label")
+    p_cap.set_defaults(func=cmd_capture)
+
+    p_del = sub.add_parser("delete", help="Delete a preset from workspaces.json")
+    p_del.add_argument("id", help="Preset identifier")
+    p_del.set_defaults(func=cmd_delete)
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,6 @@
+"""Protocolo JSON-RPC 2.0 sobre socket Unix."""
+
+PROTOCOL_VERSION = "2.0"
+API_VERSION = "1"
+SCHEMA_VERSION = "1"
+MAX_MESSAGE_BYTES = 1024 * 1024

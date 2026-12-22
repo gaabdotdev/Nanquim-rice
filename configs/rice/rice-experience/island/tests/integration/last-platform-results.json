@@ -1,0 +1,645 @@
+[
+  {
+    "name": "players fictícios iniciados",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "player disponível reconhecido",
+    "result": "PASS",
+    "detail": [
+      {
+        "kind": "media",
+        "state": {
+          "player": "spotify",
+          "bus_name": "org.mpris.MediaPlayer2.spotify",
+          "identity": "Spotify",
+          "status": "playing",
+          "track": "Faixa do Spotify",
+          "artist": "Artista do Spotify",
+          "artists": [
+            "Artista do Spotify"
+          ],
+          "album": "Álbum de teste",
+          "album_artist": null,
+          "duration_ms": 180000,
+          "position_ms": 5000,
+          "track_id": "/org/rice/test/track/1",
+          "url": null,
+          "volume": 1.0,
+          "can_control": true,
+          "can_seek": true,
+          "can_go_next": true,
+          "can_go_previous": true,
+          "track_number": null,
+          "available": true,
+          "players": [
+            {
+              "player": "outro.instance1",
+              "bus_name": "org.mpris.MediaPlayer2.outro.instance1",
+              "identity": "Outro",
+              "status": "paused",
+              "track": "Faixa de outro player"
+            },
+            {
+              "player": "spotify",
+              "bus_name": "org.mpris.MediaPlayer2.spotify",
+              "identity": "Spotify",
+              "status": "playing",
+              "track": "Faixa do Spotify"
+            }
+          ],
+          "rate": 1.0,
+          "can_play": true,
+          "can_pause": true,
+          "position_at": 1797900837092,
+          "manual_player": null,
+          "artwork": {
+            "available": false,
+            "local_path": null,
+            "loading": false
+          }
+        },
+        "reason": "startup"
+      },
+      {
+        "kind": "artwork",
+        "key": "spotify|/org/rice/test/track/1|Faixa do Spotify",
+        "available": false,
+        "local_path": null,
+        "reason": "o player não informou capa"
+      },
+      {
+        "kind": "lyrics",
+        "state": "loading",
+        "key": "146b9e62e3025eebcfdb06257376fcc5f9c05c62bd74cb0b4e6edbe8eab03b07",
+        "provider": "lrclib"
+      }
+    ]
+  },
+  {
+    "name": "Spotify via MPRIS selecionado quando está tocando",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "múltiplos players listados",
+    "result": "PASS",
+    "detail": [
+      "outro.instance1",
+      "spotify"
+    ]
+  },
+  {
+    "name": "estado inicial não é anunciado como nova faixa",
+    "result": "PASS",
+    "detail": []
+  },
+  {
+    "name": "consulta de letras termina em um estado definido",
+    "result": "PASS",
+    "detail": {
+      "kind": "lyrics",
+      "state": "not_found",
+      "provider": "lrclib",
+      "reason": "nenhuma letra encontrada",
+      "key": "146b9e62e3025eebcfdb06257376fcc5f9c05c62bd74cb0b4e6edbe8eab03b07"
+    }
+  },
+  {
+    "name": "mudança de faixa gera media.track.changed",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "pause enviado ao player",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-pause",
+      "command": "pause",
+      "ok": true,
+      "message": ""
+    }
+  },
+  {
+    "name": "pausa confirmada pelo estado do player",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "mudança de reprodução gera media.playback.changed",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "play enviado ao player",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-play",
+      "command": "play",
+      "ok": true,
+      "message": ""
+    }
+  },
+  {
+    "name": "reprodução confirmada pelo estado do player",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "next enviado ao player",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-next",
+      "command": "next",
+      "ok": true,
+      "message": ""
+    }
+  },
+  {
+    "name": "previous enviado ao player",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-prev",
+      "command": "previous",
+      "ok": true,
+      "message": ""
+    }
+  },
+  {
+    "name": "seek enviado com SetPosition",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-seek",
+      "command": "seek",
+      "ok": true,
+      "message": ""
+    }
+  },
+  {
+    "name": "seek gera media.position.updated",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "ação não oferecida pelo player é recusada sem envio",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-next-unsupported",
+      "command": "next",
+      "ok": false,
+      "message": "O player não oferece esta ação."
+    }
+  },
+  {
+    "name": "capa local carregada",
+    "result": "PASS",
+    "detail": {
+      "kind": "artwork",
+      "key": "spotify|/org/rice/test/track/2|Nova faixa do Spotify #2",
+      "available": true,
+      "local_path": "/tmp/rice-island-test-xx1xb80p/rice/media/artwork/2d759e8171ecfd4f602ded6cce2be0d51f519b64ba07a92727a8bf79befc1b05.png",
+      "cached": false,
+      "format": "png",
+      "width": 150,
+      "height": 83,
+      "bytes": 279
+    }
+  },
+  {
+    "name": "capa inválida resulta em indisponibilidade",
+    "result": "PASS",
+    "detail": {
+      "kind": "artwork",
+      "key": "spotify|/org/rice/test/track/2|Nova faixa do Spotify #2",
+      "available": false,
+      "local_path": null,
+      "reason": "arquivo de capa não encontrado"
+    }
+  },
+  {
+    "name": "faixa sem capa informa indisponibilidade",
+    "result": "PASS",
+    "detail": {
+      "kind": "artwork",
+      "key": "spotify|/org/rice/test/track/2|Nova faixa do Spotify #2",
+      "available": false,
+      "local_path": null,
+      "reason": "o player não informou capa"
+    }
+  },
+  {
+    "name": "seleção manual do player",
+    "result": "PASS",
+    "detail": {
+      "kind": "media",
+      "state": {
+        "player": "outro.instance1",
+        "bus_name": "org.mpris.MediaPlayer2.outro.instance1",
+        "identity": "Outro",
+        "status": "paused",
+        "track": "Faixa de outro player",
+        "artist": "Outro artista",
+        "artists": [
+          "Outro artista"
+        ],
+        "album": "Álbum de teste",
+        "album_artist": null,
+        "duration_ms": 180000,
+        "position_ms": 5000,
+        "track_id": "/org/rice/test/track/1",
+        "url": null,
+        "volume": 1.0,
+        "can_control": true,
+        "can_seek": true,
+        "can_go_next": true,
+        "can_go_previous": true,
+        "track_number": null,
+        "available": true,
+        "players": [
+          {
+            "player": "outro.instance1",
+            "bus_name": "org.mpris.MediaPlayer2.outro.instance1",
+            "identity": "Outro",
+            "status": "paused",
+            "track": "Faixa de outro player"
+          },
+          {
+            "player": "spotify",
+            "bus_name": "org.mpris.MediaPlayer2.spotify",
+            "identity": "Spotify",
+            "status": "playing",
+            "track": "Nova faixa do Spotify #2"
+          }
+        ],
+        "rate": 1.0,
+        "can_play": true,
+        "can_pause": true,
+        "position_at": 1797900838781,
+        "manual_player": "outro.instance1",
+        "artwork": {
+          "available": false,
+          "local_path": null,
+          "loading": false
+        }
+      },
+      "reason": "select-player"
+    }
+  },
+  {
+    "name": "mudança para faixa seguinte observada",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "notificação normal observada sem substituir o servidor",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "8ca47986f49c4bcd880c42f89199fcac",
+        "type": "notification.received",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.902+00:00",
+        "payload": {
+          "notificationId": 1,
+          "source": "Aplicativo de teste",
+          "app_name": "Aplicativo de teste",
+          "title": "Título normal",
+          "body": "Corpo da notificação",
+          "urgency": 1,
+          "icon": null,
+          "timeout": 3000,
+          "replaces": false
+        },
+        "suppressed": false
+      }
+    }
+  },
+  {
+    "name": "notificação urgente preserva a urgência",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "616e0760643b48bcbc973a6c3afebea5",
+        "type": "notification.received",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.906+00:00",
+        "payload": {
+          "notificationId": 2,
+          "source": "Aplicativo de teste",
+          "app_name": "Aplicativo de teste",
+          "title": "Título urgente",
+          "body": "Urgente & importante",
+          "urgency": 2,
+          "icon": null,
+          "timeout": 3000,
+          "replaces": false
+        },
+        "suppressed": false
+      }
+    }
+  },
+  {
+    "name": "marcação removida do conteúdo da notificação",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "616e0760643b48bcbc973a6c3afebea5",
+        "type": "notification.received",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.906+00:00",
+        "payload": {
+          "notificationId": 2,
+          "source": "Aplicativo de teste",
+          "app_name": "Aplicativo de teste",
+          "title": "Título urgente",
+          "body": "Urgente & importante",
+          "urgency": 2,
+          "icon": null,
+          "timeout": 3000,
+          "replaces": false
+        },
+        "suppressed": false
+      }
+    }
+  },
+  {
+    "name": "notificação substituída gera notification.updated",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "722901a298fc45078a22e22617d3a434",
+        "type": "notification.updated",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.909+00:00",
+        "payload": {
+          "notificationId": 1,
+          "source": "Aplicativo de teste",
+          "app_name": "Aplicativo de teste",
+          "title": "Título substituído",
+          "body": "Novo corpo",
+          "urgency": 1,
+          "icon": null,
+          "timeout": 3000,
+          "replaces": true
+        },
+        "suppressed": false
+      }
+    }
+  },
+  {
+    "name": "encerramento gera notification.closed",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "d1e3578b0d194298bbfcda197ba8a008",
+        "type": "notification.closed",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.912+00:00",
+        "payload": {
+          "notificationId": 1,
+          "reason": 3
+        }
+      }
+    }
+  },
+  {
+    "name": "notificação sem ícone é aceita",
+    "result": "PASS",
+    "detail": {
+      "kind": "event",
+      "event": {
+        "id": "725c2e0a2b2f45798ed1fddab907f925",
+        "type": "notification.received",
+        "origin": "notifications",
+        "timestamp": "2026-12-22T00:53:58.921+00:00",
+        "payload": {
+          "notificationId": 3,
+          "source": "Aplicativo de teste",
+          "app_name": "Aplicativo de teste",
+          "title": "Sem ícone",
+          "body": "Aplicativo sem ícone",
+          "urgency": 1,
+          "icon": null,
+          "timeout": 3000,
+          "replaces": false
+        },
+        "suppressed": false
+      }
+    }
+  },
+  {
+    "name": "texto longo é limitado",
+    "result": "PASS",
+    "detail": {
+      "notificationId": 1,
+      "source": 19,
+      "app_name": 19,
+      "title": 160,
+      "body": 240,
+      "urgency": 1,
+      "icon": 4,
+      "timeout": 4,
+      "replaces": 5
+    }
+  },
+  {
+    "name": "rajada de 30 notificações observada",
+    "result": "PASS",
+    "detail": 30
+  },
+  {
+    "name": "encerramento do player ativo seleciona outro player disponível",
+    "result": "PASS",
+    "detail": {
+      "kind": "media",
+      "state": {
+        "player": "outro.instance1",
+        "bus_name": "org.mpris.MediaPlayer2.outro.instance1",
+        "identity": "Outro",
+        "status": "paused",
+        "track": "Faixa de outro player",
+        "artist": "Outro artista",
+        "artists": [
+          "Outro artista"
+        ],
+        "album": "Álbum de teste",
+        "album_artist": null,
+        "duration_ms": 180000,
+        "position_ms": 5000,
+        "track_id": "/org/rice/test/track/1",
+        "url": null,
+        "volume": 1.0,
+        "can_control": true,
+        "can_seek": true,
+        "can_go_next": true,
+        "can_go_previous": true,
+        "track_number": null,
+        "available": true,
+        "players": [
+          {
+            "player": "outro.instance1",
+            "bus_name": "org.mpris.MediaPlayer2.outro.instance1",
+            "identity": "Outro",
+            "status": "paused",
+            "track": "Faixa de outro player"
+          }
+        ],
+        "rate": 1.0,
+        "can_play": true,
+        "can_pause": true,
+        "position_at": 1797900840757,
+        "manual_player": null,
+        "artwork": {
+          "available": false,
+          "local_path": null,
+          "reason": "o player não informou capa"
+        }
+      },
+      "reason": "player-owner"
+    }
+  },
+  {
+    "name": "sem players o estado fica indisponível",
+    "result": "PASS",
+    "detail": {
+      "kind": "media",
+      "state": {
+        "available": false,
+        "players": [],
+        "status": "stopped"
+      },
+      "reason": "player-owner"
+    }
+  },
+  {
+    "name": "desaparecimento do player gera evento",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "comando sem player é recusado",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "t-no-player",
+      "command": "play",
+      "ok": false,
+      "message": "Nenhum player disponível."
+    }
+  },
+  {
+    "name": "retorno do player é reconhecido",
+    "result": "PASS",
+    "detail": {
+      "kind": "media",
+      "state": {
+        "player": "spotify",
+        "bus_name": "org.mpris.MediaPlayer2.spotify",
+        "identity": "Spotify",
+        "status": "playing",
+        "track": "Faixa do Spotify",
+        "artist": "Artista do Spotify",
+        "artists": [
+          "Artista do Spotify"
+        ],
+        "album": "Álbum de teste",
+        "album_artist": null,
+        "duration_ms": 180000,
+        "position_ms": 5000,
+        "track_id": "/org/rice/test/track/1",
+        "url": null,
+        "volume": 1.0,
+        "can_control": true,
+        "can_seek": true,
+        "can_go_next": true,
+        "can_go_previous": true,
+        "track_number": null,
+        "available": true,
+        "players": [
+          {
+            "player": "spotify",
+            "bus_name": "org.mpris.MediaPlayer2.spotify",
+            "identity": "Spotify",
+            "status": "playing",
+            "track": "Faixa do Spotify"
+          }
+        ],
+        "rate": 1.0,
+        "can_play": true,
+        "can_pause": true,
+        "position_at": 1797900841208,
+        "manual_player": null,
+        "artwork": {
+          "available": false,
+          "local_path": null,
+          "reason": "o player não informou capa"
+        }
+      },
+      "reason": "player-owner"
+    }
+  },
+  {
+    "name": "estado do áudio lido pela API local",
+    "result": "PASS",
+    "detail": {
+      "kind": "audio",
+      "state": {
+        "available": true,
+        "sink": "fifine Headset Estéreo digital (IEC958)",
+        "sink_id": 81,
+        "default_sink": "alsa_output.usb-3142_fifine_Headset-00.iec958-stereo",
+        "volume": 75,
+        "muted": false
+      }
+    }
+  },
+  {
+    "name": "disponibilidade do servidor de notificações informada",
+    "result": "PASS",
+    "detail": {
+      "notifications": true,
+      "dbus": true,
+      "system-bus": true,
+      "rice-core": true
+    }
+  },
+  {
+    "name": "disponibilidade do RICE Core informada",
+    "result": "PASS",
+    "detail": {
+      "notifications": true,
+      "dbus": true,
+      "system-bus": true,
+      "rice-core": true
+    }
+  },
+  {
+    "name": "adaptador encerra quando a entrada é fechada",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "modo de simulação não envia comandos ao player",
+    "result": "PASS",
+    "detail": {
+      "kind": "command-result",
+      "request": "sim",
+      "command": "pause",
+      "ok": false,
+      "simulated": true,
+      "message": "Modo de simulação: o comando não foi enviado ao player."
+    }
+  }
+]

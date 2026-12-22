@@ -1,0 +1,767 @@
+[
+  {
+    "name": "versão 0.3.0 em execução",
+    "result": "PASS",
+    "detail": "0.3.0"
+  },
+  {
+    "name": "adaptador da plataforma conectado",
+    "result": "PASS",
+    "detail": {
+      "enabled": true,
+      "connected": true,
+      "running": true,
+      "restarts": 3,
+      "messages": 504,
+      "lastError": ""
+    }
+  },
+  {
+    "name": "clique em IDLE abre o estado expandido na tab Início",
+    "result": "PASS",
+    "detail": {
+      "state": "EXPANDED",
+      "navigation": {
+        "activeTab": "inicio",
+        "expansionOrigin": "IDLE",
+        "pendingEvents": 0,
+        "pendingTab": "",
+        "pendingCritical": false,
+        "pendingByTab": {},
+        "detailEventId": ""
+      }
+    }
+  },
+  {
+    "name": "largura expandida próxima de 600 px",
+    "result": "PASS",
+    "detail": 600
+  },
+  {
+    "name": "tab inicio selecionável",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "tab=inicio",
+        "navigation": {
+          "activeTab": "inicio",
+          "expansionOrigin": "IDLE",
+          "pendingEvents": 0,
+          "pendingTab": "",
+          "pendingCritical": false,
+          "pendingByTab": {},
+          "detailEventId": ""
+        }
+      },
+      "tab": "inicio"
+    }
+  },
+  {
+    "name": "tab conectividade selecionável",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "tab=conectividade",
+        "navigation": {
+          "activeTab": "conectividade",
+          "expansionOrigin": "IDLE",
+          "pendingEvents": 0,
+          "pendingTab": "",
+          "pendingCritical": false,
+          "pendingByTab": {},
+          "detailEventId": ""
+        }
+      },
+      "tab": "conectividade"
+    }
+  },
+  {
+    "name": "tab midia selecionável",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "tab=midia",
+        "navigation": {
+          "activeTab": "midia",
+          "expansionOrigin": "IDLE",
+          "pendingEvents": 0,
+          "pendingTab": "",
+          "pendingCritical": false,
+          "pendingByTab": {},
+          "detailEventId": ""
+        }
+      },
+      "tab": "midia"
+    }
+  },
+  {
+    "name": "tab sistema selecionável",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "tab=sistema",
+        "navigation": {
+          "activeTab": "sistema",
+          "expansionOrigin": "IDLE",
+          "pendingEvents": 0,
+          "pendingTab": "",
+          "pendingCritical": false,
+          "pendingByTab": {},
+          "detailEventId": ""
+        }
+      },
+      "tab": "sistema"
+    }
+  },
+  {
+    "name": "tab atividade selecionável",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "tab=atividade",
+        "navigation": {
+          "activeTab": "atividade",
+          "expansionOrigin": "IDLE",
+          "pendingEvents": 0,
+          "pendingTab": "",
+          "pendingCritical": false,
+          "pendingByTab": {},
+          "detailEventId": ""
+        }
+      },
+      "tab": "atividade"
+    }
+  },
+  {
+    "name": "altura expandida respeita a margem inferior",
+    "result": "PASS",
+    "detail": {
+      "inicio": 498,
+      "conectividade": 410,
+      "midia": 428,
+      "sistema": 698,
+      "atividade": 782
+    }
+  },
+  {
+    "name": "tab desconhecida é recusada",
+    "result": "PASS",
+    "detail": {
+      "ok": false,
+      "message": "tab desconhecida: launcher",
+      "navigation": {
+        "activeTab": "atividade",
+        "expansionOrigin": "IDLE",
+        "pendingEvents": 0,
+        "pendingTab": "",
+        "pendingCritical": false,
+        "pendingByTab": {},
+        "detailEventId": ""
+      }
+    }
+  },
+  {
+    "name": "tab Início acessível a partir de outra tab",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "tab Mídia mostra a capa compartilhada",
+    "result": "PASS",
+    "detail": {
+      "status": "ready",
+      "x": 22,
+      "y": 120,
+      "size": 112,
+      "opacity": 1,
+      "visible": true
+    }
+  },
+  {
+    "name": "contexto legado da tab Mídia",
+    "result": "PASS",
+    "detail": "media"
+  },
+  {
+    "name": "notificação recebida com o painel aberto não troca a tab",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "midia",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 1,
+      "pendingTab": "atividade",
+      "pendingCritical": false,
+      "pendingByTab": {
+        "atividade": 1
+      },
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "notificação pendente indicada na tab Atividade",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "midia",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 1,
+      "pendingTab": "atividade",
+      "pendingCritical": false,
+      "pendingByTab": {
+        "atividade": 1
+      },
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "evento crítico não troca a tab ativa",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "midia",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 2,
+      "pendingTab": "sistema",
+      "pendingCritical": true,
+      "pendingByTab": {
+        "atividade": 1,
+        "sistema": 1
+      },
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "abrir a tab Atividade limpa a notificação pendente dessa tab",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "atividade",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 1,
+      "pendingTab": "sistema",
+      "pendingCritical": true,
+      "pendingByTab": {
+        "sistema": 1
+      },
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "evento crítico pendente em Sistema continua indicado",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "atividade",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 1,
+      "pendingTab": "sistema",
+      "pendingCritical": true,
+      "pendingByTab": {
+        "sistema": 1
+      },
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "abrir a tab Sistema limpa o evento crítico pendente",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "sistema",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 0,
+      "pendingTab": "",
+      "pendingCritical": false,
+      "pendingByTab": {},
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "expansão a partir de media.track.changed abre midia",
+    "result": "PASS",
+    "detail": {
+      "compact": "COMPACT",
+      "tab": "midia"
+    }
+  },
+  {
+    "name": "Início acessível depois da expansão por media.track.changed",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "expansão a partir de audio.volume.changed abre sistema",
+    "result": "PASS",
+    "detail": {
+      "compact": "COMPACT",
+      "tab": "sistema"
+    }
+  },
+  {
+    "name": "Início acessível depois da expansão por audio.volume.changed",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "expansão a partir de notification.received abre atividade",
+    "result": "PASS",
+    "detail": {
+      "compact": "COMPACT",
+      "tab": "atividade"
+    }
+  },
+  {
+    "name": "notificação selecionada abre seus detalhes",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "atividade",
+      "expansionOrigin": "COMPACT",
+      "pendingEvents": 0,
+      "pendingTab": "",
+      "pendingCritical": false,
+      "pendingByTab": {},
+      "detailEventId": "island-event-573"
+    }
+  },
+  {
+    "name": "Início acessível depois da expansão por notification.received",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "expansão a partir de network.disconnected abre conectividade",
+    "result": "PASS",
+    "detail": {
+      "compact": "COMPACT",
+      "tab": "conectividade"
+    }
+  },
+  {
+    "name": "Início acessível depois da expansão por network.disconnected",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "exibição expandida de mídia abre a tab Mídia",
+    "result": "PASS",
+    "detail": {
+      "activeTab": "midia",
+      "expansionOrigin": "IDLE",
+      "pendingEvents": 0,
+      "pendingTab": "",
+      "pendingCritical": false,
+      "pendingByTab": {},
+      "detailEventId": ""
+    }
+  },
+  {
+    "name": "conectividade lida do provider",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "loading": false,
+      "stale": false,
+      "message": "",
+      "state": "connected",
+      "summary": "Ethernet · Wired connection 1",
+      "wifiHardware": false,
+      "wifiMessage": "Nenhuma interface Wi-Fi foi encontrada neste computador.",
+      "ethernet": [
+        {
+          "device": "enp8s0",
+          "state": "connected",
+          "connection": "Wired connection 1",
+          "speedMbps": 1000
+        }
+      ],
+      "bluetoothAdapter": false,
+      "bluetoothMessage": "Nenhum adaptador Bluetooth foi encontrado."
+    }
+  },
+  {
+    "name": "Ethernet reflete a interface real",
+    "result": "PASS",
+    "detail": [
+      {
+        "device": "enp8s0",
+        "state": "connected",
+        "connection": "Wired connection 1",
+        "speedMbps": 1000
+      }
+    ]
+  },
+  {
+    "name": "Wi-Fi sem hardware apresentado como indisponível",
+    "result": "PASS",
+    "detail": "Nenhuma interface Wi-Fi foi encontrada neste computador."
+  },
+  {
+    "name": "Bluetooth sem adaptador apresentado como indisponível",
+    "result": "PASS",
+    "detail": "Nenhum adaptador Bluetooth foi encontrado."
+  },
+  {
+    "name": "dispositivos de áudio lidos",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "loading": false,
+      "stale": false,
+      "message": "",
+      "sinks": [
+        {
+          "id": 54,
+          "name": "Ryzen HD Audio Controller Estéreo analógico",
+          "default": true,
+          "volume": 45,
+          "muted": false
+        }
+      ],
+      "sources": [
+        {
+          "id": 55,
+          "name": "Ryzen HD Audio Controller Estéreo",
+          "default": false,
+          "volume": 100,
+          "muted": false,
+          "monitor": false
+        }
+      ],
+      "defaultSourceIsMonitor": true
+    }
+  },
+  {
+    "name": "brilho lido do provider disponível",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "loading": false,
+      "stale": false,
+      "message": "",
+      "percent": 1,
+      "provider": "ddcutil"
+    }
+  },
+  {
+    "name": "energia lida do provider",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "loading": false,
+      "stale": false,
+      "message": "",
+      "batteryPresent": false,
+      "batteryPercentage": null,
+      "batteryMessage": "Nenhuma bateria presente neste computador",
+      "profile": "performance",
+      "profiles": [
+        "performance",
+        "balanced",
+        "power-saver"
+      ]
+    }
+  },
+  {
+    "name": "bateria ausente apresentada como indisponível",
+    "result": "PASS",
+    "detail": "Nenhuma bateria presente neste computador"
+  },
+  {
+    "name": "atividade lê jobs e benchmarks",
+    "result": "PASS",
+    "detail": {
+      "loading": false,
+      "stale": false,
+      "notifications": 2,
+      "notificationsAvailable": true,
+      "jobs": 0,
+      "jobsAvailable": true,
+      "benchmarks": 7,
+      "downloadsAvailable": false,
+      "agentsAvailable": false
+    }
+  },
+  {
+    "name": "downloads sem provider apresentados como indisponíveis",
+    "result": "PASS",
+    "detail": {
+      "loading": false,
+      "stale": false,
+      "notifications": 2,
+      "notificationsAvailable": true,
+      "jobs": 0,
+      "jobsAvailable": true,
+      "benchmarks": 7,
+      "downloadsAvailable": false,
+      "agentsAvailable": false
+    }
+  },
+  {
+    "name": "agentes externos sem provider apresentados como indisponíveis",
+    "result": "PASS",
+    "detail": {
+      "loading": false,
+      "stale": false,
+      "notifications": 2,
+      "notificationsAvailable": true,
+      "jobs": 0,
+      "jobsAvailable": true,
+      "benchmarks": 7,
+      "downloadsAvailable": false,
+      "agentsAvailable": false
+    }
+  },
+  {
+    "name": "ação fora da lista permitida é recusada com feedback",
+    "result": "PASS",
+    "detail": {
+      "action": "shell.exec",
+      "ok": false,
+      "message": "Ação não permitida.",
+      "at": 1797856278650
+    }
+  },
+  {
+    "name": "perfil de energia sem confirmação é recusada com feedback",
+    "result": "PASS",
+    "detail": {
+      "action": "power.profile",
+      "ok": false,
+      "message": "Esta ação exige confirmação.",
+      "at": 1797856279532
+    }
+  },
+  {
+    "name": "brilho fora do intervalo é recusada com feedback",
+    "result": "PASS",
+    "detail": {
+      "action": "brightness.set",
+      "ok": false,
+      "message": "Brilho inválido.",
+      "at": 1797856280412
+    }
+  },
+  {
+    "name": "rede Wi-Fi protegida sem perfil salvo é recusada com feedback",
+    "result": "PASS",
+    "detail": {
+      "action": "wifi.connect",
+      "ok": false,
+      "message": "A conexão com redes protegidas sem perfil salvo precisa ser feita pelas configurações do sistema.",
+      "at": 1797856281294
+    }
+  },
+  {
+    "name": "25 alterações de volume coalescidas",
+    "result": "PASS",
+    "detail": 24
+  },
+  {
+    "name": "notificação mais recente não substitui evento crítico",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-605",
+      "type": "battery.critical",
+      "originalType": "battery.critical",
+      "kind": "system",
+      "origin": "test",
+      "timestamp": "2026-12-21T12:31:23.864Z",
+      "timestampMs": 1797856283864,
+      "priority": "CRITICAL",
+      "priorityRank": 60,
+      "priorityClass": "P0",
+      "title": "Bateria crítica",
+      "content": "",
+      "context": "sistema",
+      "dedupeKey": "battery:battery",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "title": "Bateria crítica",
+        "percentage": 2
+      },
+      "duration": 6000,
+      "expiresAt": 1797856289864,
+      "groupKey": "battery",
+      "coalesce": "battery",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797856283864
+    }
+  },
+  {
+    "name": "atividade registra a classe de prioridade",
+    "result": "PASS",
+    "detail": {
+      "notification.received": "P2",
+      "battery.critical": "P0"
+    }
+  },
+  {
+    "name": "notificações semelhantes agrupadas na atividade",
+    "result": "PASS",
+    "detail": {
+      "grouped": 4,
+      "items": [
+        {
+          "id": "island-event-611",
+          "type": "notification.received",
+          "kind": "notification",
+          "origin": "test",
+          "priorityClass": "P3",
+          "timestamp": "2026-12-21T12:31:24.606Z",
+          "title": "Aviso repetido",
+          "content": "",
+          "context": "atividade",
+          "status": "active",
+          "count": 5,
+          "notificationId": 31104,
+          "mock": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "200 atualizações de progresso coalescidas em uma entrada",
+    "result": "PASS",
+    "detail": {
+      "entries": 1,
+      "queue": 0,
+      "seconds": 8.31
+    }
+  },
+  {
+    "name": "alta frequência de eventos processada sem travar o IPC",
+    "result": "PASS",
+    "detail": 8.31
+  },
+  {
+    "name": "movimento reduzido chega ao estado expandido sem animação",
+    "result": "PASS",
+    "detail": {
+      "currentState": "EXPANDED",
+      "targetState": "EXPANDED",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 556,
+      "interruptionCount": 312,
+      "ignoredRequests": 81,
+      "rejectedRequests": 3,
+      "lastRequest": "EXPANDED",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "movimento reduzido ajusta a altura da tab sem animação",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 698,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 698,
+      "animationProgress": 1,
+      "lastDuration": 1
+    }
+  },
+  {
+    "name": "painel expandido permanece dentro da tela",
+    "result": "PASS",
+    "detail": {
+      "geometry": {
+        "width": 600,
+        "height": 498,
+        "radius": 26,
+        "x": 660,
+        "y": 15,
+        "centerX": 960,
+        "targetWidth": 600,
+        "targetHeight": 498,
+        "animationProgress": 1,
+        "lastDuration": 350
+      },
+      "screen": {
+        "name": "HDMI-A-1",
+        "width": 1920,
+        "height": 1080,
+        "devicePixelRatio": 1,
+        "logicalWidth": 1920,
+        "logicalHeight": 1080
+      }
+    }
+  },
+  {
+    "name": "Escape recolhe o painel expandido",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 559,
+      "interruptionCount": 312,
+      "ignoredRequests": 81,
+      "rejectedRequests": 3,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "adaptador encerrado marca os dados do sistema como indisponíveis",
+    "result": "PASS",
+    "detail": {
+      "available": false,
+      "loading": false,
+      "stale": true,
+      "message": "Adaptador do sistema desconectado",
+      "state": "",
+      "summary": "",
+      "wifiHardware": false,
+      "wifiMessage": "",
+      "ethernet": [],
+      "bluetoothAdapter": false,
+      "bluetoothMessage": ""
+    }
+  },
+  {
+    "name": "adaptador reiniciado recupera o estado do sistema",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "loading": false,
+      "stale": false,
+      "message": "",
+      "state": "connected",
+      "summary": "Ethernet · Wired connection 1",
+      "wifiHardware": false,
+      "wifiMessage": "Nenhuma interface Wi-Fi foi encontrada neste computador.",
+      "ethernet": [
+        {
+          "device": "enp8s0",
+          "state": "connected",
+          "connection": "Wired connection 1",
+          "speedMbps": 1000
+        }
+      ],
+      "bluetoothAdapter": false,
+      "bluetoothMessage": "Nenhum adaptador Bluetooth foi encontrado."
+    }
+  },
+  {
+    "name": "assinatura de áudio do adaptador encerrado não permanece ativa",
+    "result": "PASS",
+    "detail": []
+  }
+]

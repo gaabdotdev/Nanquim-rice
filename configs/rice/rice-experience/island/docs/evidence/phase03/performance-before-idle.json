@@ -1,0 +1,10 @@
+{
+  "label": "IDLE em repouso antes da Fase 03",
+  "seconds": 10.0,
+  "quickshell_cpu_percent": 0.4,
+  "quickshell_rss_mib": 221.8,
+  "bridge_cpu_percent": 0.0,
+  "bridge_rss_mib": 41.2,
+  "island_version": "0.2.0",
+  "state": "IDLE"
+}

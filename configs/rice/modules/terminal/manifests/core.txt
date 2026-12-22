@@ -1,0 +1,21 @@
+# Pacotes principais do módulo de terminal.
+# Formato: grupo|pacote Debian|comando|descrição
+# O comando __none__ indica que o pacote não fornece um executável próprio
+# usado pela verificação.
+
+kitty|kitty|kitty|Terminal Kitty
+kitty|kitty-shell-integration|__none__|Integração oficial do Kitty com Bash, Zsh e Fish
+kitty|kitty-terminfo|__none__|Descrição de terminal xterm-kitty
+cli|fastfetch|fastfetch|Informações do sistema
+cli|btop|btop|Monitor de recursos
+cli|eza|eza|Listagem de diretórios
+cli|bat|batcat|Visualização de arquivos com destaque de sintaxe
+cli|fzf|fzf|Busca fuzzy
+cli|zoxide|zoxide|Navegação inteligente entre diretórios
+cli|ripgrep|rg|Busca em arquivos
+cli|fd-find|fdfind|Busca de arquivos
+cli|tree|tree|Árvore de diretórios
+cli|tealdeer|tldr|Exemplos práticos de comandos
+cli|jq|jq|Processamento de JSON
+cli|yq|yq|Processamento de YAML, implementação kislyuk baseada em jq
+shell|bash-completion|__none__|Completions programáveis do Bash

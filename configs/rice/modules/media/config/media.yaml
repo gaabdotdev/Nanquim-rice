@@ -1,0 +1,32 @@
+# Configuração do Media Center.
+# Não coloque tokens nem segredos neste arquivo.
+
+player:
+  # Player preferido quando houver mais de um. Vazio usa a escolha do playerctl.
+  preferred: ""
+
+artwork:
+  enabled: true
+  max_bytes: 5242880
+  cache_limit_bytes: 104857600
+  download_timeout_seconds: 10
+
+lyrics:
+  enabled: true
+  provider: lrclib
+  endpoint: https://lrclib.net/api
+  timeout_seconds: 10
+  # Diferença máxima de duração, em segundos, para aceitar uma correspondência.
+  duration_tolerance_seconds: 3
+  user_agent: "RICE-Media/1.0 (https://lrclib.net)"
+
+spotify:
+  # Integração complementar e opcional. O Client ID é público; não há Client Secret com PKCE.
+  enabled: false
+  client_id: ""
+  redirect_uri: "http://127.0.0.1:8765/callback"
+  scopes:
+    - user-read-currently-playing
+    - user-read-playback-state
+  # Acrescente user-modify-playback-state somente se quiser controlar a reprodução pela Web API.
+  control_scope: user-modify-playback-state

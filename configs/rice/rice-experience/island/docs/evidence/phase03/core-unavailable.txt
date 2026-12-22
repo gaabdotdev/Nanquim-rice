@@ -1,0 +1,21 @@
+exit 0
+connectivity {"available": false, "message": "RICE Core indisponível", "wifi_available": false, "bluetooth": "RICE Core indisponível", "ethernet": "RICE Core indisponível"}
+audio {"available": false, "message": "RICE Core indisponível", "sinks": 0}
+brightness {"available": true, "message": ""}
+power {"available": false, "message": null, "battery": "Provider de bateria indisponível", "profiles": false}
+activity {"available": null, "message": null, "jobs": false, "notifications": false}
+service rice-core False API local indisponível
+event system.service.unavailable
+service audio False estado do áudio indisponível
+event system.service.unavailable
+service notifications True mako permanece o servidor de notificações
+event system.service.available
+service dbus True 
+event system.service.available
+service system-bus True 
+event system.service.available
+action {"kind": "command-result", "request": "a1", "command": "audio.mute", "action": "audio.mute", "ok": false, "message": "RICE Core indisponível. A ação não foi executada."}
+event operation.failed
+children before exit ['129664']
+children still alive []
+stderr 

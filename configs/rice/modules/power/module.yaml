@@ -1,0 +1,28 @@
+name: power
+version: 1.0.0
+description: Estado de energia e perfis pelo power-profiles-daemon.
+entrypoint: python/commands.py
+cli:
+  names:
+    - power
+dependencies:
+  modules: []
+  commands:
+    - powerprofilesctl
+    - upower
+packages:
+  required:
+    - power-profiles-daemon
+    - upower
+  optional: []
+deploy: []
+services:
+  - power-profiles-daemon.service
+permissions:
+  - Alteração do perfil de energia somente com confirmação.
+  - Nenhuma alteração em políticas de suspensão, tampa ou gerenciadores existentes.
+optional_features: []
+tests:
+  - tests/integration/test_live_readonly.py
+installation_state: source
+strategy: power-profiles-daemon

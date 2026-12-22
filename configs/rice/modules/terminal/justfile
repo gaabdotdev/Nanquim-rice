@@ -1,0 +1,68 @@
+# Receitas do módulo de terminal do RICE.
+# Listar: just --list
+# Selecionar no Fish: jpick
+#
+# As receitas funcionam no diretório do módulo dentro do repositório e na
+# cópia instalada em ~/.local/share/rice-terminal. Quando um arquivo não está
+# na cópia instalada, a receita usa o arquivo correspondente já implantado
+# em ~/.config.
+
+set shell := ["bash", "-cu"]
+
+module_dir := justfile_directory()
+config_home := env("XDG_CONFIG_HOME", env("HOME") + "/.config")
+
+# Lista as receitas.
+default:
+    @just --list
+
+# Valida a configuração Deep Atlantic do Kitty.
+validate-kitty:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    config="{{module_dir}}/kitty/deep-atlantic/kitty.conf"
+    if [[ ! -f "$config" ]]; then
+        config="{{config_home}}/kitty/rice/deep-atlantic/kitty.conf"
+    fi
+    validator="{{module_dir}}/scripts/validate-kitty.py"
+    kitty +runpy "import runpy, sys; sys.argv = ['validate-kitty.py', sys.argv[1]]; runpy.run_path('$validator', run_name='__main__')" "$config"
+
+# Verifica a sintaxe dos arquivos do Fish.
+check-fish:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -f "{{module_dir}}/shell/fish/conf.d/zz-rice-experience.fish" ]]; then
+        fish --no-execute "{{module_dir}}/shell/fish/conf.d/zz-rice-experience.fish"
+        for file in "{{module_dir}}"/shell/fish/functions/*.fish "{{module_dir}}"/shell/fish/completions/*.fish; do
+            fish --no-execute "$file"
+        done
+    else
+        fish --no-execute "{{config_home}}/fish/conf.d/zz-rice-experience.fish"
+        for file in cproj sshpick svc gb gdiffpick proc jpick dpick; do
+            fish --no-execute "{{config_home}}/fish/functions/$file.fish"
+        done
+        fish --no-execute "{{config_home}}/fish/completions/rice-carapace.fish"
+    fi
+
+# Mostra o prompt do Starship com a configuração do repositório.
+prompt:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    config="{{module_dir}}/config/starship/starship.toml"
+    if [[ ! -f "$config" ]]; then
+        config="{{config_home}}/starship/starship.toml"
+    fi
+    TERM=xterm-kitty STARSHIP_CONFIG="$config" starship prompt
+
+# Executa os benchmarks do terminal.
+benchmark:
+    rice-terminal benchmark
+
+# Mostra o plano de instalação da experiência Deep Atlantic.
+deploy-plan:
+    bash "{{module_dir}}/experience/deploy.sh" --dry-run
+
+# Observa os arquivos do módulo e valida o Kitty ao salvar.
+# Só inicia quando esta receita é executada.
+watch-validate:
+    watchexec --restart --exts conf,toml,fish --debounce 500ms -- just --justfile "{{module_dir}}/justfile" validate-kitty

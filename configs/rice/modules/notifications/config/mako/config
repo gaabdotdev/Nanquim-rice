@@ -1,0 +1,17 @@
+# RICE — configuração funcional do mako.
+# Não define cores, fontes, bordas nem outros elementos visuais.
+
+# Tempo padrão de exibição, em milissegundos. Notificações críticas
+# permanecem até serem dispensadas, conforme o comportamento do mako.
+default-timeout=5000
+
+# Limita a quantidade de notificações visíveis ao mesmo tempo.
+max-visible=5
+
+# Agrupa notificações repetidas do mesmo aplicativo.
+group-by=app-name
+
+# Modo não perturbe: as notificações continuam registradas no histórico
+# do mako, mas não são exibidas.
+[mode=do-not-disturb]
+invisible=1

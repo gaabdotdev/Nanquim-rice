@@ -1,0 +1,1 @@
+"""Providers e adaptadores."""

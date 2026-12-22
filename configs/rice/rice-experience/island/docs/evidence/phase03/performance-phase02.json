@@ -1,0 +1,50 @@
+[
+  {
+    "label": "IDLE em repouso",
+    "seconds": 10.0,
+    "quickshell_cpu_percent": 0.3,
+    "quickshell_rss_mib": 217.4,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  },
+  {
+    "label": "m\u00eddia em COMPACT",
+    "seconds": 3.0,
+    "quickshell_cpu_percent": 1.0,
+    "quickshell_rss_mib": 217.9,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  },
+  {
+    "label": "player expandido durante reprodu\u00e7\u00e3o",
+    "seconds": 10.0,
+    "quickshell_cpu_percent": 3.5,
+    "quickshell_rss_mib": 217.3,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  },
+  {
+    "label": "player expandido com letras abertas",
+    "seconds": 8.0,
+    "quickshell_cpu_percent": 2.5,
+    "quickshell_rss_mib": 217.5,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  },
+  {
+    "label": "transi\u00e7\u00f5es consecutivas",
+    "seconds": 8.35,
+    "quickshell_cpu_percent": 6.35,
+    "quickshell_rss_mib": 217.0,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  },
+  {
+    "label": "cem eventos de volume",
+    "seconds": 3.97,
+    "quickshell_cpu_percent": 8.31,
+    "quickshell_rss_mib": 217.1,
+    "bridge_cpu_percent": 0.0,
+    "bridge_rss_mib": 41.1
+  }
+]

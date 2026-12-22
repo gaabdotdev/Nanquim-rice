@@ -1,0 +1,44 @@
+{
+  "samples": [
+    {
+      "run": 1,
+      "mapped": true,
+      "elapsed_ms": 432.96
+    },
+    {
+      "run": 2,
+      "mapped": true,
+      "elapsed_ms": 414.39
+    },
+    {
+      "run": 3,
+      "mapped": true,
+      "elapsed_ms": 420.99
+    },
+    {
+      "run": 4,
+      "mapped": true,
+      "elapsed_ms": 419.57
+    },
+    {
+      "run": 5,
+      "mapped": true,
+      "elapsed_ms": 414.17
+    },
+    {
+      "run": 6,
+      "mapped": true,
+      "elapsed_ms": 423.35
+    },
+    {
+      "run": 7,
+      "mapped": true,
+      "elapsed_ms": 424.53
+    }
+  ],
+  "mean_ms": 421.42,
+  "stdev_ms": 6.48,
+  "min_ms": 414.17,
+  "max_ms": 432.96,
+  "method": "tempo entre iniciar kitty --class rice-perf-N e a janela aparecer em hyprctl clients; consulta a cada 5 ms"
+}

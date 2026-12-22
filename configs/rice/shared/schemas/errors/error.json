@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rice://schemas/error.json",
+  "title": "Erro da API",
+  "type": "object",
+  "required": [
+    "code",
+    "message",
+    "context",
+    "recoverable"
+  ],
+  "properties": {
+    "code": {
+      "type": "string",
+      "enum": [
+        "INVALID_REQUEST",
+        "INVALID_ARGUMENT",
+        "UNAUTHORIZED",
+        "FORBIDDEN",
+        "NOT_FOUND",
+        "NOT_AVAILABLE",
+        "NOT_CONFIGURED",
+        "CONFLICT",
+        "TIMEOUT",
+        "CANCELLED",
+        "RATE_LIMITED",
+        "PROVIDER_ERROR",
+        "INTERNAL_ERROR",
+        "CONFIRMATION_REQUIRED",
+        "INCOMPATIBLE_VERSION"
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "context": {
+      "type": "object"
+    },
+    "recoverable": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

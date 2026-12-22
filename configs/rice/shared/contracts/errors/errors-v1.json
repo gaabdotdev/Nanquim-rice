@@ -1,0 +1,25 @@
+{
+  "codes": [
+    "INVALID_REQUEST",
+    "INVALID_ARGUMENT",
+    "UNAUTHORIZED",
+    "FORBIDDEN",
+    "NOT_FOUND",
+    "NOT_AVAILABLE",
+    "NOT_CONFIGURED",
+    "CONFLICT",
+    "TIMEOUT",
+    "CANCELLED",
+    "RATE_LIMITED",
+    "PROVIDER_ERROR",
+    "INTERNAL_ERROR",
+    "CONFIRMATION_REQUIRED",
+    "INCOMPATIBLE_VERSION"
+  ],
+  "jsonrpc_codes": {
+    "INVALID_REQUEST": -32600,
+    "INVALID_ARGUMENT": -32602,
+    "NOT_FOUND": -32601,
+    "INTERNAL_ERROR": -32603
+  }
+}

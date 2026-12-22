@@ -1,0 +1,108 @@
+# Gaab Homelab Bootstrap — default intent (no secrets)
+# Copy to config/local.yaml and edit; secrets never belong here.
+
+profile: homelab
+
+hostname: gaab-server
+timezone: America/Sao_Paulo
+locale: en_US.UTF-8
+# Optional 24h clock locale fragment (generated if missing)
+locale_time: en_GB.UTF-8
+
+# Target user: leave empty to use SUDO_USER / invoking user
+user: ""
+
+system:
+  apt_upgrade: true
+  enable_backports: true
+
+# Homelab must stay online: no idle/suspend/hibernate.
+# Only physical power button / power loss / explicit shutdown powers off.
+power:
+  never_sleep: true
+
+# Brazilian ABNT2 keyboard everywhere (console, X11 greeter, Wayland)
+keyboard:
+  apply: true
+  layout: br
+  variant: abnt2
+  model: pc105
+
+desktop:
+  enabled: true
+  compositor: hyprland
+  rice: panacea
+  # Display manager: none | sddm | gdm (none = start Hyprland from TTY)
+  display_manager: none
+
+development:
+  python: true
+  node: true
+  git: true
+  docker: true
+
+git:
+  # Leave empty to skip personal identity (do not invent)
+  user_name: ""
+  user_email: ""
+  default_branch: main
+  init_default_branch: true
+
+shell:
+  # zsh | fish | bash — panacea prefers fish; bootstrap installs zsh tools + optional default
+  default: zsh
+  set_as_login_shell: false
+  install_tools: true
+
+node:
+  version_manager: fnm
+  lts: "22"
+
+docker:
+  add_user_to_group: true
+
+ssh:
+  enabled: true
+  permit_root_login: false
+  password_authentication: true
+  port: 22
+
+firewall:
+  enabled: true
+  # ufw
+  allow_ssh: true
+  # Extra TCP ports (empty list recommended for v1)
+  allow_tcp: []
+
+directories:
+  create_home_layout: true
+  create_srv_layout: true
+  create_opt_gaab: true
+  # Never remove XDG dirs unless explicitly true
+  remove_xdg_media_dirs: false
+
+hardware:
+  detect: true
+  write_report: true
+
+panacea:
+  # Official upstream; local path override if already cloned
+  repo: https://github.com/EnsixD/Panacea.git
+  ref: main
+  # Where to clone (under target user home)
+  clone_dirname: src/Panacea
+  install_flags: "--no-grub --no-sddm --no-wallpapers --no-restart"
+  # Homelab console hooks (stubs only in v1)
+  prepare_homelab_hooks: true
+
+ai:
+  ollama: true
+  # MUST stay empty in bootstrap — never pull models here
+  models: []
+
+databases:
+  mysql: false
+  postgresql: false
+
+services:
+  monitoring: false

@@ -1,0 +1,15 @@
+# Ferramentas opcionais.
+# Formato: grupo|pacote Debian|comando|descrição
+# Instaladas somente com --with-optional.
+# Se o comando já estiver disponível, inclusive como binário em ~/.local/bin,
+# o pacote não é instalado e o binário existente é preservado.
+
+optional|git|git|Controle de versão
+optional|gh|gh|GitHub CLI
+optional|nala|nala|Interface para o APT
+optional|du-dust|dust|Uso de espaço em disco
+optional|duf|duf|Uso de discos
+optional|procs|procs|Visualização de processos
+optional|lazygit|lazygit|Interface de terminal para Git
+optional|yazi|yazi|Gerenciador de arquivos no terminal
+optional|neovim|nvim|Editor Neovim, instalado somente se o comando nvim não existir

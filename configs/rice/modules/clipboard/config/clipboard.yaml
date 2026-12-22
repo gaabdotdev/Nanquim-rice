@@ -1,0 +1,14 @@
+# Área de transferência do RICE.
+# O histórico é opcional e pode ser desativado.
+history:
+  enabled: true
+  # Limite de itens mantidos pelo cliphist nas capturas iniciadas pelo RICE.
+  max_items: 200
+  # Imagens não são gravadas pelo observador do RICE, salvo se isto for true.
+  include_images: false
+  # Tamanho máximo, em caracteres, da prévia exibida na listagem.
+  preview_length: 80
+
+# O observador só é iniciado por `rice clipboard watch start`.
+watcher:
+  autostart: false

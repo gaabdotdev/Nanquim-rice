@@ -1,0 +1,97 @@
+# RICE — cores do Eza com a paleta Deep Atlantic.
+# O Eza 0.21 lê este arquivo em ~/.config/eza/theme.yml.
+colourful: true
+
+filekinds:
+  normal: {foreground: "#D6E1E5"}
+  directory: {foreground: "#85BBD5", is_bold: true}
+  symlink: {foreground: "#83D6C3"}
+  pipe: {foreground: "#82949C"}
+  block_device: {foreground: "#E5BF7A"}
+  char_device: {foreground: "#E5BF7A"}
+  socket: {foreground: "#82949C"}
+  special: {foreground: "#A7A6C9"}
+  executable: {foreground: "#A5C995"}
+  mount_point: {foreground: "#85BBD5"}
+
+perms:
+  user_read: {foreground: "#E5BF7A"}
+  user_write: {foreground: "#E17E83"}
+  user_execute_file: {foreground: "#A5C995"}
+  user_execute_other: {foreground: "#A5C995"}
+  group_read: {foreground: "#E5BF7A"}
+  group_write: {foreground: "#E17E83"}
+  group_execute: {foreground: "#A5C995"}
+  other_read: {foreground: "#E5BF7A"}
+  other_write: {foreground: "#E17E83"}
+  other_execute: {foreground: "#A5C995"}
+  special_user_file: {foreground: "#A7A6C9"}
+  special_other: {foreground: "#A7A6C9"}
+  attribute: {foreground: "#82949C"}
+
+size:
+  major: {foreground: "#82949C"}
+  minor: {foreground: "#83D6C3"}
+  number_byte: {foreground: "#A9BAC1"}
+  number_kilo: {foreground: "#A9BAC1"}
+  number_mega: {foreground: "#85BBD5"}
+  number_giga: {foreground: "#E5BF7A"}
+  number_huge: {foreground: "#E17E83"}
+  unit_byte: {foreground: "#82949C"}
+  unit_kilo: {foreground: "#82949C"}
+  unit_mega: {foreground: "#85BBD5"}
+  unit_giga: {foreground: "#E5BF7A"}
+  unit_huge: {foreground: "#E17E83"}
+
+users:
+  user_you: {foreground: "#D6E1E5"}
+  user_root: {foreground: "#E17E83"}
+  user_other: {foreground: "#82949C"}
+  group_yours: {foreground: "#D6E1E5"}
+  group_other: {foreground: "#82949C"}
+  group_root: {foreground: "#E17E83"}
+
+links:
+  normal: {foreground: "#85BBD5"}
+  multi_link_file: {foreground: "#85BBD5"}
+
+git:
+  new: {foreground: "#A5C995"}
+  modified: {foreground: "#E5BF7A"}
+  deleted: {foreground: "#E17E83"}
+  renamed: {foreground: "#85BBD5"}
+  typechange: {foreground: "#A7A6C9"}
+  ignored: {foreground: "#52666E"}
+  conflicted: {foreground: "#E17E83"}
+
+git_repo:
+  branch_main: {foreground: "#D6E1E5"}
+  branch_other: {foreground: "#85BBD5"}
+  git_clean: {foreground: "#A5C995"}
+  git_dirty: {foreground: "#E5BF7A"}
+
+punctuation: {foreground: "#52666E"}
+date: {foreground: "#82949C"}
+inode: {foreground: "#82949C"}
+blocks: {foreground: "#82949C"}
+header: {foreground: "#82949C"}
+octal: {foreground: "#83D6C3"}
+flags: {foreground: "#82949C"}
+
+symlink_path: {foreground: "#83D6C3"}
+control_char: {foreground: "#E5BF7A"}
+broken_symlink: {foreground: "#E17E83"}
+broken_path_overlay: {foreground: "#E17E83"}
+
+file_type:
+  image: {foreground: "#A7A6C9"}
+  video: {foreground: "#A7A6C9"}
+  music: {foreground: "#83D6C3"}
+  lossless: {foreground: "#83D6C3"}
+  crypto: {foreground: "#82949C"}
+  document: {foreground: "#D6E1E5"}
+  compressed: {foreground: "#E5BF7A"}
+  temp: {foreground: "#52666E"}
+  compiled: {foreground: "#85BBD5"}
+  build: {foreground: "#85BBD5"}
+  source: {foreground: "#A5C995"}

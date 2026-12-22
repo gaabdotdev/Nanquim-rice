@@ -1,0 +1,18 @@
+# RICE — opções do FZF com a paleta Deep Atlantic.
+# Carregado por FZF_DEFAULT_OPTS_FILE.
+
+--height=45%
+--layout=reverse
+--border=rounded
+--border-label-pos=2
+--info=inline-right
+--prompt=❯ 
+--pointer=›
+--marker=✓
+--color=bg:#111B20,bg+:#29414A,fg:#D6E1E5,fg+:#D6E1E5
+--color=hl:#83D6C3,hl+:#83D6C3
+--color=info:#82949C,prompt:#83D6C3,pointer:#83D6C3,marker:#A5C995
+--color=spinner:#85BBD5,header:#85BBD5,border:#33464D,label:#82949C
+--color=query:#D6E1E5
+--bind=ctrl-/:toggle-preview
+--preview-window=right:55%:border-left:wrap

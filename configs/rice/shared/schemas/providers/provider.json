@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rice://schemas/provider.json",
+  "title": "Descrição de provider",
+  "type": "object",
+  "required": [
+    "domain",
+    "name",
+    "version",
+    "kind",
+    "capabilities",
+    "priority",
+    "health"
+  ],
+  "properties": {
+    "domain": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "system",
+        "mock"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "integer"
+    },
+    "health": {
+      "type": "object",
+      "required": [
+        "available"
+      ],
+      "properties": {
+        "available": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

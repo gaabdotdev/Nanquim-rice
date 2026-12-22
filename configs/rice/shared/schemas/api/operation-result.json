@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rice://schemas/operation-result.json",
+  "title": "Resultado de operação",
+  "type": "object",
+  "required": [
+    "operation",
+    "ok",
+    "exit_code",
+    "stdout",
+    "stderr",
+    "duration_ms",
+    "correlation_id",
+    "backend_version"
+  ],
+  "properties": {
+    "operation": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ok": {
+      "type": "boolean"
+    },
+    "exit_code": {
+      "type": "integer"
+    },
+    "error_code": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "data": {},
+    "stdout": {
+      "type": "string"
+    },
+    "stderr": {
+      "type": "string"
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "correlation_id": {
+      "type": "string"
+    },
+    "request_id": {
+      "type": "string"
+    },
+    "backend_version": {
+      "type": "string"
+    },
+    "mock": {
+      "type": "boolean"
+    }
+  }
+}

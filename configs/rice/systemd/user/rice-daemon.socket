@@ -1,0 +1,12 @@
+[Unit]
+Description=RICE — socket local do daemon
+Documentation=file://%h/Documentos/gitHub/RICE/docs/platform/DAEMON.md
+
+[Socket]
+ListenStream=%t/rice/rice.sock
+SocketMode=0600
+DirectoryMode=0700
+Accept=no
+
+[Install]
+WantedBy=sockets.target

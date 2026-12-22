@@ -1,0 +1,20 @@
+# Gaab Homelab — minimal zshrc (installed only if ~/.zshrc is missing)
+
+export PATH="$HOME/.local/bin:$HOME/.local/share/fnm:$PATH"
+
+# History
+HISTSIZE=50000
+SAVEHIST=50000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+
+# Aliases (only if tools exist)
+command -v eza >/dev/null && alias ls='eza --group-directories-first'
+command -v bat >/dev/null && alias cat='bat --paging=never'
+command -v fzf >/dev/null && eval "$(fzf --zsh 2>/dev/null)" || true
+
+# fnm
+if command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+autoload -Uz compinit && compinit

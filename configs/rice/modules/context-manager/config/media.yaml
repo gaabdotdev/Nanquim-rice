@@ -1,0 +1,11 @@
+name: media
+title: Media
+description: Reprodução de mídia. O controle usa os players MPRIS disponíveis.
+kitty_session: null
+applications: []
+workspaces: []
+tools:
+  - playerctl
+optional_services: []
+do_not_disturb: false
+power_profile: null

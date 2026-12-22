@@ -1,0 +1,68 @@
+# RICE — Atuin com histórico local.
+# A sincronização automática fica desativada. Nenhum histórico é enviado
+# a servidores externos por esta configuração.
+
+auto_sync = false
+update_check = false
+sync_address = "https://api.atuin.sh"
+
+dialect = "us"
+style = "compact"
+inline_height = 18
+invert = false
+show_preview = true
+show_help = true
+show_tabs = true
+exit_mode = "return-original"
+
+# Enter coloca o comando selecionado na linha de edição, para revisão
+# antes da execução.
+enter_accept = false
+
+search_mode = "fuzzy"
+filter_mode = "global"
+filter_mode_shell_up_key_binding = "directory"
+
+# Ignora comandos que costumam conter credenciais.
+secrets_filter = true
+
+history_filter = [
+  "^export .*?(TOKEN|SECRET|PASSWORD|PASSWD|API_KEY|ACCESS_KEY)=",
+  "^.*?(TOKEN|SECRET|PASSWORD|PASSWD|API_KEY)=",
+  "^curl .*(-H|--header) .*[Aa]uthorization",
+  "^sshpass ",
+  "^mysql .* -p[^ ]",
+]
+
+# Diretórios cujo histórico não deve ser registrado.
+cwd_filter = [
+  "^/run/secrets",
+  "^/home/[^/]+/\\.ssh",
+  "^/home/[^/]+/\\.gnupg",
+  "^/home/[^/]+/\\.password-store",
+]
+
+# Retenção: o Atuin mantém o histórico local no banco SQLite.
+# Para limitar o tamanho, use periodicamente:
+#   atuin history prune
+# Não há exclusão automática configurada, para não apagar histórico sem pedido.
+
+[search]
+filters = ["global", "directory", "session", "workspace", "host"]
+
+[sync]
+records = true
+
+[daemon]
+enabled = false
+
+[theme]
+name = "deep-atlantic"
+
+[preview]
+strategy = "auto"
+max_preview_height = 4
+
+[stats]
+common_prefix = ["sudo"]
+common_subcommands = ["git", "docker", "rice", "mise", "kubectl", "systemctl"]

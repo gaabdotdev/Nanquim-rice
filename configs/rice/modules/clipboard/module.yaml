@@ -1,0 +1,31 @@
+name: clipboard
+version: 1.0.0
+description: Área de transferência Wayland com wl-clipboard e histórico opcional pelo cliphist.
+entrypoint: python/commands.py
+cli:
+  names:
+    - clipboard
+dependencies:
+  modules: []
+  commands:
+    - wl-copy
+    - wl-paste
+packages:
+  required:
+    - wl-clipboard
+  optional:
+    - cliphist
+deploy:
+  - source: config/clipboard.yaml
+    destination: ${XDG_CONFIG_HOME}/rice/clipboard.yaml
+    method: symlink
+services: []
+permissions:
+  - Leitura e escrita da área de transferência da sessão Wayland do usuário.
+  - O conteúdo da área de transferência não é enviado a serviços externos.
+  - O histórico pode ser desativado, pausado e apagado.
+optional_features:
+  - Histórico pelo cliphist
+tests:
+  - tests/unit/test_clipboard.py
+installation_state: source

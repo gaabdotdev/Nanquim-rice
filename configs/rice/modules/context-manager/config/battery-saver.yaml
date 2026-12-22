@@ -1,0 +1,11 @@
+name: battery-saver
+title: Battery Saver
+description: Economia de energia. O perfil sugere battery-saver no power-profiles-daemon, aplicado somente com --apply-settings e confirmação.
+kitty_session: null
+applications: []
+workspaces: []
+tools:
+  - powerprofilesctl
+optional_services: []
+do_not_disturb: false
+power_profile: battery-saver

@@ -1,0 +1,26 @@
+name: security
+version: 1.0.0
+description: Auditoria somente leitura de firewall, SSH, permissões e serviços.
+entrypoint: python/commands.py
+cli:
+  names:
+    - security
+dependencies:
+  modules: []
+  commands:
+    - ss
+    - systemctl
+packages:
+  required: []
+  optional:
+    - nftables
+deploy: []
+services: []
+permissions:
+  - Somente leitura.
+  - Não altera firewall, SSH nem serviços.
+  - Não lê o conteúdo de chaves privadas.
+optional_features: []
+tests:
+  - tests/security/test_security.py
+installation_state: source

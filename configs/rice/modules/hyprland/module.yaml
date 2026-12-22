@@ -1,0 +1,107 @@
+name: hyprland
+version: 1.0.0
+description: Configuração operacional modular do Hyprland e controle das áreas de trabalho.
+entrypoint: python/commands.py
+cli:
+  names:
+    - hyprland
+    - workspace
+dependencies:
+  modules: []
+  commands:
+    - hyprctl
+    - Hyprland
+packages:
+  required:
+    - hyprland
+  optional: []
+deploy:
+  - source: config/hyprland.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/hyprland.lua
+    method: symlink
+  - source: config/environment/xdg.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/environment/xdg.lua
+    method: symlink
+  - source: config/environment/wayland.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/environment/wayland.lua
+    method: symlink
+  - source: config/environment/applications.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/environment/applications.lua
+    method: symlink
+  - source: config/environment/session.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/environment/session.lua
+    method: symlink
+  - source: config/monitors/detection.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/monitors/detection.lua
+    method: symlink
+  - source: config/monitors/profiles.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/monitors/profiles.lua
+    method: symlink
+  - source: config/input/keyboard.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/input/keyboard.lua
+    method: symlink
+  - source: config/input/mouse.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/input/mouse.lua
+    method: symlink
+  - source: config/input/touchpad.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/input/touchpad.lua
+    method: symlink
+  - source: config/workspaces/definitions.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/workspaces/definitions.lua
+    method: symlink
+  - source: config/workspaces/rules.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/workspaces/rules.lua
+    method: symlink
+  - source: config/keybindings/terminal.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/terminal.lua
+    method: symlink
+  - source: config/keybindings/navigation.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/navigation.lua
+    method: symlink
+  - source: config/keybindings/window-management.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/window-management.lua
+    method: symlink
+  - source: config/keybindings/workspaces.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/workspaces.lua
+    method: symlink
+  - source: config/keybindings/media.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/media.lua
+    method: symlink
+  - source: config/keybindings/hardware.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/hardware.lua
+    method: symlink
+  - source: config/keybindings/utilities.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/utilities.lua
+    method: symlink
+  - source: config/keybindings/reserved.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/keybindings/reserved.lua
+    method: symlink
+  - source: config/window-rules/functionality.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/window-rules/functionality.lua
+    method: symlink
+  - source: config/window-rules/dialogs.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/window-rules/dialogs.lua
+    method: symlink
+  - source: config/autostart/services.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/autostart/services.lua
+    method: symlink
+  - source: config/autostart/applications.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/autostart/applications.lua
+    method: symlink
+  - source: config/programs/defaults.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/programs/defaults.lua
+    method: symlink
+  - source: config/integrations/terminal.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/integrations/terminal.lua
+    method: symlink
+  - source: config/integrations/services.lua
+    destination: ${XDG_CONFIG_HOME}/hypr/integrations/services.lua
+    method: symlink
+services: []
+permissions:
+  - Acesso ao socket de comando do Hyprland da sessão do usuário.
+optional_features:
+  - Perfis de monitor por saída.
+tests:
+  - tests/unit/test_hyprland_config.py
+installation_state: source

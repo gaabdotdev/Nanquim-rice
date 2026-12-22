@@ -1,0 +1,24 @@
+Medição em 2026-12-21, processo Quickshell da RICE Island no Hyprland 0.55.2, monitor HDMI-A-1 1920 × 1080 a 74,973 Hz.
+
+Inicialização até a resposta de status: 0,390 s. O tempo inclui a chamada do comando rice island start.
+
+CPU instantânea, calculada pela diferença de /proc/<pid>/stat:
+IDLE: 0,33% em 3 s
+IDLE: 0,33% em 3 s
+Transições repetidas: 10,00% em 4 s
+IDLE após as transições: 0,50% em 2 s
+
+Memória residente:
+IDLE: 210396 KiB e 208632 KiB
+Durante transições: 210908 KiB
+IDLE após as transições: 209696 KiB
+VmHWM observado antes do reinício: 217072 KiB
+Threads: 21
+
+Cadência de quadros registrada pelo FrameAnimation durante a validação de 2026-12-21:
+232 amostras, mediana 13,35 ms, p95 13,65 ms, máximo 15,23 ms.
+A frequência do monitor é 74,973 Hz, equivalente a cerca de 13,34 ms por quadro.
+
+100 transições consecutivas terminaram no destino em 7,93 s.
+Camadas com namespace rice-island: 1.
+Área reservada do monitor: [0, 0, 0, 0].

@@ -1,0 +1,33 @@
+name: screenshots
+version: 1.0.0
+description: Capturas de tela com grim e slurp, e gravação de tela com wf-recorder.
+entrypoint: python/commands.py
+cli:
+  names:
+    - screenshots
+dependencies:
+  modules: []
+  commands:
+    - grim
+    - slurp
+packages:
+  required:
+    - grim
+    - slurp
+  optional:
+    - wl-clipboard
+    - wf-recorder
+deploy:
+  - source: config/screenshots.yaml
+    destination: ${XDG_CONFIG_HOME}/rice/screenshots.yaml
+    method: symlink
+services: []
+permissions:
+  - Captura da tela da sessão Wayland somente quando solicitada.
+  - A gravação não é iniciada automaticamente.
+optional_features:
+  - Cópia da captura para a área de transferência
+  - Gravação de tela com áudio
+tests:
+  - tests/unit/test_screenshots.py
+installation_state: source

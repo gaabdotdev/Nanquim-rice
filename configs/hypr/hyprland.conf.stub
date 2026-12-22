@@ -1,0 +1,31 @@
+# Minimal Hyprland fallback — replaced by Panacea when module 14 runs.
+# Services (docker, ssh, ollama) do NOT depend on this session.
+
+$mainMod = SUPER
+exec-once = foot
+
+# PT-BR ABNT2 (gaab-homelab default)
+input {
+    kb_layout = br
+    kb_variant = abnt2
+    kb_model = pc105
+    follow_mouse = 1
+}
+
+bind = $mainMod, Return, exec, foot
+bind = $mainMod, Q, killactive
+bind = $mainMod SHIFT, E, exit
+
+general {
+    gaps_in = 4
+    gaps_out = 8
+    border_size = 1
+}
+
+decoration {
+    rounding = 8
+}
+
+misc {
+    disable_hyprland_logo = true
+}

@@ -1,0 +1,3 @@
+singleton Colors 1.0 colors.qml
+singleton Dimensions 1.0 dimensions.qml
+singleton Motion 1.0 motion.qml

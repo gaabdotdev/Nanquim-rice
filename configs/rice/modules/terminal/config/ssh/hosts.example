@@ -1,0 +1,26 @@
+# Exemplo de hosts para o futuro homelab.
+# Copie as entradas desejadas para ~/.config/rice-terminal/ssh/hosts
+# ou para ~/.ssh/config. Este arquivo de exemplo não é carregado automaticamente.
+#
+# O sshpick lista os hosts definidos nesses arquivos.
+# Substitua os endereços e usuários pelos valores reais antes de usar.
+
+# Host homelab
+#     HostName 192.0.2.10
+#     User usuario
+#     IdentityFile ~/.ssh/id_ed25519
+#     IdentitiesOnly yes
+#
+# Host homelab-tmux
+#     HostName 192.0.2.10
+#     User usuario
+#     RequestTTY yes
+#     RemoteCommand tmux new-session -A -s homelab
+#
+# Sessão persistente no servidor:
+#   ssh -t homelab 'tmux new-session -A -s homelab'
+# A sessão continua no servidor se a conexão cair, e o mesmo comando a retoma.
+#
+# Integração do Kitty:
+#   kitten ssh homelab
+# O kitten ssh copia o terminfo do Kitty e a integração do shell quando possível.

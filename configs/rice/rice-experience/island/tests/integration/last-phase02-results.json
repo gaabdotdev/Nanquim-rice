@@ -1,0 +1,805 @@
+[
+  {
+    "name": "adaptador da plataforma conectado",
+    "result": "PASS",
+    "detail": {
+      "enabled": true,
+      "connected": true,
+      "running": true,
+      "restarts": 5,
+      "messages": 703,
+      "lastError": ""
+    }
+  },
+  {
+    "name": "estado do player disponível no modelo de apresentação",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "player": "brave.instance204899",
+      "identity": "Brave",
+      "status": "paused",
+      "title": "Garota Fofinha Na Webcam - EPORNER",
+      "artist": "",
+      "album": "",
+      "durationMs": 396423,
+      "positionMs": 35873,
+      "positionAnchorMs": 35873,
+      "rate": 0,
+      "trackId": "/com/brave/MediaPlayer2/TrackList/Track80869FCFC8852DF727FF4E4C884B877E",
+      "players": [
+        {
+          "player": "brave.instance204899",
+          "status": "paused",
+          "identity": "Brave"
+        }
+      ],
+      "manualPlayer": null,
+      "capabilities": {
+        "control": true,
+        "seek": true,
+        "next": false,
+        "previous": false,
+        "play": true,
+        "pause": true
+      },
+      "controls": {
+        "playPause": true,
+        "next": false,
+        "previous": false,
+        "seek": true
+      }
+    }
+  },
+  {
+    "name": "mídia real exibida em COMPACT",
+    "result": "PASS",
+    "detail": {
+      "state": "COMPACT",
+      "event": "media.track.changed",
+      "geometry": {
+        "width": 420,
+        "height": 36,
+        "radius": 18,
+        "x": 750,
+        "y": 15,
+        "centerX": 960,
+        "targetWidth": 420,
+        "targetHeight": 36,
+        "animationProgress": 1,
+        "lastDuration": 220
+      }
+    }
+  },
+  {
+    "name": "capa da mídia carregada na cápsula",
+    "result": "PASS",
+    "detail": {
+      "status": "ready",
+      "x": 16,
+      "y": 7,
+      "size": 22,
+      "opacity": 0.9939894815927873,
+      "visible": true
+    }
+  },
+  {
+    "name": "clique na cápsula de mídia abre o player expandido",
+    "result": "PASS",
+    "detail": {
+      "state": "EXPANDED",
+      "context": "media"
+    }
+  },
+  {
+    "name": "capa expandida maior que a capa compacta",
+    "result": "PASS",
+    "detail": {
+      "status": "ready",
+      "x": 16,
+      "y": 100,
+      "size": 112,
+      "opacity": 1,
+      "visible": true
+    }
+  },
+  {
+    "name": "capa permanece visível durante a expansão",
+    "result": "PASS",
+    "detail": {
+      "status": "ready",
+      "x": 8.175342333889432,
+      "y": 100,
+      "size": 112,
+      "opacity": 0.9534366741382995,
+      "visible": true
+    }
+  },
+  {
+    "name": "largura expandida respeita o limite de 600 px",
+    "result": "PASS",
+    "detail": 600
+  },
+  {
+    "name": "progresso da reprodução disponível",
+    "result": "PASS",
+    "detail": 35873
+  },
+  {
+    "name": "notificação durante o painel expandido não fecha o painel",
+    "result": "PASS",
+    "detail": {
+      "state": "EXPANDED",
+      "outside": 6
+    }
+  },
+  {
+    "name": "seção de letras indisponível permanece oculta",
+    "result": "PASS",
+    "detail": {
+      "lyrics": {
+        "state": "not_found",
+        "provider": "lrclib",
+        "lines": 0,
+        "currentLine": -1,
+        "cached": false,
+        "open": true,
+        "message": "Letra não encontrada"
+      },
+      "heights": [
+        344,
+        344
+      ]
+    }
+  },
+  {
+    "name": "fechar o player retorna a um estado coerente",
+    "result": "PASS",
+    "detail": {
+      "currentState": "COMPACT",
+      "targetState": "COMPACT",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "COMPACT",
+      "transitionCount": 751,
+      "interruptionCount": 425,
+      "ignoredRequests": 111,
+      "rejectedRequests": 4,
+      "lastRequest": "COMPACT",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "volume durante a música assume a cápsula",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-977",
+      "type": "audio.volume.changed",
+      "originalType": "audio.volume.changed",
+      "kind": "volume",
+      "origin": "test",
+      "timestamp": "2026-12-22T00:53:42.136Z",
+      "timestampMs": 1797900822136,
+      "priority": "HIGH",
+      "priorityRank": 50,
+      "priorityClass": "P2",
+      "title": "audio.volume.changed",
+      "content": "",
+      "context": "sistema",
+      "dedupeKey": "audio:volume",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "volume": 61,
+        "muted": false
+      },
+      "duration": 2200,
+      "expiresAt": 1797900824336,
+      "groupKey": "volume",
+      "coalesce": "volume",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900822136
+    }
+  },
+  {
+    "name": "após o volume, a música ainda relevante volta à cápsula",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-976",
+      "type": "media.track.changed",
+      "originalType": "media.track.changed",
+      "kind": "media",
+      "origin": "test",
+      "timestamp": "2026-12-22T00:53:41.884Z",
+      "timestampMs": 1797900821884,
+      "priority": "NORMAL",
+      "priorityRank": 20,
+      "priorityClass": "P2",
+      "title": "Faixa de concorrência",
+      "content": "",
+      "context": "midia",
+      "dedupeKey": "media:media",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "title": "Faixa de concorrência",
+        "artist": "Artista",
+        "playing": true
+      },
+      "duration": 6000,
+      "expiresAt": 1797900827884,
+      "groupKey": "media",
+      "coalesce": "media",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900821884
+    }
+  },
+  {
+    "name": "notificação durante a música é apresentada",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-979",
+      "type": "notification.received",
+      "originalType": "notification.received",
+      "kind": "notification",
+      "origin": "test",
+      "timestamp": "2026-12-22T00:53:44.737Z",
+      "timestampMs": 1797900824737,
+      "priority": "NORMAL",
+      "priorityRank": 30,
+      "priorityClass": "P2",
+      "title": "Notificação durante música",
+      "content": "Corpo",
+      "context": "atividade",
+      "dedupeKey": "notification:notification:9002",
+      "similarityKey": "similar:|notificação durante música",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "title": "Notificação durante música",
+        "body": "Corpo",
+        "urgency": 1,
+        "notificationId": 9002
+      },
+      "duration": 4200,
+      "expiresAt": 1797900828937,
+      "groupKey": "notification:9002",
+      "coalesce": "notification:9002",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900824737
+    }
+  },
+  {
+    "name": "volume durante a notificação é apresentado",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-981",
+      "type": "audio.volume.changed",
+      "originalType": "audio.volume.changed",
+      "kind": "volume",
+      "origin": "test",
+      "timestamp": "2026-12-22T00:53:45.351Z",
+      "timestampMs": 1797900825351,
+      "priority": "HIGH",
+      "priorityRank": 50,
+      "priorityClass": "P2",
+      "title": "audio.volume.changed",
+      "content": "",
+      "context": "sistema",
+      "dedupeKey": "audio:volume",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "volume": 20,
+        "muted": false
+      },
+      "duration": 2200,
+      "expiresAt": 1797900827551,
+      "groupKey": "volume",
+      "coalesce": "volume",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900825351
+    }
+  },
+  {
+    "name": "mute apresentado",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-982",
+      "type": "audio.mute.changed",
+      "originalType": "audio.mute.changed",
+      "kind": "volume",
+      "origin": "test",
+      "timestamp": "2026-12-22T00:53:45.926Z",
+      "timestampMs": 1797900825926,
+      "priority": "HIGH",
+      "priorityRank": 50,
+      "priorityClass": "P2",
+      "title": "audio.mute.changed",
+      "content": "",
+      "context": "sistema",
+      "dedupeKey": "audio:volume",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "volume": 20,
+        "muted": true
+      },
+      "duration": 2200,
+      "expiresAt": 1797900828126,
+      "groupKey": "volume",
+      "coalesce": "volume",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900825926
+    }
+  },
+  {
+    "name": "volume durante o recolhimento termina em COMPACT",
+    "result": "PASS",
+    "detail": {
+      "state": {
+        "currentState": "COMPACT",
+        "targetState": "COMPACT",
+        "previousStableState": "EXPANDED",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 763,
+        "interruptionCount": 426,
+        "ignoredRequests": 111,
+        "rejectedRequests": 4,
+        "lastRequest": "COMPACT",
+        "lastResult": "retargeted"
+      },
+      "event": {
+        "id": "island-event-983",
+        "type": "audio.volume.changed",
+        "originalType": "audio.volume.changed",
+        "kind": "volume",
+        "origin": "test",
+        "timestamp": "2026-12-22T00:53:46.873Z",
+        "timestampMs": 1797900826873,
+        "priority": "HIGH",
+        "priorityRank": 50,
+        "priorityClass": "P2",
+        "title": "audio.volume.changed",
+        "content": "",
+        "context": "sistema",
+        "dedupeKey": "audio:volume",
+        "similarityKey": "",
+        "actions": [],
+        "capabilities": [],
+        "groupCount": 1,
+        "payload": {
+          "volume": 77,
+          "muted": false
+        },
+        "duration": 2200,
+        "expiresAt": 1797900829073,
+        "groupKey": "volume",
+        "coalesce": "volume",
+        "correlationId": null,
+        "state": "active",
+        "presentationState": "visible",
+        "present": true,
+        "updates": 1,
+        "receivedAt": 1797900826873
+      }
+    }
+  },
+  {
+    "name": "evento durante animação interrompida é apresentado",
+    "result": "PASS",
+    "detail": {
+      "state": {
+        "currentState": "COMPACT",
+        "targetState": "COMPACT",
+        "previousStableState": "IDLE",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 767,
+        "interruptionCount": 428,
+        "ignoredRequests": 111,
+        "rejectedRequests": 4,
+        "lastRequest": "COMPACT",
+        "lastResult": "retargeted"
+      },
+      "event": {
+        "id": "island-event-984",
+        "type": "notification.received",
+        "originalType": "notification.received",
+        "kind": "notification",
+        "origin": "test",
+        "timestamp": "2026-12-22T00:53:47.568Z",
+        "timestampMs": 1797900827568,
+        "priority": "NORMAL",
+        "priorityRank": 30,
+        "priorityClass": "P2",
+        "title": "Durante interrupção",
+        "content": "",
+        "context": "atividade",
+        "dedupeKey": "notification:notification:9004",
+        "similarityKey": "similar:|durante interrupção",
+        "actions": [],
+        "capabilities": [],
+        "groupCount": 1,
+        "payload": {
+          "title": "Durante interrupção",
+          "urgency": 1,
+          "notificationId": 9004
+        },
+        "duration": 3000,
+        "expiresAt": 1797900830568,
+        "groupKey": "notification:9004",
+        "coalesce": "notification:9004",
+        "correlationId": null,
+        "state": "active",
+        "presentationState": "visible",
+        "present": true,
+        "updates": 1,
+        "receivedAt": 1797900827568
+      }
+    }
+  },
+  {
+    "name": "15 alterações de volume agrupadas",
+    "result": "PASS",
+    "detail": {
+      "activeEvent": {
+        "id": "island-event-985",
+        "type": "audio.volume.changed",
+        "originalType": "audio.volume.changed",
+        "kind": "volume",
+        "origin": "test",
+        "timestamp": "2026-12-22T00:53:48.563Z",
+        "timestampMs": 1797900828563,
+        "priority": "HIGH",
+        "priorityRank": 50,
+        "priorityClass": "P2",
+        "title": "audio.volume.changed",
+        "content": "",
+        "context": "sistema",
+        "dedupeKey": "audio:volume",
+        "similarityKey": "",
+        "actions": [],
+        "capabilities": [],
+        "groupCount": 1,
+        "payload": {
+          "volume": 44,
+          "muted": false
+        },
+        "duration": 2200,
+        "expiresAt": 1797900830763,
+        "groupKey": "volume",
+        "coalesce": "volume",
+        "correlationId": null,
+        "state": "active",
+        "presentationState": "visible",
+        "present": true,
+        "updates": 15,
+        "receivedAt": 1797900828018
+      },
+      "queuedCount": 0,
+      "queue": [],
+      "receivedCount": 15,
+      "coalescedCount": 14,
+      "cancelledCount": 0,
+      "expiredCount": 0,
+      "discardedCount": 0,
+      "groupedCount": 0,
+      "deduplicatedCount": 14,
+      "agedPromotions": 0,
+      "activity": [
+        {
+          "id": "island-event-985",
+          "type": "audio.volume.changed",
+          "kind": "volume",
+          "origin": "test",
+          "priorityClass": "P2",
+          "timestamp": "2026-12-22T00:53:48.563Z",
+          "title": "audio.volume.changed",
+          "content": "",
+          "context": "sistema",
+          "status": "active",
+          "count": 1,
+          "notificationId": null,
+          "mock": false
+        }
+      ],
+      "staleCount": 0,
+      "duplicateCount": 0,
+      "suppressedCount": 0,
+      "holdCompact": false,
+      "interactionActive": false,
+      "notificationsSuppressed": false,
+      "lastReason": "deduplicated",
+      "history": [
+        {
+          "id": "island-event-985",
+          "type": "audio.volume.changed",
+          "kind": "volume",
+          "state": "active",
+          "origin": "test",
+          "priority": "HIGH"
+        }
+      ]
+    }
+  },
+  {
+    "name": "troca de faixa atualiza a cápsula sem nova transição",
+    "result": "PASS",
+    "detail": {
+      "transitions": [
+        771,
+        771
+      ],
+      "event": {
+        "id": "island-event-1000",
+        "type": "media.track.changed",
+        "originalType": "media.track.changed",
+        "kind": "media",
+        "origin": "test",
+        "timestamp": "2026-12-22T00:53:49.220Z",
+        "timestampMs": 1797900829220,
+        "priority": "NORMAL",
+        "priorityRank": 20,
+        "priorityClass": "P2",
+        "title": "Primeira faixa",
+        "content": "",
+        "context": "midia",
+        "dedupeKey": "media:media",
+        "similarityKey": "",
+        "actions": [],
+        "capabilities": [],
+        "groupCount": 1,
+        "payload": {
+          "title": "Segunda faixa",
+          "playing": true
+        },
+        "duration": 5000,
+        "expiresAt": 1797900834220,
+        "groupKey": "media",
+        "coalesce": "media",
+        "correlationId": null,
+        "state": "active",
+        "presentationState": "visible",
+        "present": true,
+        "updates": 2,
+        "receivedAt": 1797900828927
+      }
+    }
+  },
+  {
+    "name": "cem eventos consecutivos mantêm a fila limitada",
+    "result": "PASS",
+    "detail": {
+      "queue": 7,
+      "received": 100,
+      "seconds": 3.98
+    }
+  },
+  {
+    "name": "cem eventos processados sem travar o IPC",
+    "result": "PASS",
+    "detail": 3.98
+  },
+  {
+    "name": "evento antigo não é apresentado",
+    "result": "PASS",
+    "detail": {
+      "ok": false,
+      "message": "stale",
+      "result": {
+        "accepted": false,
+        "reason": "stale",
+        "active": null,
+        "presentationChanged": false,
+        "event": null
+      },
+      "events": {
+        "activeEvent": null,
+        "queuedCount": 0,
+        "queue": [],
+        "receivedCount": 1,
+        "coalescedCount": 0,
+        "cancelledCount": 0,
+        "expiredCount": 0,
+        "discardedCount": 0,
+        "groupedCount": 0,
+        "deduplicatedCount": 0,
+        "agedPromotions": 0,
+        "activity": [],
+        "staleCount": 1,
+        "duplicateCount": 0,
+        "suppressedCount": 0,
+        "holdCompact": false,
+        "interactionActive": false,
+        "notificationsSuppressed": false,
+        "lastReason": "stale",
+        "history": [
+          {
+            "id": "island-event-1102",
+            "type": "notification.received",
+            "kind": "notification",
+            "state": "discarded",
+            "origin": "test",
+            "priority": "NORMAL"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Mock Mode de mídia preservado",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-1103",
+      "type": "media.track.changed",
+      "originalType": "media.track.changed",
+      "kind": "media",
+      "origin": "mock",
+      "timestamp": "2026-12-22T00:53:54.045Z",
+      "timestampMs": 1797900834045,
+      "priority": "CRITICAL",
+      "priorityRank": 60,
+      "priorityClass": "P0",
+      "title": "Faixa de demonstração",
+      "content": "",
+      "context": "midia",
+      "dedupeKey": "media:media",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "title": "Faixa de demonstração",
+        "artist": "Artista simulado",
+        "playing": true,
+        "mock": true
+      },
+      "duration": 4000,
+      "expiresAt": 1797900838045,
+      "groupKey": "media",
+      "coalesce": "media",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900834045
+    }
+  },
+  {
+    "name": "Mock Mode de notificação preservado",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-1104",
+      "type": "notification.received",
+      "originalType": "notification.received",
+      "kind": "notification",
+      "origin": "mock",
+      "timestamp": "2026-12-22T00:53:54.299Z",
+      "timestampMs": 1797900834299,
+      "priority": "CRITICAL",
+      "priorityRank": 60,
+      "priorityClass": "P0",
+      "title": "Backup concluído",
+      "content": "A cópia de segurança terminou sem erros.",
+      "context": "atividade",
+      "dedupeKey": "",
+      "similarityKey": "similar:rice|backup concluído",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "title": "Backup concluído",
+        "body": "A cópia de segurança terminou sem erros.",
+        "source": "RICE",
+        "mock": true
+      },
+      "duration": 4000,
+      "expiresAt": 1797900838299,
+      "groupKey": "",
+      "coalesce": "",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 1,
+      "receivedAt": 1797900834299
+    }
+  },
+  {
+    "name": "expansão sem contexto de mídia mantém o conteúdo da Fase 01",
+    "result": "PASS",
+    "detail": "overview"
+  },
+  {
+    "name": "adaptador reinicia e reconecta após encerramento",
+    "result": "PASS",
+    "detail": {
+      "enabled": true,
+      "connected": true,
+      "running": true,
+      "restarts": 6,
+      "messages": 738,
+      "lastError": ""
+    }
+  },
+  {
+    "name": "estado da mídia recuperado após a reconexão",
+    "result": "PASS",
+    "detail": {
+      "available": true,
+      "player": "brave.instance204899",
+      "identity": "Brave",
+      "status": "paused",
+      "title": "Garota Fofinha Na Webcam - EPORNER",
+      "artist": "",
+      "album": "",
+      "durationMs": 396423,
+      "positionMs": 35873,
+      "positionAnchorMs": 35873,
+      "rate": 0,
+      "trackId": "/com/brave/MediaPlayer2/TrackList/Track80869FCFC8852DF727FF4E4C884B877E",
+      "players": [
+        {
+          "player": "brave.instance204899",
+          "status": "paused",
+          "identity": "Brave"
+        }
+      ],
+      "manualPlayer": null,
+      "capabilities": {
+        "control": true,
+        "seek": true,
+        "next": false,
+        "previous": false,
+        "play": true,
+        "pause": true
+      },
+      "controls": {
+        "playPause": true,
+        "next": false,
+        "previous": false,
+        "seek": true
+      }
+    }
+  },
+  {
+    "name": "ilha continua no mesmo processo após a reconexão",
+    "result": "PASS",
+    "detail": null
+  }
+]

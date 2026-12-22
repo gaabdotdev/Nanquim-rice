@@ -1,0 +1,12 @@
+[Unit]
+Description=RICE — socket local do modo simulado
+Documentation=file://%h/Documentos/gitHub/RICE/docs/platform/UI-SANDBOX.md
+
+[Socket]
+ListenStream=%t/rice/mock/rice.sock
+SocketMode=0600
+DirectoryMode=0700
+Accept=no
+
+[Install]
+WantedBy=sockets.target

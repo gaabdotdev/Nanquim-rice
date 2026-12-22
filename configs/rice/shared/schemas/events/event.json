@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "rice://schemas/event.json",
+  "title": "Evento da plataforma",
+  "type": "object",
+  "required": [
+    "id",
+    "sequence",
+    "name",
+    "schema_version",
+    "occurred_at",
+    "timestamp",
+    "source",
+    "payload"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Campo preservado do contrato da v0.1."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

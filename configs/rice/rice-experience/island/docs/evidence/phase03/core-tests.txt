@@ -1,0 +1,124 @@
+........................../usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 190251 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=8>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=11>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 190260 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=10>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=13>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=12>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=15>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 190319 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......./usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=8 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/json/decoder.py:361: ResourceWarning: unclosed file <_io.FileIO name=11 mode='rb' closefd=True>
+  obj, end = self.scan_once(s, idx)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 191645 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 191648 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=8>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=11>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=10>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=13>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 191794 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=8>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=11>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.............../usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193467 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193471 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=12>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=15>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193565 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=14>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:277: ResourceWarning: unclosed file <_io.BufferedReader name=17>
+  for inst in _active[:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=12>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=16>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=14>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=17>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=12>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name=15>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193780 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193783 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+../usr/lib/python3.13/subprocess.py:1140: ResourceWarning: subprocess 193877 is still running
+  _warn("subprocess %s is still running" % self.pid,
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./usr/lib/python3.13/subprocess.py:832: ResourceWarning: unclosed file <_io.BufferedReader name=15>
+  _cleanup()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.........../home/gaab/Documentos/gitHub/RICE/tests/security/test_platform_security.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/proc/net/tcp' mode='r' encoding='UTF-8'>
+  for line in open(table).read().splitlines()[1:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/gaab/Documentos/gitHub/RICE/tests/security/test_platform_security.py:64: ResourceWarning: unclosed file <_io.TextIOWrapper name='/proc/net/tcp6' mode='r' encoding='UTF-8'>
+  for line in open(table).read().splitlines()[1:]:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..............................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 267 tests in 170.262s
+
+OK
+
+PERFORMANCE {"daemon_startup_until_ping_ms": 187.709, "providers_health": {"samples": 5, "min_ms": 1.86, "median_ms": 1.9, "p95_ms": 4.72, "max_ms": 4.72}, "adapter_media.status": {"samples": 3, "min_ms": 65.024, "median_ms": 67.488, "p95_ms": 68.343, "max_ms": 68.343}, "adapter_desktop.workspaces": {"samples": 3, "min_ms": 62.578, "median_ms": 62.925, "p95_ms": 63.586, "max_ms": 63.586}, "adapter_system.health": {"samples": 3, "min_ms": 394.131, "median_ms": 394.321, "p95_ms": 398.143, "max_ms": 398.143}, "adapter_power.status": {"samples": 3, "min_ms": 379.722, "median_ms": 382.652, "p95_ms": 393.017, "max_ms": 393.017}, "cli_version": {"samples": 5, "min_ms": 149.914, "median_ms": 151.386, "p95_ms": 153.131, "max_ms": 153.131}, "cli_modules_list_via_daemon": {"samples": 5, "min_ms": 235.303, "median_ms": 237.19, "p95_ms": 241.885, "max_ms": 241.885}, "cli_modules_list_local": {"samples": 5, "min_ms": 237.065, "median_ms": 238.173, "p95_ms": 243.2, "max_ms": 243.2}, "daemon_reported_startup_ms": 0.139, "event_publish_with_subscriber": {"samples": 500, "min_ms": 0.011, "median_ms": 0.018, "p95_ms": 0.026, "max_ms": 0.156}, "daemon_idle_cpu_percent": 0.0, "daemon_idle_rss_kib": 45832, "mock_daemon_rss_kib": 32336, "job_submit_response": {"samples": 5, "min_ms": 0.445, "median_ms": 0.574, "p95_ms": 1.124, "max_ms": 1.124}, "mock_benchmark_job_total_ms": 1627.925, "rpc_ping": {"samples": 200, "min_ms": 0.122, "median_ms": 0.13, "p95_ms": 0.203, "max_ms": 0.377}, "rpc_network_status": {"samples": 10, "min_ms": 107.319, "median_ms": 108.118, "p95_ms": 113.783, "max_ms": 113.783}, "rpc_modules_list": {"samples": 10, "min_ms": 83.492, "median_ms": 84.649, "p95_ms": 115.462, "max_ms": 115.462}, "sqlite_preference_write": {"samples": 200, "min_ms": 0.016, "median_ms": 0.016, "p95_ms": 0.019, "max_ms": 0.059}, "sqlite_preference_read": {"samples": 200, "min_ms": 0.006, "median_ms": 0.006, "p95_ms": 0.007, "max_ms": 0.035}, "state_network_cached": {"samples": 50, "min_ms": 0.147, "median_ms": 0.152, "p95_ms": 0.185, "max_ms": 0.229}, "state_network_refresh": {"samples": 10, "min_ms": 106.715, "median_ms": 108.695, "p95_ms": 114.991, "max_ms": 114.991}}

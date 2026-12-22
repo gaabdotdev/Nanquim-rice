@@ -1,0 +1,8 @@
+# RICE — Carapace.
+# A integração com o Fish é seletiva: as completions nativas do Fish são
+# mantidas, e o Carapace fornece completions apenas para os comandos
+# listados em shell/fish/completions/rice-carapace.fish quando o Fish não
+# possui completion própria para eles.
+
+carapace:
+  hidden: false

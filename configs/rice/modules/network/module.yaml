@@ -1,0 +1,36 @@
+name: network
+version: 1.0.0
+description: Conectividade Wi-Fi e Ethernet pelo NetworkManager, diagnósticos e benchmarks.
+entrypoint: python/commands.py
+cli:
+  names:
+    - network
+dependencies:
+  modules: []
+  commands:
+    - nmcli
+    - ping
+packages:
+  required:
+    - network-manager
+    - iputils-ping
+  optional:
+    - iperf3
+    - librespeed-cli
+    - wavemon
+    - traceroute
+deploy: []
+services:
+  - NetworkManager.service
+permissions:
+  - Leitura do estado do NetworkManager.
+  - Alterações de conexão somente com confirmação explícita.
+  - Credenciais Wi-Fi solicitadas interativamente pelo nmcli, sem aparecer em argumentos.
+optional_features:
+  - Ookla Speedtest CLI
+  - LibreSpeed CLI
+  - iPerf3
+  - Wavemon
+tests:
+  - tests/unit/test_network_parsers.py
+installation_state: source

@@ -1,0 +1,102 @@
+[
+  {
+    "label": "start",
+    "t": 0
+  },
+  {
+    "label": "IDLE->COMPACT notification",
+    "t": 400
+  },
+  {
+    "label": "COMPACT->IDLE",
+    "t": 1194
+  },
+  {
+    "label": "IDLE->EXPANDED",
+    "t": 1987
+  },
+  {
+    "label": "EXPANDED->COMPACT",
+    "t": 2781
+  },
+  {
+    "label": "COMPACT->EXPANDED",
+    "t": 3574
+  },
+  {
+    "label": "EXPANDED->IDLE",
+    "t": 4367
+  },
+  {
+    "label": "prepare idle for interruption",
+    "t": 5160
+  },
+  {
+    "label": "interrupt: request EXPANDED",
+    "t": 5802
+  },
+  {
+    "label": "interrupt: request IDLE",
+    "t": 5955
+  },
+  {
+    "label": "interrupt2: request COMPACT",
+    "t": 6798
+  },
+  {
+    "label": "interrupt2: request EXPANDED",
+    "t": 6921
+  },
+  {
+    "label": "interrupt2: collapse",
+    "t": 7864
+  },
+  {
+    "label": "volume 25",
+    "t": 9252
+  },
+  {
+    "label": "volume 35",
+    "t": 9456
+  },
+  {
+    "label": "volume 45",
+    "t": 9659
+  },
+  {
+    "label": "volume 55",
+    "t": 9861
+  },
+  {
+    "label": "volume 65",
+    "t": 10064
+  },
+  {
+    "label": "volume 75",
+    "t": 10267
+  },
+  {
+    "label": "volume 85",
+    "t": 10470
+  },
+  {
+    "label": "notification after volume",
+    "t": 11172
+  },
+  {
+    "label": "media after notification",
+    "t": 12016
+  },
+  {
+    "label": "device after media",
+    "t": 12860
+  },
+  {
+    "label": "reset end",
+    "t": 13803
+  },
+  {
+    "label": "end",
+    "t": 14545
+  }
+]

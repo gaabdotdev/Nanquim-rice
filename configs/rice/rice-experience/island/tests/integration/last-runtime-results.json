@@ -1,0 +1,1019 @@
+[
+  {
+    "name": "IDLE 30 × 30",
+    "result": "PASS",
+    "detail": {
+      "width": 30,
+      "height": 30,
+      "radius": 15,
+      "x": 945,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 30,
+      "targetHeight": 30,
+      "animationProgress": 1,
+      "lastDuration": 320
+    }
+  },
+  {
+    "name": "IDLE centralizado",
+    "result": "PASS",
+    "detail": {
+      "width": 30,
+      "height": 30,
+      "radius": 15,
+      "x": 945,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 30,
+      "targetHeight": 30,
+      "animationProgress": 1,
+      "lastDuration": 320
+    }
+  },
+  {
+    "name": "IDLE margem superior de 15 px",
+    "result": "PASS",
+    "detail": {
+      "width": 30,
+      "height": 30,
+      "radius": 15,
+      "x": 945,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 30,
+      "targetHeight": 30,
+      "animationProgress": 1,
+      "lastDuration": 320
+    }
+  },
+  {
+    "name": "hitbox IDLE 44 × 44",
+    "result": "PASS",
+    "detail": {
+      "x": 938,
+      "y": 8,
+      "width": 44,
+      "height": 44
+    }
+  },
+  {
+    "name": "janela única com namespace rice-island",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "IDLE sem foco de teclado",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "zona exclusiva ignorada",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "COMPACT acompanha o conteúdo, até 420 × 36",
+    "result": "PASS",
+    "detail": {
+      "width": 324,
+      "height": 36,
+      "radius": 18,
+      "x": 798,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 324,
+      "targetHeight": 36,
+      "animationProgress": 1,
+      "lastDuration": 220
+    }
+  },
+  {
+    "name": "COMPACT centralizado",
+    "result": "PASS",
+    "detail": {
+      "width": 324,
+      "height": 36,
+      "radius": 18,
+      "x": 798,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 324,
+      "targetHeight": 36,
+      "animationProgress": 1,
+      "lastDuration": 220
+    }
+  },
+  {
+    "name": "COMPACT margem superior de 15 px",
+    "result": "PASS",
+    "detail": {
+      "width": 324,
+      "height": 36,
+      "radius": 18,
+      "x": 798,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 324,
+      "targetHeight": 36,
+      "animationProgress": 1,
+      "lastDuration": 220
+    }
+  },
+  {
+    "name": "COMPACT sem foco de teclado",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "região de entrada de COMPACT igual à cápsula",
+    "result": "PASS",
+    "detail": {
+      "x": 798,
+      "y": 15,
+      "width": 324,
+      "height": 36
+    }
+  },
+  {
+    "name": "EXPANDED largura = min(600, largura da tela - 30)",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 290
+    }
+  },
+  {
+    "name": "EXPANDED centralizado",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 290
+    }
+  },
+  {
+    "name": "EXPANDED margem superior de 15 px",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 290
+    }
+  },
+  {
+    "name": "EXPANDED respeita margem inferior",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 290
+    }
+  },
+  {
+    "name": "EXPANDED com foco de teclado sob demanda",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "mesma superfície nos três estados",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "transição IDLE->COMPACT",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "IDLE",
+          "to": "COMPACT",
+          "transition": "IDLE->COMPACT",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "IDLE",
+          "targetState": "COMPACT",
+          "previousStableState": "EXPANDED",
+          "isAnimating": true,
+          "activeTransition": "IDLE->COMPACT",
+          "expandedOrigin": "COMPACT",
+          "transitionCount": 606,
+          "interruptionCount": 322,
+          "ignoredRequests": 90,
+          "rejectedRequests": 3,
+          "lastRequest": "COMPACT",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "COMPACT",
+        "targetState": "COMPACT",
+        "previousStableState": "IDLE",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "COMPACT",
+        "transitionCount": 606,
+        "interruptionCount": 322,
+        "ignoredRequests": 90,
+        "rejectedRequests": 3,
+        "lastRequest": "COMPACT",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "transição COMPACT->IDLE",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "COMPACT",
+          "to": "IDLE",
+          "transition": "COMPACT->IDLE",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "COMPACT",
+          "targetState": "IDLE",
+          "previousStableState": "IDLE",
+          "isAnimating": true,
+          "activeTransition": "COMPACT->IDLE",
+          "expandedOrigin": "COMPACT",
+          "transitionCount": 607,
+          "interruptionCount": 322,
+          "ignoredRequests": 91,
+          "rejectedRequests": 3,
+          "lastRequest": "IDLE",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "IDLE",
+        "targetState": "IDLE",
+        "previousStableState": "COMPACT",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "COMPACT",
+        "transitionCount": 607,
+        "interruptionCount": 322,
+        "ignoredRequests": 91,
+        "rejectedRequests": 3,
+        "lastRequest": "IDLE",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "transição COMPACT->EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "COMPACT",
+          "to": "EXPANDED",
+          "transition": "COMPACT->EXPANDED",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "COMPACT",
+          "targetState": "EXPANDED",
+          "previousStableState": "IDLE",
+          "isAnimating": true,
+          "activeTransition": "COMPACT->EXPANDED",
+          "expandedOrigin": "COMPACT",
+          "transitionCount": 609,
+          "interruptionCount": 322,
+          "ignoredRequests": 91,
+          "rejectedRequests": 3,
+          "lastRequest": "EXPANDED",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "EXPANDED",
+        "targetState": "EXPANDED",
+        "previousStableState": "COMPACT",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "COMPACT",
+        "transitionCount": 609,
+        "interruptionCount": 322,
+        "ignoredRequests": 91,
+        "rejectedRequests": 3,
+        "lastRequest": "EXPANDED",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "transição EXPANDED->COMPACT",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "EXPANDED",
+          "to": "COMPACT",
+          "transition": "EXPANDED->COMPACT",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "EXPANDED",
+          "targetState": "COMPACT",
+          "previousStableState": "COMPACT",
+          "isAnimating": true,
+          "activeTransition": "EXPANDED->COMPACT",
+          "expandedOrigin": "COMPACT",
+          "transitionCount": 610,
+          "interruptionCount": 322,
+          "ignoredRequests": 92,
+          "rejectedRequests": 3,
+          "lastRequest": "COMPACT",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "COMPACT",
+        "targetState": "COMPACT",
+        "previousStableState": "EXPANDED",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "COMPACT",
+        "transitionCount": 610,
+        "interruptionCount": 322,
+        "ignoredRequests": 92,
+        "rejectedRequests": 3,
+        "lastRequest": "COMPACT",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "transição IDLE->EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "IDLE",
+          "to": "EXPANDED",
+          "transition": "IDLE->EXPANDED",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "IDLE",
+          "targetState": "EXPANDED",
+          "previousStableState": "COMPACT",
+          "isAnimating": true,
+          "activeTransition": "IDLE->EXPANDED",
+          "expandedOrigin": "IDLE",
+          "transitionCount": 612,
+          "interruptionCount": 322,
+          "ignoredRequests": 92,
+          "rejectedRequests": 3,
+          "lastRequest": "EXPANDED",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "EXPANDED",
+        "targetState": "EXPANDED",
+        "previousStableState": "IDLE",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 612,
+        "interruptionCount": 322,
+        "ignoredRequests": 92,
+        "rejectedRequests": 3,
+        "lastRequest": "EXPANDED",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "transição EXPANDED->IDLE",
+    "result": "PASS",
+    "detail": {
+      "response": {
+        "ok": true,
+        "message": "transition",
+        "result": {
+          "accepted": true,
+          "changed": true,
+          "reason": "transition",
+          "from": "EXPANDED",
+          "to": "IDLE",
+          "transition": "EXPANDED->IDLE",
+          "interrupted": false
+        },
+        "state": {
+          "currentState": "EXPANDED",
+          "targetState": "IDLE",
+          "previousStableState": "IDLE",
+          "isAnimating": true,
+          "activeTransition": "EXPANDED->IDLE",
+          "expandedOrigin": "IDLE",
+          "transitionCount": 613,
+          "interruptionCount": 322,
+          "ignoredRequests": 93,
+          "rejectedRequests": 3,
+          "lastRequest": "IDLE",
+          "lastResult": "transition"
+        }
+      },
+      "state": {
+        "currentState": "IDLE",
+        "targetState": "IDLE",
+        "previousStableState": "EXPANDED",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 613,
+        "interruptionCount": 322,
+        "ignoredRequests": 93,
+        "rejectedRequests": 3,
+        "lastRequest": "IDLE",
+        "lastResult": "transition"
+      }
+    }
+  },
+  {
+    "name": "idempotência no estado atual",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 613,
+      "interruptionCount": 322,
+      "ignoredRequests": 95,
+      "rejectedRequests": 3,
+      "lastRequest": "IDLE",
+      "lastResult": "idempotent"
+    }
+  },
+  {
+    "name": "estado inválido rejeitado em execução",
+    "result": "PASS",
+    "detail": {
+      "ok": false,
+      "message": "invalid-state",
+      "result": {
+        "accepted": false,
+        "changed": false,
+        "reason": "invalid-state",
+        "target": "IDLE"
+      },
+      "state": {
+        "currentState": "IDLE",
+        "targetState": "IDLE",
+        "previousStableState": "EXPANDED",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 613,
+        "interruptionCount": 322,
+        "ignoredRequests": 95,
+        "rejectedRequests": 4,
+        "lastRequest": "HIDDEN",
+        "lastResult": "rejected"
+      }
+    }
+  },
+  {
+    "name": "cadência de quadros registrada",
+    "result": "PASS",
+    "detail": {
+      "samples": 238,
+      "median_ms": 13.33,
+      "p95_ms": 13.62,
+      "max_ms": 15.09
+    }
+  },
+  {
+    "name": "interrupção mantém geometria contínua entre quadros",
+    "result": "PASS",
+    "detail": []
+  },
+  {
+    "name": "interrupção termina no destino solicitado",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 175
+    }
+  },
+  {
+    "name": "interrupção contabilizada",
+    "result": "PASS",
+    "detail": {
+      "currentState": "EXPANDED",
+      "targetState": "EXPANDED",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 624,
+      "interruptionCount": 325,
+      "ignoredRequests": 101,
+      "rejectedRequests": 4,
+      "lastRequest": "EXPANDED",
+      "lastResult": "retargeted"
+    }
+  },
+  {
+    "name": "geometria intermediária observada antes do redirecionamento",
+    "result": "PASS",
+    "detail": {
+      "width": 456.219719089148,
+      "height": 256.24423240879844,
+      "radius": 22.87088928829175,
+      "x": 731.890140455426,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 0.45714285714285713,
+      "lastDuration": 350
+    }
+  },
+  {
+    "name": "redirecionamento parte de dimensão intermediária",
+    "result": "PASS",
+    "detail": {
+      "width": 475.5127910940182,
+      "height": 268.68497819270453,
+      "radius": 22.96141715954413,
+      "x": 722.2436044529909,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 30,
+      "targetHeight": 30,
+      "animationProgress": 0.209375,
+      "lastDuration": 320
+    }
+  },
+  {
+    "name": "duração IDLE->COMPACT entre 200 e 240 ms",
+    "result": "PASS",
+    "detail": 220
+  },
+  {
+    "name": "duração COMPACT->IDLE entre 180 e 220 ms",
+    "result": "PASS",
+    "detail": 200
+  },
+  {
+    "name": "duração IDLE->EXPANDED entre 320 e 380 ms",
+    "result": "PASS",
+    "detail": 350
+  },
+  {
+    "name": "duração EXPANDED->COMPACT entre 220 e 280 ms",
+    "result": "PASS",
+    "detail": 250
+  },
+  {
+    "name": "duração COMPACT->EXPANDED entre 260 e 320 ms",
+    "result": "PASS",
+    "detail": 290
+  },
+  {
+    "name": "duração EXPANDED->IDLE entre 280 e 350 ms",
+    "result": "PASS",
+    "detail": 320
+  },
+  {
+    "name": "clique programático em IDLE abre EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "currentState": "EXPANDED",
+      "targetState": "EXPANDED",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 632,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "EXPANDED",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "clique dentro de EXPANDED mantém EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "currentState": "EXPANDED",
+      "targetState": "EXPANDED",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 632,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "EXPANDED",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "Escape programático recolhe EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 633,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "rolagem para baixo em IDLE abre EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "currentState": "EXPANDED",
+      "targetState": "EXPANDED",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 634,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "EXPANDED",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "rolagem para cima em EXPANDED recolhe",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 635,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "rolagem abaixo do limiar é ignorada",
+    "result": "PASS",
+    "detail": {
+      "clicks": 25,
+      "outsideClicks": 5,
+      "escapePresses": 8,
+      "acceptedScrolls": 10,
+      "ignoredScrolls": 8,
+      "lastAction": "scroll-up",
+      "scrollThreshold": 40,
+      "scrollCooldown": 280
+    }
+  },
+  {
+    "name": "clique externo programático recolhe EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 637,
+      "interruptionCount": 325,
+      "ignoredRequests": 107,
+      "rejectedRequests": 4,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "dez alterações de volume agrupadas",
+    "result": "PASS",
+    "detail": {
+      "activeEvent": {
+        "id": "island-event-962",
+        "type": "audio.volume.changed",
+        "originalType": "volume.changed",
+        "kind": "volume",
+        "origin": "ipc",
+        "timestamp": "2026-12-22T00:53:26.538Z",
+        "timestampMs": 1797900806538,
+        "priority": "NORMAL",
+        "priorityRank": 30,
+        "priorityClass": "P2",
+        "title": "audio.volume.changed",
+        "content": "",
+        "context": "sistema",
+        "dedupeKey": "audio:volume",
+        "similarityKey": "",
+        "actions": [],
+        "capabilities": [],
+        "groupCount": 1,
+        "payload": {
+          "volume": 100
+        },
+        "duration": 5000,
+        "expiresAt": 1797900811538,
+        "groupKey": "volume",
+        "coalesce": "volume",
+        "correlationId": null,
+        "state": "active",
+        "presentationState": "visible",
+        "present": true,
+        "updates": 10,
+        "receivedAt": 1797900806181
+      },
+      "queuedCount": 0,
+      "queue": [],
+      "receivedCount": 10,
+      "coalescedCount": 9,
+      "cancelledCount": 0,
+      "expiredCount": 0,
+      "discardedCount": 0,
+      "groupedCount": 0,
+      "deduplicatedCount": 9,
+      "agedPromotions": 0,
+      "activity": [
+        {
+          "id": "island-event-962",
+          "type": "audio.volume.changed",
+          "kind": "volume",
+          "origin": "ipc",
+          "priorityClass": "P2",
+          "timestamp": "2026-12-22T00:53:26.538Z",
+          "title": "audio.volume.changed",
+          "content": "",
+          "context": "sistema",
+          "status": "active",
+          "count": 1,
+          "notificationId": null,
+          "mock": false
+        }
+      ],
+      "staleCount": 0,
+      "duplicateCount": 0,
+      "suppressedCount": 0,
+      "holdCompact": false,
+      "interactionActive": false,
+      "notificationsSuppressed": false,
+      "lastReason": "deduplicated",
+      "history": [
+        {
+          "id": "island-event-962",
+          "type": "audio.volume.changed",
+          "kind": "volume",
+          "state": "active",
+          "origin": "ipc",
+          "priority": "NORMAL"
+        }
+      ]
+    }
+  },
+  {
+    "name": "volume agrupado mostra o último valor",
+    "result": "PASS",
+    "detail": {
+      "id": "island-event-962",
+      "type": "audio.volume.changed",
+      "originalType": "volume.changed",
+      "kind": "volume",
+      "origin": "ipc",
+      "timestamp": "2026-12-22T00:53:26.538Z",
+      "timestampMs": 1797900806538,
+      "priority": "NORMAL",
+      "priorityRank": 30,
+      "priorityClass": "P2",
+      "title": "audio.volume.changed",
+      "content": "",
+      "context": "sistema",
+      "dedupeKey": "audio:volume",
+      "similarityKey": "",
+      "actions": [],
+      "capabilities": [],
+      "groupCount": 1,
+      "payload": {
+        "volume": 100
+      },
+      "duration": 5000,
+      "expiresAt": 1797900811538,
+      "groupKey": "volume",
+      "coalesce": "volume",
+      "correlationId": null,
+      "state": "active",
+      "presentationState": "visible",
+      "present": true,
+      "updates": 10,
+      "receivedAt": 1797900806181
+    }
+  },
+  {
+    "name": "evento de volume leva a COMPACT",
+    "result": "PASS",
+    "detail": {
+      "currentState": "COMPACT",
+      "targetState": "COMPACT",
+      "previousStableState": "IDLE",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 638,
+      "interruptionCount": 325,
+      "ignoredRequests": 108,
+      "rejectedRequests": 4,
+      "lastRequest": "COMPACT",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "evento de dispositivo exibido em COMPACT",
+    "result": "PASS",
+    "detail": null
+  },
+  {
+    "name": "retorno automático a IDLE após o evento",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "COMPACT",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "IDLE",
+      "transitionCount": 641,
+      "interruptionCount": 326,
+      "ignoredRequests": 108,
+      "rejectedRequests": 4,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "fechar EXPANDED com evento ativo retorna a COMPACT",
+    "result": "PASS",
+    "detail": {
+      "currentState": "COMPACT",
+      "targetState": "COMPACT",
+      "previousStableState": "EXPANDED",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "COMPACT",
+      "transitionCount": 644,
+      "interruptionCount": 326,
+      "ignoredRequests": 108,
+      "rejectedRequests": 4,
+      "lastRequest": "COMPACT",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "cancelar evento retorna a IDLE",
+    "result": "PASS",
+    "detail": {
+      "currentState": "IDLE",
+      "targetState": "IDLE",
+      "previousStableState": "COMPACT",
+      "isAnimating": false,
+      "activeTransition": "",
+      "expandedOrigin": "COMPACT",
+      "transitionCount": 645,
+      "interruptionCount": 326,
+      "ignoredRequests": 108,
+      "rejectedRequests": 4,
+      "lastRequest": "IDLE",
+      "lastResult": "transition"
+    }
+  },
+  {
+    "name": "movimento reduzido chega imediatamente a EXPANDED",
+    "result": "PASS",
+    "detail": {
+      "width": 600,
+      "height": 380,
+      "radius": 26,
+      "x": 660,
+      "y": 15,
+      "centerX": 960,
+      "targetWidth": 600,
+      "targetHeight": 380,
+      "animationProgress": 1,
+      "lastDuration": 1
+    }
+  },
+  {
+    "name": "100 transições consecutivas terminam no destino",
+    "result": "PASS",
+    "detail": {
+      "state": {
+        "currentState": "EXPANDED",
+        "targetState": "EXPANDED",
+        "previousStableState": "IDLE",
+        "isAnimating": false,
+        "activeTransition": "",
+        "expandedOrigin": "IDLE",
+        "transitionCount": 747,
+        "interruptionCount": 425,
+        "ignoredRequests": 110,
+        "rejectedRequests": 4,
+        "lastRequest": "EXPANDED",
+        "lastResult": "retargeted"
+      },
+      "geometry": {
+        "width": 600,
+        "height": 380,
+        "radius": 26,
+        "x": 660,
+        "y": 15,
+        "centerX": 960,
+        "targetWidth": 600,
+        "targetHeight": 380,
+        "animationProgress": 1,
+        "lastDuration": 227
+      },
+      "seconds": 8.23
+    }
+  }
+]

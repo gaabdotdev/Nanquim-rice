@@ -1,0 +1,21 @@
+[Unit]
+Description=RICE — daemon do modo simulado
+Documentation=file://%h/Documentos/gitHub/RICE/docs/platform/UI-SANDBOX.md
+Requires=rice-daemon-mock.socket
+After=rice-daemon-mock.socket
+
+[Service]
+Type=simple
+ExecStart=%h/Documentos/gitHub/RICE/rice-daemon --mock
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+MemoryMax=512M
+TasksMax=128
+UMask=0077
+NoNewPrivileges=yes
+# Modo simulado, com socket e banco separados. Não é habilitado automaticamente.
+
+[Install]
+WantedBy=default.target

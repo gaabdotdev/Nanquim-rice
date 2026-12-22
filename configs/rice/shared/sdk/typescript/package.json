@@ -1,0 +1,16 @@
+{
+  "name": "@rice/sdk",
+  "version": "0.2.0",
+  "description": "Cliente TypeScript da API local do RICE.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/client.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=22.6"
+  }
+}

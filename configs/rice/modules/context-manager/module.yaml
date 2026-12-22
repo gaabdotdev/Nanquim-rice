@@ -1,0 +1,25 @@
+name: context-manager
+version: 1.0.0
+description: Perfis operacionais ativados manualmente.
+entrypoint: python/commands.py
+cli:
+  names:
+    - context
+    - context-manager
+dependencies:
+  modules:
+    - terminal
+  commands: []
+packages:
+  required: []
+  optional: []
+deploy: []
+services: []
+permissions:
+  - Não encerra aplicativos.
+  - Sessões do Kitty são abertas somente com --open-session.
+  - Modo não perturbe e perfil de energia são aplicados somente com --apply-settings; a mudança de energia exige confirmação.
+optional_features: []
+tests:
+  - tests/unit/test_context.py
+installation_state: source

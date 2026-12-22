@@ -1,0 +1,16 @@
+[Unit]
+Description=RICE Island — superfície persistente do desktop
+Documentation=file://%h/Documentos/gitHub/RICE/rice-experience/island/README.md
+After=rice-daemon.socket
+Wants=rice-daemon.socket
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/qs -p %h/Documentos/gitHub/RICE/rice-experience/island/shell.qml --no-duplicate
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=10
+# Executado com o usuário da sessão, iniciado pelo autostart do Hyprland.
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,12 @@
+name: development
+title: Development
+description: Desenvolvimento com a sessão development do Kitty.
+kitty_session: development
+applications: []
+workspaces: []
+tools:
+  - kitty
+  - git
+optional_services: []
+do_not_disturb: false
+power_profile: null

@@ -1,0 +1,26 @@
+name: homelab-check
+version: 1
+description: Consulta a rede, as rotas, o DNS e a conectividade configurada, e reúne o relatório.
+timeout: 180
+steps:
+  - id: network
+    operation: network.status
+    description: Consulta o estado da rede.
+  - id: routes
+    operation: network.routes
+    description: Lista as rotas, que identificam o gateway da rede local.
+    depends_on: [network]
+  - id: dns
+    operation: network.dns
+    description: Consulta a resolução DNS.
+    depends_on: [network]
+    on_failure: continue
+  - id: connectivity
+    operation: network.diagnose
+    description: Verifica a conectividade.
+    depends_on: [network]
+    on_failure: continue
+  - id: report
+    operation: network.report
+    description: Gera o relatório com o histórico de rede.
+    depends_on: [routes, dns, connectivity]

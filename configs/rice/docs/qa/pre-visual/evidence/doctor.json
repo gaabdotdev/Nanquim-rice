@@ -1,0 +1,611 @@
+{
+  "ok": true,
+  "command": "doctor",
+  "exit_code": 0,
+  "message": "Diagnóstico do RICE.",
+  "data": {
+    "summary": {
+      "OK": 74,
+      "WARNING": 10,
+      "ERROR": 0,
+      "NOT_AVAILABLE": 13,
+      "NOT_TESTED": 2
+    },
+    "checks": [
+      {
+        "module": "core",
+        "check": "Debian",
+        "status": "OK",
+        "detail": "Debian GNU/Linux 13 (trixie)"
+      },
+      {
+        "module": "core",
+        "check": "Kernel",
+        "status": "OK",
+        "detail": "6.12.88+deb13-amd64"
+      },
+      {
+        "module": "core",
+        "check": "Python",
+        "status": "OK",
+        "detail": "3.13.5"
+      },
+      {
+        "module": "core",
+        "check": "RICE Core",
+        "status": "OK",
+        "detail": "versão 0.1.0 em /home/gaab/Documentos/gitHub/RICE"
+      },
+      {
+        "module": "core",
+        "check": "PyYAML",
+        "status": "OK",
+        "detail": "disponível para ler os manifestos"
+      },
+      {
+        "module": "core",
+        "check": "Shell de login",
+        "status": "OK",
+        "detail": "/usr/bin/fish"
+      },
+      {
+        "module": "core",
+        "check": "IPC do Hyprland",
+        "status": "OK",
+        "detail": "Hyprland 0.55.2 built from branch v0.55.2 at commit 39d7e209c79d451efab1b21151d5938289da838d clean (version: bump to 0.55.2)."
+      },
+      {
+        "module": "core",
+        "check": "Erros da configuração ativa do Hyprland",
+        "status": "OK",
+        "detail": "nenhum erro informado"
+      },
+      {
+        "module": "core",
+        "check": "Manifestos dos módulos",
+        "status": "OK",
+        "detail": "14 módulos descobertos"
+      },
+      {
+        "module": "core",
+        "check": "Deployment",
+        "status": "OK",
+        "detail": "3 arquivos gerenciados íntegros"
+      },
+      {
+        "module": "core",
+        "check": "Diretório de estado",
+        "status": "OK",
+        "detail": "/home/gaab/.local/state/rice com permissão 0o700"
+      },
+      {
+        "module": "core",
+        "check": "Diretório de runtime",
+        "status": "OK",
+        "detail": "/run/user/1000/rice com permissão 0o700"
+      },
+      {
+        "module": "core",
+        "check": "Observador de eventos",
+        "status": "WARNING",
+        "detail": "parado; inicie com rice events watch quando quiser registrar eventos"
+      },
+      {
+        "module": "core",
+        "check": "systemd",
+        "status": "OK",
+        "detail": "systemctl disponível"
+      },
+      {
+        "module": "application-defaults",
+        "check": "xdg-mime",
+        "status": "OK",
+        "detail": "xdg-mime disponível"
+      },
+      {
+        "module": "application-defaults",
+        "check": "Associações principais",
+        "status": "OK",
+        "detail": "navegador, editor, PDF, imagens e vídeo apontam para aplicativos instalados"
+      },
+      {
+        "module": "application-defaults",
+        "check": "Terminal padrão",
+        "status": "OK",
+        "detail": "kitty.desktop"
+      },
+      {
+        "module": "clipboard",
+        "check": "wl-copy",
+        "status": "OK",
+        "detail": "wl-copy disponível"
+      },
+      {
+        "module": "clipboard",
+        "check": "wl-paste",
+        "status": "OK",
+        "detail": "wl-paste disponível"
+      },
+      {
+        "module": "clipboard",
+        "check": "cliphist",
+        "status": "OK",
+        "detail": "cliphist disponível para o histórico"
+      },
+      {
+        "module": "clipboard",
+        "check": "Sessão Wayland",
+        "status": "OK",
+        "detail": "wayland-1"
+      },
+      {
+        "module": "clipboard",
+        "check": "Permissões do histórico",
+        "status": "WARNING",
+        "detail": "/home/gaab/.cache/cliphist/db: arquivo 0o644, diretório 0o700, 61493248 bytes"
+      },
+      {
+        "module": "clipboard",
+        "check": "Histórico",
+        "status": "OK",
+        "detail": "habilitado=True, pausado=False"
+      },
+      {
+        "module": "clipboard",
+        "check": "Observadores externos",
+        "status": "WARNING",
+        "detail": "PID 3616: wl-paste --type text --watch sh -c printf \"%s\\n\" \"$(wl-paste -n -t text 2>/dev/null | head -1)\". Não foram iniciados pelo RICE e não obedecem à pausa do RICE."
+      },
+      {
+        "module": "context-manager",
+        "check": "Perfis",
+        "status": "OK",
+        "detail": "7 perfis: general, development, ai-lab, homelab, media, presentation, battery-saver"
+      },
+      {
+        "module": "context-manager",
+        "check": "Sessões do Kitty referenciadas",
+        "status": "OK",
+        "detail": "todas as sessões referenciadas existem"
+      },
+      {
+        "module": "context-manager",
+        "check": "Perfil atual",
+        "status": "OK",
+        "detail": "nenhum perfil ativado"
+      },
+      {
+        "module": "devices",
+        "check": "lsusb",
+        "status": "OK",
+        "detail": "lsusb disponível"
+      },
+      {
+        "module": "devices",
+        "check": "Bluetooth",
+        "status": "WARNING",
+        "detail": "serviço bluetooth inactive; adaptadores em /sys/class/bluetooth: nenhum"
+      },
+      {
+        "module": "devices",
+        "check": "Áudio",
+        "status": "OK",
+        "detail": "wpctl disponível"
+      },
+      {
+        "module": "hyprland",
+        "check": "Configuração do repositório",
+        "status": "OK",
+        "detail": "/home/gaab/Documentos/gitHub/RICE/modules/hyprland/config/hyprland.lua aceita pelo Hyprland"
+      },
+      {
+        "module": "hyprland",
+        "check": "Monitores",
+        "status": "OK",
+        "detail": "HDMI-A-1 1920x1080@74.97Hz escala 1.0"
+      },
+      {
+        "module": "hyprland",
+        "check": "Teclado",
+        "status": "OK",
+        "detail": "8 dispositivo(s); layout br abnt2"
+      },
+      {
+        "module": "hyprland",
+        "check": "Mouse",
+        "status": "OK",
+        "detail": "logitech-g502-hero-gaming-mouse, logitech-g502-hero-gaming-mouse-keyboard-1, semico---usb-gaming-keyboard--consumer-control-1"
+      },
+      {
+        "module": "hyprland",
+        "check": "Touchpad",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhum touchpad conectado"
+      },
+      {
+        "module": "hyprland",
+        "check": "Atalhos SUPER + 1...9",
+        "status": "OK",
+        "detail": "registrados"
+      },
+      {
+        "module": "hyprland",
+        "check": "Configuração ativa",
+        "status": "WARNING",
+        "detail": "/home/gaab/.config/hypr/hyprland.lua ainda não aponta para a configuração do repositório; veja rice install hyprland --dry-run"
+      },
+      {
+        "module": "media",
+        "check": "playerctl",
+        "status": "OK",
+        "detail": "disponível"
+      },
+      {
+        "module": "media",
+        "check": "Players MPRIS",
+        "status": "OK",
+        "detail": "brave.instance13363"
+      },
+      {
+        "module": "media",
+        "check": "Secret Service para tokens",
+        "status": "OK",
+        "detail": "disponível"
+      },
+      {
+        "module": "media",
+        "check": "Spotify Web API",
+        "status": "NOT_AVAILABLE",
+        "detail": "opcional; Client ID não configurado. A integração principal usa MPRIS."
+      },
+      {
+        "module": "media",
+        "check": "Letras LRCLIB",
+        "status": "NOT_TESTED",
+        "detail": "a consulta externa só ocorre quando rice media lyrics é executado"
+      },
+      {
+        "module": "media",
+        "check": "Cache de capas",
+        "status": "OK",
+        "detail": "5 arquivo(s), 170424 bytes em /home/gaab/.cache/rice/media/artwork"
+      },
+      {
+        "module": "network",
+        "check": "NetworkManager",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "network",
+        "check": "nmcli",
+        "status": "OK",
+        "detail": "disponível"
+      },
+      {
+        "module": "network",
+        "check": "Ethernet",
+        "status": "OK",
+        "detail": "enp8s0 connected 1000 Mb/s full"
+      },
+      {
+        "module": "network",
+        "check": "Wi-Fi",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhuma interface Wi-Fi presente"
+      },
+      {
+        "module": "network",
+        "check": "Rota padrão",
+        "status": "OK",
+        "detail": "{\"gateway\": \"192.168.1.1\", \"device\": \"enp8s0\", \"metric\": 100}"
+      },
+      {
+        "module": "network",
+        "check": "DNS configurado",
+        "status": "OK",
+        "detail": "192.168.1.1"
+      },
+      {
+        "module": "network",
+        "check": "Ferramenta iperf3",
+        "status": "NOT_AVAILABLE",
+        "detail": "não instalada; pacote Debian iperf3"
+      },
+      {
+        "module": "network",
+        "check": "Ferramenta librespeed-cli",
+        "status": "NOT_AVAILABLE",
+        "detail": "não instalada; pacote Debian librespeed-cli"
+      },
+      {
+        "module": "network",
+        "check": "Ferramenta speedtest",
+        "status": "NOT_AVAILABLE",
+        "detail": "não instalada; distribuída pelo fornecedor"
+      },
+      {
+        "module": "network",
+        "check": "Ferramenta wavemon",
+        "status": "NOT_AVAILABLE",
+        "detail": "não instalada; pacote Debian wavemon"
+      },
+      {
+        "module": "network",
+        "check": "Ferramenta traceroute",
+        "status": "OK",
+        "detail": "instalada"
+      },
+      {
+        "module": "notifications",
+        "check": "Daemon de notificações",
+        "status": "OK",
+        "detail": "registrado por mako, PID 1355582"
+      },
+      {
+        "module": "notifications",
+        "check": "mako",
+        "status": "OK",
+        "detail": "mako instalado"
+      },
+      {
+        "module": "notifications",
+        "check": "notify-send",
+        "status": "OK",
+        "detail": "notify-send disponível"
+      },
+      {
+        "module": "power",
+        "check": "Gerenciadores de energia",
+        "status": "OK",
+        "detail": "ativo: power-profiles-daemon"
+      },
+      {
+        "module": "power",
+        "check": "power-profiles-daemon",
+        "status": "OK",
+        "detail": "active; perfil performance"
+      },
+      {
+        "module": "power",
+        "check": "Bateria",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhuma bateria; computador de mesa"
+      },
+      {
+        "module": "power",
+        "check": "Suspensão",
+        "status": "WARNING",
+        "detail": "suspend.target masked; CanSuspend s \"no\""
+      },
+      {
+        "module": "power",
+        "check": "Brilho",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhum dispositivo de retroiluminação"
+      },
+      {
+        "module": "screenshots",
+        "check": "grim",
+        "status": "OK",
+        "detail": "grim disponível"
+      },
+      {
+        "module": "screenshots",
+        "check": "slurp",
+        "status": "OK",
+        "detail": "slurp disponível"
+      },
+      {
+        "module": "screenshots",
+        "check": "wl-copy",
+        "status": "OK",
+        "detail": "wl-copy disponível"
+      },
+      {
+        "module": "screenshots",
+        "check": "wf-recorder",
+        "status": "OK",
+        "detail": "wf-recorder disponível"
+      },
+      {
+        "module": "screenshots",
+        "check": "Diretório de capturas",
+        "status": "OK",
+        "detail": "/home/gaab/Imagens/Screenshots"
+      },
+      {
+        "module": "screenshots",
+        "check": "Gravação",
+        "status": "OK",
+        "detail": "nenhuma gravação em andamento"
+      },
+      {
+        "module": "screenshots",
+        "check": "Captura interativa",
+        "status": "NOT_TESTED",
+        "detail": "a seleção de região pelo slurp depende de interação e não é executada pelo diagnóstico"
+      },
+      {
+        "module": "security",
+        "check": "Firewall",
+        "status": "WARNING",
+        "detail": "nenhum serviço de firewall ativo"
+      },
+      {
+        "module": "security",
+        "check": "Regras nftables",
+        "status": "NOT_AVAILABLE",
+        "detail": "Operation not permitted (you must be root)\nnetlink: Error: cache initialization failed: Operation not permitted"
+      },
+      {
+        "module": "security",
+        "check": "Servidor SSH",
+        "status": "OK",
+        "detail": "serviço active"
+      },
+      {
+        "module": "security",
+        "check": "Permissões",
+        "status": "WARNING",
+        "detail": "/home/gaab/.cache/cliphist/db 0o644"
+      },
+      {
+        "module": "security",
+        "check": "Serviços com falha",
+        "status": "WARNING",
+        "detail": "me.proton.vpn.split_tunneling.service, ydotool.service"
+      },
+      {
+        "module": "system-health",
+        "check": "CPU",
+        "status": "OK",
+        "detail": "AMD Ryzen 5 5500; uso 2.5%"
+      },
+      {
+        "module": "system-health",
+        "check": "Temperatura da CPU",
+        "status": "OK",
+        "detail": "Tctl 55.9 °C"
+      },
+      {
+        "module": "system-health",
+        "check": "GPU",
+        "status": "OK",
+        "detail": "Advanced Micro Devices, Inc. [AMD/ATI] Navi 33 [Radeon RX 7600/7600 XT/7600M XT/7600S/7700S / PRO W7600] [1002:7480] (rev cf) driver amdgpu"
+      },
+      {
+        "module": "system-health",
+        "check": "Memória",
+        "status": "OK",
+        "detail": "33.1% em uso"
+      },
+      {
+        "module": "system-health",
+        "check": "Espaço em /",
+        "status": "OK",
+        "detail": "81% usado"
+      },
+      {
+        "module": "system-health",
+        "check": "SMART",
+        "status": "NOT_AVAILABLE",
+        "detail": "smartmontools não instalado"
+      },
+      {
+        "module": "system-health",
+        "check": "NVMe",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhum dispositivo NVMe"
+      },
+      {
+        "module": "system-health",
+        "check": "Bateria",
+        "status": "NOT_AVAILABLE",
+        "detail": "nenhuma bateria detectada"
+      },
+      {
+        "module": "system-health",
+        "check": "lm-sensors",
+        "status": "OK",
+        "detail": "disponível"
+      },
+      {
+        "module": "system-services",
+        "check": "Áudio pipewire.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Áudio wireplumber.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Áudio pipewire-pulse.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Compatibilidade PulseAudio",
+        "status": "OK",
+        "detail": "fornecida por pipewire-pulse; pulseaudio.service inactive"
+      },
+      {
+        "module": "system-services",
+        "check": "Portal xdg-desktop-portal.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Portal xdg-desktop-portal-hyprland.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Portal xdg-desktop-portal-gtk.service",
+        "status": "OK",
+        "detail": "active"
+      },
+      {
+        "module": "system-services",
+        "check": "Agente Polkit",
+        "status": "OK",
+        "detail": "497233 /usr/libexec/hyprpolkitagent"
+      },
+      {
+        "module": "system-services",
+        "check": "Bloqueio de sessão",
+        "status": "WARNING",
+        "detail": "bloqueador disponível: swaylock; hyprlock não instalado"
+      },
+      {
+        "module": "system-services",
+        "check": "hypridle",
+        "status": "OK",
+        "detail": "instalado; serviço inactive; suspensão masked"
+      },
+      {
+        "module": "system-services",
+        "check": "D-Bus da sessão",
+        "status": "OK",
+        "detail": "157 nomes registrados"
+      },
+      {
+        "module": "terminal",
+        "check": "Kitty",
+        "status": "OK",
+        "detail": "kitty 0.41.1 created by Kovid Goyal"
+      },
+      {
+        "module": "terminal",
+        "check": "rice-terminal",
+        "status": "OK",
+        "detail": "/home/gaab/Documentos/gitHub/RICE/modules/terminal/bin/rice-terminal"
+      },
+      {
+        "module": "terminal",
+        "check": "Configuração funcional instalada",
+        "status": "OK",
+        "detail": "/home/gaab/.config/kitty/rice/kitty.conf"
+      },
+      {
+        "module": "terminal",
+        "check": "Validação da configuração funcional do Kitty",
+        "status": "OK",
+        "detail": "/home/gaab/.config/kitty/rice/kitty.conf:   foreground=Color(221, 221, 221) background=Color(0, 0, 0)"
+      },
+      {
+        "module": "terminal",
+        "check": "Diretório de sockets",
+        "status": "OK",
+        "detail": "/run/user/1000/rice-terminal permissão 0o700"
+      }
+    ]
+  }
+}

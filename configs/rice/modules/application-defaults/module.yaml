@@ -1,0 +1,26 @@
+name: application-defaults
+version: 1.0.0
+description: Consulta e alteração reversível dos aplicativos padrão pelo XDG.
+entrypoint: python/commands.py
+cli:
+  names:
+    - defaults
+    - application-defaults
+dependencies:
+  modules: []
+  commands:
+    - xdg-mime
+packages:
+  required:
+    - xdg-utils
+  optional: []
+deploy: []
+services: []
+permissions:
+  - Alterações de associações MIME exigem confirmação e backup de mimeapps.list.
+  - Não instala aplicativos.
+  - Não instala gerenciador de arquivos.
+optional_features: []
+tests:
+  - tests/unit/test_application_defaults.py
+installation_state: source

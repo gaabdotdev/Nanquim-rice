@@ -1,0 +1,20 @@
+# Configuração do módulo de rede.
+history:
+  directory: "${XDG_STATE_HOME}/rice/network"
+  redact_public_addresses: true
+
+diagnostics:
+  ping_target: 1.1.1.1
+  ping_count: 5
+  dns_name: debian.org
+  timeout_seconds: 10
+
+benchmark:
+  # Ferramentas verificadas em tempo de execução, nesta ordem de preferência.
+  internet_tools:
+    - speedtest
+    - librespeed-cli
+  lan_tool: iperf3
+  lan_duration_seconds: 10
+  # O servidor iPerf3 só é iniciado por solicitação explícita e em primeiro plano.
+  lan_server_bind: 127.0.0.1

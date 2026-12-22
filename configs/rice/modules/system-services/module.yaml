@@ -1,0 +1,57 @@
+name: system-services
+version: 1.0.0
+description: D-Bus, polkit, áudio, portais XDG, bloqueio e inatividade da sessão.
+entrypoint: python/commands.py
+cli:
+  names:
+    - services
+    - audio
+dependencies:
+  modules: []
+  commands:
+    - systemctl
+    - busctl
+    - wpctl
+packages:
+  required:
+    - pipewire
+    - wireplumber
+    - pipewire-pulse
+    - xdg-desktop-portal
+    - xdg-desktop-portal-hyprland
+    - xdg-desktop-portal-gtk
+    - hyprpolkitagent
+    - hypridle
+  optional:
+    - hyprlock
+deploy:
+  - source: config/hypridle/hypridle.conf
+    destination: ${XDG_CONFIG_HOME}/hypr/hypridle.conf
+    method: symlink
+  - source: config/hyprlock/hyprlock.conf
+    destination: ${XDG_CONFIG_HOME}/hypr/hyprlock.conf
+    method: symlink
+  - source: config/xdg-desktop-portal/hyprland-portals.conf
+    destination: ${XDG_CONFIG_HOME}/xdg-desktop-portal/hyprland-portals.conf
+    method: symlink
+  - source: ../../systemd/user/rice-hypridle.service
+    destination: ${XDG_CONFIG_HOME}/systemd/user/rice-hypridle.service
+    method: symlink
+  - source: ../../systemd/user/rice-events.service
+    destination: ${XDG_CONFIG_HOME}/systemd/user/rice-events.service
+    method: symlink
+services:
+  - hyprpolkitagent.service
+  - xdg-desktop-portal.service
+  - xdg-desktop-portal-hyprland.service
+  - pipewire.service
+  - wireplumber.service
+  - rice-hypridle.service
+  - rice-events.service
+permissions:
+  - Leitura do estado dos serviços do usuário e do sistema.
+optional_features:
+  - hyprlock, disponível em trixie-backports
+tests:
+  - tests/integration/test_live_readonly.py
+installation_state: source

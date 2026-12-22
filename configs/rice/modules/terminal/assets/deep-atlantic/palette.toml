@@ -1,0 +1,36 @@
+# Deep Atlantic — paleta central do terminal RICE.
+# Todas as ferramentas do módulo usam estes tokens.
+# As cores de referência foram mantidas. O texto secundário sobre fundos
+# elevados usa foreground_muted_on_elevated quando precisa de contraste maior.
+
+[tokens]
+background = "#111B20"
+background_secondary = "#19272D"
+background_elevated = "#20343C"
+foreground = "#D6E1E5"
+muted = "#82949C"
+accent = "#83D6C3"
+accent_secondary = "#85BBD5"
+success = "#A5C995"
+warning = "#E5BF7A"
+error = "#E17E83"
+selection = "#29414A"
+border = "#33464D"
+
+# Variações derivadas dos tokens, usadas apenas para estados ANSI e realces.
+[derived]
+foreground_dim = "#A9BAC1"
+ansi_black = "#19272D"
+ansi_bright_black = "#52666E"
+ansi_magenta = "#A7A6C9"
+ansi_bright_magenta = "#BEBBD8"
+ansi_bright_red = "#ED979B"
+ansi_bright_green = "#B9D9AA"
+ansi_bright_yellow = "#EFD09A"
+ansi_bright_blue = "#A3CEE2"
+ansi_bright_cyan = "#A1E2D3"
+ansi_white = "#C3D0D5"
+ansi_bright_white = "#E7EEF0"
+diff_added_background = "#1B302C"
+diff_removed_background = "#35262B"
+diff_changed_background = "#2D2C24"

@@ -1,0 +1,22 @@
+# Tema Deep Atlantic do Atuin.
+# Instalado em ~/.config/atuin/themes/deep-atlantic.toml.
+
+[theme]
+name = "deep-atlantic"
+
+[colors]
+AlertInfo = "#85BBD5"
+AlertWarn = "#E5BF7A"
+AlertError = "#E17E83"
+Annotation = "#82949C"
+Base = "#D6E1E5"
+Guidance = "#82949C"
+Important = "#83D6C3"
+Title = "#D6E1E5"
+Muted = "#82949C"
+SyntaxCommand = "#83D6C3"
+SyntaxFlag = "#85BBD5"
+SyntaxString = "#A5C995"
+SyntaxVariable = "#E5BF7A"
+SyntaxOperator = "#D6E1E5"
+SyntaxComment = "#82949C"

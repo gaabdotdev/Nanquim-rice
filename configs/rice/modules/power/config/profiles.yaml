@@ -1,0 +1,13 @@
+# Perfis de energia do RICE.
+# A estratégia escolhida é o power-profiles-daemon, que já está instalado e ativo.
+# Cada perfil altera somente o perfil ativo desse serviço.
+profiles:
+  battery-saver:
+    power_profiles_daemon: power-saver
+    description: Reduz o consumo de energia.
+  balanced:
+    power_profiles_daemon: balanced
+    description: Equilíbrio entre desempenho e consumo.
+  performance:
+    power_profiles_daemon: performance
+    description: Prioriza o desempenho.

@@ -1,0 +1,25 @@
+{
+  "music": {
+    "label": "Music",
+    "icon": "󰎆",
+    "workspace": 10,
+    "audio_preset": "quality",
+    "switch_on_load": true,
+    "apps": [
+      { "match": "Spotify", "cmd": "spotify" },
+      { "match": "easyeffects", "cmd": "easyeffects" },
+      { "match": "cava-panel", "cmd": "kitty --title cava-panel -e cava" }
+    ]
+  },
+  "dev": {
+    "label": "Dev",
+    "icon": "󰅴",
+    "workspace": 2,
+    "audio_preset": null,
+    "switch_on_load": true,
+    "apps": [
+      { "match": "Cursor", "cmd": "cursor" },
+      { "match": "dev-term", "cmd": "kitty --title dev-term" }
+    ]
+  }
+}

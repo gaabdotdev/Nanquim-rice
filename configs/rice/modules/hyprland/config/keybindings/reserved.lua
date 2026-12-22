@@ -1,0 +1,6 @@
+-- Atalhos reservados para interfaces futuras.
+-- Eles permanecem sem atribuição nesta etapa.
+--
+-- SUPER + R             futuro launcher
+-- SUPER + SPACE         futura paleta de comandos
+-- SUPER + SHIFT + SPACE futura interface de painéis

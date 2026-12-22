@@ -1,0 +1,160 @@
+# RICE — prompt Starship com a identidade Deep Atlantic.
+# Prompt em duas linhas:
+#   ╭─ ~/caminho  ⎇ branch  +1 ~2  node  python
+#   ╰─ ❯
+# À direita: hora e duração dos comandos demorados.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = """
+[╭─](fg:border) $hostname$directory$git_branch$git_status$nodejs$python$rust$golang$docker_context$kubernetes$jobs
+[╰─](fg:border) $status$character"""
+
+right_format = """$cmd_duration$time"""
+
+add_newline = true
+command_timeout = 400
+scan_timeout = 20
+follow_symlinks = true
+palette = "deep_atlantic"
+
+[palettes.deep_atlantic]
+background = "#111B20"
+background_secondary = "#19272D"
+background_elevated = "#20343C"
+foreground = "#D6E1E5"
+muted = "#82949C"
+accent = "#83D6C3"
+accent_secondary = "#85BBD5"
+success = "#A5C995"
+warning = "#E5BF7A"
+error = "#E17E83"
+selection = "#29414A"
+border = "#33464D"
+
+[directory]
+style = "bold fg:foreground"
+format = "[$path]($style) "
+truncation_length = 4
+truncate_to_repo = false
+truncation_symbol = "…/"
+home_symbol = "~"
+read_only = " 󰌾"
+read_only_style = "fg:warning"
+repo_root_style = "bold fg:accent_secondary"
+
+[directory.substitutions]
+"Documentos" = "Documentos"
+"gitHub" = "gitHub"
+
+[git_branch]
+symbol = "󰊢 "
+style = "fg:accent_secondary"
+format = "[$symbol$branch]($style) "
+truncation_length = 28
+truncation_symbol = "…"
+
+[git_status]
+style = "fg:muted"
+format = "([$all_status$ahead_behind]($style) )"
+conflicted = "[conflito ${count} ](fg:error)"
+ahead = "↑${count} "
+behind = "↓${count} "
+diverged = "⇕↑${ahead_count}↓${behind_count} "
+untracked = "?${count} "
+stashed = "*${count} "
+modified = "~${count} "
+staged = "+${count} "
+renamed = "»${count} "
+deleted = "-${count} "
+
+[nodejs]
+symbol = "󰎙 "
+style = "fg:muted"
+format = "[$symbol$version]($style) "
+detect_extensions = ["js", "mjs", "cjs", "ts", "tsx", "jsx"]
+detect_files = ["package.json", ".node-version", ".nvmrc"]
+detect_folders = ["node_modules"]
+
+[python]
+symbol = "󰌠 "
+style = "fg:muted"
+format = '[${symbol}${version}( \($virtualenv\))]($style) '
+detect_extensions = ["py"]
+detect_files = ["pyproject.toml", "requirements.txt", ".python-version", "Pipfile"]
+detect_folders = [".venv", "venv"]
+
+[rust]
+symbol = "󱘗 "
+style = "fg:muted"
+format = "[$symbol$version]($style) "
+
+[golang]
+symbol = "󰟓 "
+style = "fg:muted"
+format = "[$symbol$version]($style) "
+
+[docker_context]
+symbol = "󰡨 "
+style = "fg:muted"
+format = "[$symbol$context]($style) "
+only_with_files = true
+
+[kubernetes]
+symbol = "󱃾 "
+style = "fg:muted"
+format = '[$symbol$context( \($namespace\))]($style) '
+disabled = false
+detect_extensions = []
+detect_files = ["k8s.yaml", "Chart.yaml"]
+detect_folders = ["k8s", "kubernetes", ".kube"]
+
+[jobs]
+symbol = "⏵"
+style = "fg:warning"
+format = "[$symbol$number]($style) "
+number_threshold = 1
+
+[status]
+style = "bold fg:error"
+symbol = "✗ "
+format = "[$symbol$status]($style) "
+map_symbol = false
+disabled = false
+success_symbol = ""
+pipestatus = true
+
+[character]
+success_symbol = "[❯](bold fg:accent)"
+error_symbol = "[❯](bold fg:error)"
+vimcmd_symbol = "[❮](bold fg:accent_secondary)"
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration](fg:muted)"
+show_milliseconds = false
+style = "fg:muted"
+
+[time]
+disabled = false
+format = "[ · $time](fg:muted)"
+time_format = "%H:%M:%S"
+style = "fg:muted"
+
+[username]
+disabled = true
+
+[hostname]
+disabled = false
+ssh_only = true
+style = "fg:accent_secondary"
+format = "[$hostname]($style) "
+
+[package]
+disabled = true
+
+[memory_usage]
+disabled = true
+
+[battery]
+disabled = true

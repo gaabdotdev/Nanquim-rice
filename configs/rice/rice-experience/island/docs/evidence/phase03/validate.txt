@@ -1,0 +1,738 @@
+== máquina de estados
+PASS IDLE -> COMPACT: solicitação aceita
+PASS IDLE -> COMPACT: destino
+PASS IDLE -> COMPACT: transição ativa
+PASS IDLE -> COMPACT: animação em andamento
+PASS IDLE -> COMPACT: estado atual antes da conclusão
+PASS IDLE -> COMPACT: estado final
+PASS IDLE -> COMPACT: estado anterior
+PASS IDLE -> COMPACT: animação concluída
+PASS COMPACT -> IDLE: solicitação aceita
+PASS COMPACT -> IDLE: destino
+PASS COMPACT -> IDLE: transição ativa
+PASS COMPACT -> IDLE: animação em andamento
+PASS COMPACT -> IDLE: estado atual antes da conclusão
+PASS COMPACT -> IDLE: estado final
+PASS COMPACT -> IDLE: estado anterior
+PASS COMPACT -> IDLE: animação concluída
+PASS COMPACT -> EXPANDED: solicitação aceita
+PASS COMPACT -> EXPANDED: destino
+PASS COMPACT -> EXPANDED: transição ativa
+PASS COMPACT -> EXPANDED: animação em andamento
+PASS COMPACT -> EXPANDED: estado atual antes da conclusão
+PASS COMPACT -> EXPANDED: estado final
+PASS COMPACT -> EXPANDED: estado anterior
+PASS COMPACT -> EXPANDED: animação concluída
+PASS EXPANDED -> COMPACT: solicitação aceita
+PASS EXPANDED -> COMPACT: destino
+PASS EXPANDED -> COMPACT: transição ativa
+PASS EXPANDED -> COMPACT: animação em andamento
+PASS EXPANDED -> COMPACT: estado atual antes da conclusão
+PASS EXPANDED -> COMPACT: estado final
+PASS EXPANDED -> COMPACT: estado anterior
+PASS EXPANDED -> COMPACT: animação concluída
+PASS IDLE -> EXPANDED: solicitação aceita
+PASS IDLE -> EXPANDED: destino
+PASS IDLE -> EXPANDED: transição ativa
+PASS IDLE -> EXPANDED: animação em andamento
+PASS IDLE -> EXPANDED: estado atual antes da conclusão
+PASS IDLE -> EXPANDED: estado final
+PASS IDLE -> EXPANDED: estado anterior
+PASS IDLE -> EXPANDED: animação concluída
+PASS EXPANDED -> IDLE: solicitação aceita
+PASS EXPANDED -> IDLE: destino
+PASS EXPANDED -> IDLE: transição ativa
+PASS EXPANDED -> IDLE: animação em andamento
+PASS EXPANDED -> IDLE: estado atual antes da conclusão
+PASS EXPANDED -> IDLE: estado final
+PASS EXPANDED -> IDLE: estado anterior
+PASS EXPANDED -> IDLE: animação concluída
+PASS idempotência: solicitação repetida não muda destino
+PASS idempotência: contador de transições
+PASS idempotência: solicitações ignoradas
+PASS interrupção: resultado
+PASS interrupção: marcada como interrompida
+PASS interrupção: contador
+PASS interrupção: novo destino
+PASS interrupção: estado final
+PASS origem da expansão a partir de COMPACT
+PASS origem da expansão a partir de IDLE
+PASS recolhimento com evento ativo
+PASS recolhimento sem evento ativo
+PASS recolhimento do estado compacto
+PASS recolhimento do estado ocioso
+PASS estado inválido rejeitado
+PASS estado inválido não altera destino
+PASS estado inválido contabilizado
+PASS solicitação sem texto rejeitada
+PASS estado inicial inválido usa IDLE
+PASS 100 solicitações: estado estável ao final
+PASS 100 solicitações: sem animação pendente
+PASS 100 solicitações: estado público válido
+RESULT state-machine: 70 passed, 0 failed
+OK máquina de estados
+== geometria
+PASS IDLE: largura
+PASS IDLE: altura
+PASS IDLE: raio
+PASS COMPACT: largura
+PASS COMPACT: altura
+PASS COMPACT: raio
+PASS EXPANDED 1920: largura
+PASS EXPANDED: altura do conteúdo
+PASS EXPANDED: raio
+PASS IDLE em 1366x768: centralização
+PASS IDLE em 1366x768: margem superior
+PASS IDLE em 1366x768: dentro da tela
+PASS IDLE em 1366x768: margem inferior
+PASS COMPACT em 1366x768: centralização
+PASS COMPACT em 1366x768: margem superior
+PASS COMPACT em 1366x768: dentro da tela
+PASS COMPACT em 1366x768: margem inferior
+PASS EXPANDED em 1366x768: centralização
+PASS EXPANDED em 1366x768: margem superior
+PASS EXPANDED em 1366x768: dentro da tela
+PASS EXPANDED em 1366x768: margem inferior
+PASS EXPANDED em 1366: largura = min(600, largura - 30)
+PASS EXPANDED em 768: altura máxima
+PASS IDLE em 1920x1080: centralização
+PASS IDLE em 1920x1080: margem superior
+PASS IDLE em 1920x1080: dentro da tela
+PASS IDLE em 1920x1080: margem inferior
+PASS COMPACT em 1920x1080: centralização
+PASS COMPACT em 1920x1080: margem superior
+PASS COMPACT em 1920x1080: dentro da tela
+PASS COMPACT em 1920x1080: margem inferior
+PASS EXPANDED em 1920x1080: centralização
+PASS EXPANDED em 1920x1080: margem superior
+PASS EXPANDED em 1920x1080: dentro da tela
+PASS EXPANDED em 1920x1080: margem inferior
+PASS EXPANDED em 1920: largura = min(600, largura - 30)
+PASS EXPANDED em 1080: altura máxima
+PASS IDLE em 2560x1440: centralização
+PASS IDLE em 2560x1440: margem superior
+PASS IDLE em 2560x1440: dentro da tela
+PASS IDLE em 2560x1440: margem inferior
+PASS COMPACT em 2560x1440: centralização
+PASS COMPACT em 2560x1440: margem superior
+PASS COMPACT em 2560x1440: dentro da tela
+PASS COMPACT em 2560x1440: margem inferior
+PASS EXPANDED em 2560x1440: centralização
+PASS EXPANDED em 2560x1440: margem superior
+PASS EXPANDED em 2560x1440: dentro da tela
+PASS EXPANDED em 2560x1440: margem inferior
+PASS EXPANDED em 2560: largura = min(600, largura - 30)
+PASS EXPANDED em 1440: altura máxima
+PASS IDLE em 1280x720: centralização
+PASS IDLE em 1280x720: margem superior
+PASS IDLE em 1280x720: dentro da tela
+PASS IDLE em 1280x720: margem inferior
+PASS COMPACT em 1280x720: centralização
+PASS COMPACT em 1280x720: margem superior
+PASS COMPACT em 1280x720: dentro da tela
+PASS COMPACT em 1280x720: margem inferior
+PASS EXPANDED em 1280x720: centralização
+PASS EXPANDED em 1280x720: margem superior
+PASS EXPANDED em 1280x720: dentro da tela
+PASS EXPANDED em 1280x720: margem inferior
+PASS EXPANDED em 1280: largura = min(600, largura - 30)
+PASS EXPANDED em 720: altura máxima
+PASS IDLE em 800x600: centralização
+PASS IDLE em 800x600: margem superior
+PASS IDLE em 800x600: dentro da tela
+PASS IDLE em 800x600: margem inferior
+PASS COMPACT em 800x600: centralização
+PASS COMPACT em 800x600: margem superior
+PASS COMPACT em 800x600: dentro da tela
+PASS COMPACT em 800x600: margem inferior
+PASS EXPANDED em 800x600: centralização
+PASS EXPANDED em 800x600: margem superior
+PASS EXPANDED em 800x600: dentro da tela
+PASS EXPANDED em 800x600: margem inferior
+PASS EXPANDED em 800: largura = min(600, largura - 30)
+PASS EXPANDED em 600: altura máxima
+PASS IDLE em 500x400: centralização
+PASS IDLE em 500x400: margem superior
+PASS IDLE em 500x400: dentro da tela
+PASS IDLE em 500x400: margem inferior
+PASS COMPACT em 500x400: centralização
+PASS COMPACT em 500x400: margem superior
+PASS COMPACT em 500x400: dentro da tela
+PASS COMPACT em 500x400: margem inferior
+PASS EXPANDED em 500x400: centralização
+PASS EXPANDED em 500x400: margem superior
+PASS EXPANDED em 500x400: dentro da tela
+PASS EXPANDED em 500x400: margem inferior
+PASS EXPANDED em 500: largura = min(600, largura - 30)
+PASS EXPANDED em 400: altura máxima
+PASS tela estreita de 500: largura expandida
+PASS tela estreita de 500: largura compacta
+PASS conteúdo alto limitado pela altura disponível
+PASS dimensão inválida usa valor padrão
+PASS dimensão não numérica usa valor padrão
+PASS hitbox IDLE: largura
+PASS hitbox IDLE: altura
+PASS hitbox IDLE: centralizada sobre o círculo
+PASS hitbox IDLE: não sai da tela
+PASS hitbox COMPACT acompanha a superfície
+PASS smoothstep abaixo do início
+PASS smoothstep acima do fim
+PASS smoothstep no meio
+RESULT geometry: 106 passed, 0 failed
+OK geometria
+== eventos
+PASS volume.changed: aceito
+PASS volume.changed: campo id
+PASS volume.changed: campo type
+PASS volume.changed: campo timestamp
+PASS volume.changed: campo priority
+PASS volume.changed: campo payload
+PASS volume.changed: campo duration
+PASS volume.changed: campo state
+PASS volume.changed: estado ativo
+PASS volume.changed: marcado como simulado
+PASS volume.muted: aceito
+PASS volume.muted: campo id
+PASS volume.muted: campo type
+PASS volume.muted: campo timestamp
+PASS volume.muted: campo priority
+PASS volume.muted: campo payload
+PASS volume.muted: campo duration
+PASS volume.muted: campo state
+PASS volume.muted: estado ativo
+PASS volume.muted: marcado como simulado
+PASS notification.received: aceito
+PASS notification.received: campo id
+PASS notification.received: campo type
+PASS notification.received: campo timestamp
+PASS notification.received: campo priority
+PASS notification.received: campo payload
+PASS notification.received: campo duration
+PASS notification.received: campo state
+PASS notification.received: estado ativo
+PASS notification.received: marcado como simulado
+PASS media.track.changed: aceito
+PASS media.track.changed: campo id
+PASS media.track.changed: campo type
+PASS media.track.changed: campo timestamp
+PASS media.track.changed: campo priority
+PASS media.track.changed: campo payload
+PASS media.track.changed: campo duration
+PASS media.track.changed: campo state
+PASS media.track.changed: estado ativo
+PASS media.track.changed: marcado como simulado
+PASS media.playback.changed: aceito
+PASS media.playback.changed: campo id
+PASS media.playback.changed: campo type
+PASS media.playback.changed: campo timestamp
+PASS media.playback.changed: campo priority
+PASS media.playback.changed: campo payload
+PASS media.playback.changed: campo duration
+PASS media.playback.changed: campo state
+PASS media.playback.changed: estado ativo
+PASS media.playback.changed: marcado como simulado
+PASS device.connected: aceito
+PASS device.connected: campo id
+PASS device.connected: campo type
+PASS device.connected: campo timestamp
+PASS device.connected: campo priority
+PASS device.connected: campo payload
+PASS device.connected: campo duration
+PASS device.connected: campo state
+PASS device.connected: estado ativo
+PASS device.connected: marcado como simulado
+PASS device.disconnected: aceito
+PASS device.disconnected: campo id
+PASS device.disconnected: campo type
+PASS device.disconnected: campo timestamp
+PASS device.disconnected: campo priority
+PASS device.disconnected: campo payload
+PASS device.disconnected: campo duration
+PASS device.disconnected: campo state
+PASS device.disconnected: estado ativo
+PASS device.disconnected: marcado como simulado
+PASS system.task.completed: aceito
+PASS system.task.completed: campo id
+PASS system.task.completed: campo type
+PASS system.task.completed: campo timestamp
+PASS system.task.completed: campo priority
+PASS system.task.completed: campo payload
+PASS system.task.completed: campo duration
+PASS system.task.completed: campo state
+PASS system.task.completed: estado ativo
+PASS system.task.completed: marcado como simulado
+PASS system.task.failed: aceito
+PASS system.task.failed: campo id
+PASS system.task.failed: campo type
+PASS system.task.failed: campo timestamp
+PASS system.task.failed: campo priority
+PASS system.task.failed: campo payload
+PASS system.task.failed: campo duration
+PASS system.task.failed: campo state
+PASS system.task.failed: estado ativo
+PASS system.task.failed: marcado como simulado
+PASS tipo desconhecido rejeitado
+PASS coalescência: um evento ativo
+PASS coalescência: último volume
+PASS coalescência: contador
+PASS coalescência: fila vazia
+PASS coalescência: temporizador reiniciado
+PASS coalescência: mute atualiza o mesmo evento
+PASS coalescência: estado mudo
+PASS prioridade inferior entra na fila
+PASS prioridade inferior não substitui o ativo
+PASS prioridade superior substitui o ativo
+PASS prioridade superior ativa
+PASS eventos anteriores aguardam
+PASS prioridade crítica substitui alta
+PASS antes do prazo não expira
+PASS no prazo expira
+PASS expiração contabilizada
+PASS após expirar, o próximo evento da fila é exibido
+PASS cancelamento remove o evento
+PASS cancelamento contabilizado
+PASS cancelamento sem evento não altera
+PASS extensão adia o término
+PASS limpeza remove eventos
+PASS fixture volume
+PASS fixture volume-muted
+PASS fixture notification
+PASS fixture media
+PASS fixture device
+PASS fixture task-completed
+PASS fixture task-failed
+PASS fixture desconhecida
+RESULT events: 121 passed, 0 failed
+OK eventos
+== coordenador de eventos
+PASS media.track.changed: reconhecido
+PASS media.playback.changed: reconhecido
+PASS media.metadata.updated: reconhecido
+PASS media.position.updated: reconhecido
+PASS audio.volume.changed: reconhecido
+PASS audio.mute.changed: reconhecido
+PASS notification.received: reconhecido
+PASS notification.updated: reconhecido
+PASS notification.closed: reconhecido
+PASS system.service.available: reconhecido
+PASS system.service.unavailable: reconhecido
+PASS modelo normalizado: id
+PASS modelo normalizado: type
+PASS modelo normalizado: origin
+PASS modelo normalizado: timestamp
+PASS modelo normalizado: priority
+PASS modelo normalizado: payload
+PASS modelo normalizado: duration
+PASS modelo normalizado: expiresAt
+PASS modelo normalizado: groupKey
+PASS modelo normalizado: correlationId
+PASS modelo normalizado: presentationState
+PASS modelo normalizado: origem
+PASS modelo normalizado: correlação
+PASS modelo normalizado: apresentação
+PASS prioridade: volume acima de notificação importante
+PASS prioridade: notificação importante acima da normal
+PASS prioridade: notificação normal acima de faixa
+PASS prioridade: crítica acima de volume
+PASS prioridade: notificação normal não é crítica
+PASS prioridade: notificação de baixa urgência abaixo da normal
+PASS coalescing de volume: 15 atualizações
+PASS coalescing de volume: último valor
+PASS coalescing de volume: 14 agrupamentos
+PASS coalescing de volume: fila vazia
+PASS coalescing de volume: expiração renovada
+PASS coalescing: mute usa o mesmo grupo
+PASS coalescing: mute ativo
+PASS coalescing de mídia: mesma apresentação
+PASS coalescing de mídia: pausa normalizada
+PASS coalescing de mídia: estado pausado
+PASS coalescing de mídia: título atualizado
+PASS volume durante música interrompe a apresentação
+PASS volume durante música fica ativo
+PASS após o volume, a música ainda relevante volta
+PASS música retomada mantém a expiração original
+PASS música fora da janela de relevância não reaparece
+PASS evento antigo na fila expira
+PASS notificação durante música é apresentada
+PASS volume durante notificação é apresentado
+PASS notificação substituída atualiza no lugar
+PASS notificação substituída mostra novo título
+PASS notificação substituída não cria fila
+PASS notificação encerrada sai da apresentação
+PASS nenhum evento ativo após encerramento
+PASS conteúdo sem marcação
+PASS quebras de linha normalizadas
+PASS origem da notificação
+PASS histórico não guarda conteúdo da notificação
+PASS conteúdo inválido vira texto seguro
+PASS texto longo limitado
+PASS notificação suprimida não é apresentada
+PASS supressão contabilizada
+PASS evento antigo descartado
+PASS evento antigo não apresentado
+PASS identificador repetido ignorado
+PASS fila limitada
+PASS descarte contabilizado
+PASS cem alterações de volume agrupadas em um evento
+PASS cem alterações de volume sem fila
+PASS posição não abre a cápsula
+PASS metadados não abrem a cápsula
+PASS indisponibilidade de serviço não abre a cápsula
+PASS eventos não apresentados deixam a cápsula livre
+PASS encerramento do player remove a mídia
+PASS tipo simulado da Fase 01 aceito
+PASS evento simulado identificado
+PASS prioridade crítica da simulação preservada
+PASS limite de fila configurável
+PASS tipo desconhecido rejeitado
+RESULT coordinator: 80 passed, 0 failed
+OK coordenador de eventos
+== modelo de mídia
+PASS tempo em minutos e segundos
+PASS duração em minutos e segundos
+PASS tempo com horas
+PASS tempo desconhecido
+PASS tempo negativo
+PASS progresso interpolado durante a reprodução
+PASS progresso parado durante a pausa
+PASS velocidade de reprodução aplicada
+PASS velocidade inválida usa 1
+PASS progresso limitado à duração
+PASS posição desconhecida
+PASS fração do progresso
+PASS fração sem duração
+PASS fração limitada
+PASS linha antes do início
+PASS primeira linha
+PASS linha intermediária
+PASS linha no instante exato
+PASS última linha
+PASS linha após seek para trás
+PASS sem linhas
+PASS controles conforme capacidades
+PASS player indisponível desativa controles
+PASS player sem controle
+PASS seek sem duração
+PASS pausa indisponível durante reprodução
+PASS reprodução indisponível durante pausa
+PASS estado de letras loading
+PASS estado de letras available
+PASS estado de letras synchronized
+PASS estado de letras static
+PASS estado de letras not_found
+PASS estado de letras unavailable
+PASS estado de letras error
+PASS estado de letras desconhecido
+PASS mensagem sem letra
+PASS mensagem de carregamento
+PASS mensagem de indisponibilidade
+PASS mensagem de erro
+PASS chave da faixa muda com o título
+RESULT media-model: 40 passed, 0 failed
+OK modelo de mídia
+== navegação e eventos da Fase 03
+PASS tabs oficiais
+PASS rótulos das tabs
+PASS clique em IDLE abre Início
+PASS cápsula de mídia abre Mídia
+PASS cápsula de volume abre Sistema
+PASS cápsula de notificação abre Atividade
+PASS evento de rede abre Conectividade
+PASS contexto solicitado tem precedência
+PASS contexto solicitado inválido é ignorado
+PASS contexto explícito do evento
+PASS bateria leva a Sistema
+PASS job leva a Atividade
+PASS próxima tab
+PASS tab anterior a partir da primeira
+PASS próxima tab a partir da última
+PASS evento notification.received durante a navegação mantém a tab
+PASS evento notification.received durante a navegação não troca a tab
+PASS evento audio.volume.changed durante a navegação mantém a tab
+PASS evento audio.volume.changed durante a navegação não troca a tab
+PASS evento battery.critical durante a navegação mantém a tab
+PASS evento battery.critical durante a navegação não troca a tab
+PASS evento network.disconnected durante a navegação mantém a tab
+PASS evento network.disconnected durante a navegação não troca a tab
+PASS evento de outra área fica pendente
+PASS área pendente da notificação
+PASS evento da área atual não fica pendente
+PASS evento crítico não troca a tab
+PASS evento crítico é identificado
+PASS contexto legado da mídia
+PASS contexto legado da visão geral
+PASS contexto legado das outras tabs
+PASS bateria crítica é P0
+PASS alerta de segurança é P0
+PASS bateria fraca com 5% é P0
+PASS bateria fraca é P1
+PASS falha de operação é P1
+PASS perda de conexão é P1
+PASS notificação urgente é P1
+PASS notificação comum é P2
+PASS mídia é P2
+PASS volume é P2
+PASS progresso de job é P3
+PASS progresso de benchmark é P3
+PASS provider pode reduzir a classe
+PASS provider não eleva a classe acima da política
+PASS contrato da Fase 03: id
+PASS contrato da Fase 03: origin
+PASS contrato da Fase 03: type
+PASS contrato da Fase 03: priorityClass
+PASS contrato da Fase 03: timestamp
+PASS contrato da Fase 03: title
+PASS contrato da Fase 03: content
+PASS contrato da Fase 03: context
+PASS contrato da Fase 03: dedupeKey
+PASS contrato da Fase 03: expiresAt
+PASS contrato da Fase 03: actions
+PASS contrato da Fase 03: capabilities
+PASS contrato: classe
+PASS contrato: contexto
+PASS progresso frequente ocupa uma entrada de atividade
+PASS progresso não entra na fila visual
+PASS notificações semelhantes são agrupadas na atividade
+PASS atividade registra as ocorrências agrupadas
+PASS alterações contínuas de volume são coalescidas
+PASS alterações contínuas de volume não criam fila
+PASS coalescência contabilizada
+PASS evento recente não substitui evento crítico
+PASS evento recente aguarda na fila
+PASS evento que aguardou além do limite pode ser promovido
+PASS evento de menor prioridade que aguardou além do limite passa à frente
+PASS promoção por espera registrada
+PASS evento importante continua na fila
+PASS estado repetido de serviço ocupa uma entrada
+PASS título legível do serviço
+PASS fila permanece limitada
+PASS descartes por limite são registrados
+PASS descartes aparecem no registro de atividade
+RESULT phase03-navigation-events: 77 passed, 0 failed
+OK navegação e eventos da Fase 03
+== seleção de player
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
+OK seleção de player
+== classificação de letras
+...................
+----------------------------------------------------------------------
+Ran 19 tests in 0.013s
+
+OK
+OK classificação de letras
+== providers e ações de sistema
+........................
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
+OK providers e ações de sistema
+== adaptadores da plataforma
+OK adaptadores da plataforma
+== interface de linha de comando
+OK interface de linha de comando
+== integração com o Core
+OK integração com o Core
+== sintaxe QML
+OK sintaxe QML
+== integração em execução
+PASS IDLE 30 × 30
+PASS IDLE centralizado
+PASS IDLE margem superior de 15 px
+PASS hitbox IDLE 44 × 44
+PASS janela única com namespace rice-island
+PASS IDLE sem foco de teclado
+PASS zona exclusiva ignorada
+PASS COMPACT 540 × 30
+PASS COMPACT centralizado
+PASS COMPACT margem superior de 15 px
+PASS COMPACT sem foco de teclado
+PASS região de entrada de COMPACT igual à cápsula
+PASS EXPANDED largura = min(600, largura da tela - 30)
+PASS EXPANDED centralizado
+PASS EXPANDED margem superior de 15 px
+PASS EXPANDED respeita margem inferior
+PASS EXPANDED com foco de teclado sob demanda
+PASS mesma superfície nos três estados
+PASS transição IDLE->COMPACT
+PASS transição COMPACT->IDLE
+PASS transição COMPACT->EXPANDED
+PASS transição EXPANDED->COMPACT
+PASS transição IDLE->EXPANDED
+PASS transição EXPANDED->IDLE
+PASS idempotência no estado atual
+PASS estado inválido rejeitado em execução
+PASS cadência de quadros registrada
+  frame pacing: {'samples': 237, 'median_ms': 13.34, 'p95_ms': 13.6, 'max_ms': 38.88}
+PASS interrupção mantém geometria contínua entre quadros
+PASS interrupção termina no destino solicitado
+PASS interrupção contabilizada
+PASS geometria intermediária observada antes do redirecionamento
+PASS redirecionamento parte de dimensão intermediária
+PASS duração IDLE->COMPACT entre 200 e 240 ms
+PASS duração COMPACT->IDLE entre 180 e 220 ms
+PASS duração IDLE->EXPANDED entre 320 e 380 ms
+PASS duração EXPANDED->COMPACT entre 220 e 280 ms
+PASS duração COMPACT->EXPANDED entre 260 e 320 ms
+PASS duração EXPANDED->IDLE entre 280 e 350 ms
+  durações: {'IDLE->COMPACT': 220, 'COMPACT->IDLE': 200, 'IDLE->EXPANDED': 350, 'EXPANDED->COMPACT': 250, 'COMPACT->EXPANDED': 290, 'EXPANDED->IDLE': 320}
+PASS clique programático em IDLE abre EXPANDED
+PASS clique dentro de EXPANDED mantém EXPANDED
+PASS Escape programático recolhe EXPANDED
+PASS rolagem para baixo em IDLE abre EXPANDED
+PASS rolagem para cima em EXPANDED recolhe
+PASS rolagem abaixo do limiar é ignorada
+PASS clique externo programático recolhe EXPANDED
+PASS dez alterações de volume agrupadas
+PASS volume agrupado mostra o último valor
+PASS evento de volume leva a COMPACT
+PASS evento de dispositivo exibido em COMPACT
+PASS retorno automático a IDLE após o evento
+PASS fechar EXPANDED com evento ativo retorna a COMPACT
+PASS cancelar evento retorna a IDLE
+PASS movimento reduzido chega imediatamente a EXPANDED
+PASS 100 transições consecutivas terminam no destino
+  100 transições em 8.48 s; transições registradas: 143
+RESULT integration: 54 passed, 0 failed
+OK integração em execução
+== integração da Fase 02
+PASS adaptador da plataforma conectado
+PASS estado do player disponível no modelo de apresentação
+PASS mídia real exibida em COMPACT
+PASS capa da mídia carregada na cápsula
+PASS clique na cápsula de mídia abre o player expandido
+PASS capa expandida maior que a capa compacta
+PASS capa permanece visível durante a expansão
+PASS largura expandida respeita o limite de 600 px
+PASS progresso da reprodução disponível
+PASS notificação durante o painel expandido não fecha o painel
+PASS seção de letras aberta aumenta a altura do painel
+PASS fechar o player retorna a um estado coerente
+PASS volume durante a música assume a cápsula
+PASS após o volume, a música ainda relevante volta à cápsula
+PASS notificação durante a música é apresentada
+PASS volume durante a notificação é apresentado
+PASS mute apresentado
+PASS volume durante o recolhimento termina em COMPACT
+PASS evento durante animação interrompida é apresentado
+PASS 15 alterações de volume agrupadas
+PASS troca de faixa atualiza a cápsula sem nova transição
+PASS cem eventos consecutivos mantêm a fila limitada
+PASS cem eventos processados sem travar o IPC
+PASS evento antigo não é apresentado
+PASS Mock Mode de mídia preservado
+PASS Mock Mode de notificação preservado
+PASS expansão sem contexto de mídia mantém o conteúdo da Fase 01
+PASS adaptador reinicia e reconecta após encerramento
+PASS estado da mídia recuperado após a reconexão
+PASS ilha continua no mesmo processo após a reconexão
+RESULT phase02-runtime: 30 passed, 0 failed, 0 other
+OK integração da Fase 02
+== adaptador da plataforma
+PASS players fictícios iniciados
+PASS player disponível reconhecido
+PASS Spotify via MPRIS selecionado quando está tocando
+PASS múltiplos players listados
+PASS estado inicial não é anunciado como nova faixa
+PASS consulta de letras termina em um estado definido
+PASS mudança de faixa gera media.track.changed
+PASS pause enviado ao player
+PASS pausa confirmada pelo estado do player
+PASS mudança de reprodução gera media.playback.changed
+PASS play enviado ao player
+PASS reprodução confirmada pelo estado do player
+PASS next enviado ao player
+PASS previous enviado ao player
+PASS seek enviado com SetPosition
+PASS seek gera media.position.updated
+PASS ação não oferecida pelo player é recusada sem envio
+PASS capa local carregada
+PASS capa inválida resulta em indisponibilidade
+PASS faixa sem capa informa indisponibilidade
+PASS seleção manual do player
+PASS mudança para faixa seguinte observada
+PASS notificação normal observada sem substituir o servidor
+PASS notificação urgente preserva a urgência
+PASS marcação removida do conteúdo da notificação
+PASS notificação substituída gera notification.updated
+PASS encerramento gera notification.closed
+PASS notificação sem ícone é aceita
+PASS texto longo é limitado
+PASS rajada de 30 notificações observada
+PASS encerramento do player ativo seleciona outro player disponível
+PASS sem players o estado fica indisponível
+PASS desaparecimento do player gera evento
+PASS comando sem player é recusado
+PASS retorno do player é reconhecido
+PASS estado do áudio lido pela API local
+PASS disponibilidade do servidor de notificações informada
+PASS disponibilidade do RICE Core informada
+PASS adaptador encerra quando a entrada é fechada
+PASS modo de simulação não envia comandos ao player
+RESULT platform: 40 passed, 0 failed, 0 other
+OK adaptador da plataforma
+== integração da Fase 03
+PASS versão 0.3.0 em execução
+PASS adaptador da plataforma conectado
+PASS clique em IDLE abre o estado expandido na tab Início
+PASS largura expandida próxima de 600 px
+PASS tab inicio selecionável
+PASS tab conectividade selecionável
+PASS tab midia selecionável
+PASS tab sistema selecionável
+PASS tab atividade selecionável
+PASS altura expandida respeita a margem inferior
+PASS tab desconhecida é recusada
+PASS tab Início acessível a partir de outra tab
+PASS tab Mídia mostra a capa compartilhada
+PASS contexto legado da tab Mídia
+PASS notificação recebida com o painel aberto não troca a tab
+PASS notificação pendente indicada na tab Atividade
+PASS evento crítico não troca a tab ativa
+PASS abrir a tab Atividade limpa a notificação pendente dessa tab
+PASS evento crítico pendente em Sistema continua indicado
+PASS abrir a tab Sistema limpa o evento crítico pendente
+PASS expansão a partir de media.track.changed abre midia
+PASS Início acessível depois da expansão por media.track.changed
+PASS expansão a partir de audio.volume.changed abre sistema
+PASS Início acessível depois da expansão por audio.volume.changed
+PASS expansão a partir de notification.received abre atividade
+PASS notificação selecionada abre seus detalhes
+PASS Início acessível depois da expansão por notification.received
+PASS expansão a partir de network.disconnected abre conectividade
+PASS Início acessível depois da expansão por network.disconnected
+PASS exibição expandida de mídia abre a tab Mídia
+PASS conectividade lida do provider
+PASS Ethernet reflete a interface real
+PASS Wi-Fi sem hardware apresentado como indisponível
+PASS Bluetooth sem adaptador apresentado como indisponível
+PASS dispositivos de áudio lidos
+PASS brilho lido do provider disponível
+PASS energia lida do provider
+PASS bateria ausente apresentada como indisponível
+PASS atividade lê jobs e benchmarks
+PASS downloads sem provider apresentados como indisponíveis
+PASS agentes externos sem provider apresentados como indisponíveis
+PASS ação fora da lista permitida é recusada com feedback
+PASS perfil de energia sem confirmação é recusada com feedback
+PASS brilho fora do intervalo é recusada com feedback
+PASS rede Wi-Fi protegida sem perfil salvo é recusada com feedback
+PASS 25 alterações de volume coalescidas
+PASS notificação mais recente não substitui evento crítico
+PASS atividade registra a classe de prioridade
+PASS notificações semelhantes agrupadas na atividade
+PASS 200 atualizações de progresso coalescidas em uma entrada
+PASS alta frequência de eventos processada sem travar o IPC
+PASS movimento reduzido chega ao estado expandido sem animação
+PASS movimento reduzido ajusta a altura da tab sem animação
+PASS painel expandido permanece dentro da tela
+PASS Escape recolhe o painel expandido
+PASS adaptador encerrado marca os dados do sistema como indisponíveis
+PASS adaptador reiniciado recupera o estado do sistema
+PASS assinatura de áudio do adaptador encerrado não permanece ativa
+RESULT phase03-runtime: 58 passed, 0 failed, 0 other
+OK integração da Fase 03

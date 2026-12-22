@@ -1,0 +1,44 @@
+# RICE — Delta como paginador de diff do Git, com a paleta Deep Atlantic.
+# Incluído por ~/.gitconfig através de um bloco marcado.
+# A identidade do usuário e os aliases existentes não são alterados.
+
+[core]
+	pager = delta
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	features = deep-atlantic
+	navigate = true
+	line-numbers = true
+	hyperlinks = true
+	side-by-side = false
+
+[delta "deep-atlantic"]
+	dark = true
+	syntax-theme = ansi
+	line-numbers-left-style = "#52666E"
+	line-numbers-right-style = "#52666E"
+	line-numbers-minus-style = "#E17E83"
+	line-numbers-plus-style = "#A5C995"
+	line-numbers-zero-style = "#52666E"
+	minus-style = syntax "#35262B"
+	minus-emph-style = syntax "#4A3036"
+	minus-non-emph-style = syntax "#35262B"
+	plus-style = syntax "#1B302C"
+	plus-emph-style = syntax "#27463F"
+	plus-non-emph-style = syntax "#1B302C"
+	minus-empty-line-marker-style = normal "#35262B"
+	plus-empty-line-marker-style = normal "#1B302C"
+	whitespace-error-style = "#E17E83" reverse
+	file-style = "#D6E1E5" bold
+	file-decoration-style = "#33464D" ul
+	hunk-header-style = "#85BBD5"
+	hunk-header-decoration-style = "#33464D" box
+	hunk-header-file-style = "#82949C"
+	hunk-header-line-number-style = "#83D6C3"
+	commit-decoration-style = "#33464D" box
+	blame-palette = "#111B20" "#19272D" "#20343C" "#29414A"
+
+# As opções de merge e de detecção de movimentação do Git não são alteradas.

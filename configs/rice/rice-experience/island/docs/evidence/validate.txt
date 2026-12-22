@@ -1,0 +1,372 @@
+== máquina de estados
+PASS IDLE -> COMPACT: solicitação aceita
+PASS IDLE -> COMPACT: destino
+PASS IDLE -> COMPACT: transição ativa
+PASS IDLE -> COMPACT: animação em andamento
+PASS IDLE -> COMPACT: estado atual antes da conclusão
+PASS IDLE -> COMPACT: estado final
+PASS IDLE -> COMPACT: estado anterior
+PASS IDLE -> COMPACT: animação concluída
+PASS COMPACT -> IDLE: solicitação aceita
+PASS COMPACT -> IDLE: destino
+PASS COMPACT -> IDLE: transição ativa
+PASS COMPACT -> IDLE: animação em andamento
+PASS COMPACT -> IDLE: estado atual antes da conclusão
+PASS COMPACT -> IDLE: estado final
+PASS COMPACT -> IDLE: estado anterior
+PASS COMPACT -> IDLE: animação concluída
+PASS COMPACT -> EXPANDED: solicitação aceita
+PASS COMPACT -> EXPANDED: destino
+PASS COMPACT -> EXPANDED: transição ativa
+PASS COMPACT -> EXPANDED: animação em andamento
+PASS COMPACT -> EXPANDED: estado atual antes da conclusão
+PASS COMPACT -> EXPANDED: estado final
+PASS COMPACT -> EXPANDED: estado anterior
+PASS COMPACT -> EXPANDED: animação concluída
+PASS EXPANDED -> COMPACT: solicitação aceita
+PASS EXPANDED -> COMPACT: destino
+PASS EXPANDED -> COMPACT: transição ativa
+PASS EXPANDED -> COMPACT: animação em andamento
+PASS EXPANDED -> COMPACT: estado atual antes da conclusão
+PASS EXPANDED -> COMPACT: estado final
+PASS EXPANDED -> COMPACT: estado anterior
+PASS EXPANDED -> COMPACT: animação concluída
+PASS IDLE -> EXPANDED: solicitação aceita
+PASS IDLE -> EXPANDED: destino
+PASS IDLE -> EXPANDED: transição ativa
+PASS IDLE -> EXPANDED: animação em andamento
+PASS IDLE -> EXPANDED: estado atual antes da conclusão
+PASS IDLE -> EXPANDED: estado final
+PASS IDLE -> EXPANDED: estado anterior
+PASS IDLE -> EXPANDED: animação concluída
+PASS EXPANDED -> IDLE: solicitação aceita
+PASS EXPANDED -> IDLE: destino
+PASS EXPANDED -> IDLE: transição ativa
+PASS EXPANDED -> IDLE: animação em andamento
+PASS EXPANDED -> IDLE: estado atual antes da conclusão
+PASS EXPANDED -> IDLE: estado final
+PASS EXPANDED -> IDLE: estado anterior
+PASS EXPANDED -> IDLE: animação concluída
+PASS idempotência: solicitação repetida não muda destino
+PASS idempotência: contador de transições
+PASS idempotência: solicitações ignoradas
+PASS interrupção: resultado
+PASS interrupção: marcada como interrompida
+PASS interrupção: contador
+PASS interrupção: novo destino
+PASS interrupção: estado final
+PASS origem da expansão a partir de COMPACT
+PASS origem da expansão a partir de IDLE
+PASS recolhimento com evento ativo
+PASS recolhimento sem evento ativo
+PASS recolhimento do estado compacto
+PASS recolhimento do estado ocioso
+PASS estado inválido rejeitado
+PASS estado inválido não altera destino
+PASS estado inválido contabilizado
+PASS solicitação sem texto rejeitada
+PASS estado inicial inválido usa IDLE
+PASS 100 solicitações: estado estável ao final
+PASS 100 solicitações: sem animação pendente
+PASS 100 solicitações: estado público válido
+RESULT state-machine: 70 passed, 0 failed
+OK máquina de estados
+== geometria
+PASS IDLE: largura
+PASS IDLE: altura
+PASS IDLE: raio
+PASS COMPACT: largura
+PASS COMPACT: altura
+PASS COMPACT: raio
+PASS EXPANDED 1920: largura
+PASS EXPANDED: altura do conteúdo
+PASS EXPANDED: raio
+PASS IDLE em 1366x768: centralização
+PASS IDLE em 1366x768: margem superior
+PASS IDLE em 1366x768: dentro da tela
+PASS IDLE em 1366x768: margem inferior
+PASS COMPACT em 1366x768: centralização
+PASS COMPACT em 1366x768: margem superior
+PASS COMPACT em 1366x768: dentro da tela
+PASS COMPACT em 1366x768: margem inferior
+PASS EXPANDED em 1366x768: centralização
+PASS EXPANDED em 1366x768: margem superior
+PASS EXPANDED em 1366x768: dentro da tela
+PASS EXPANDED em 1366x768: margem inferior
+PASS EXPANDED em 1366: largura = min(600, largura - 30)
+PASS EXPANDED em 768: altura máxima
+PASS IDLE em 1920x1080: centralização
+PASS IDLE em 1920x1080: margem superior
+PASS IDLE em 1920x1080: dentro da tela
+PASS IDLE em 1920x1080: margem inferior
+PASS COMPACT em 1920x1080: centralização
+PASS COMPACT em 1920x1080: margem superior
+PASS COMPACT em 1920x1080: dentro da tela
+PASS COMPACT em 1920x1080: margem inferior
+PASS EXPANDED em 1920x1080: centralização
+PASS EXPANDED em 1920x1080: margem superior
+PASS EXPANDED em 1920x1080: dentro da tela
+PASS EXPANDED em 1920x1080: margem inferior
+PASS EXPANDED em 1920: largura = min(600, largura - 30)
+PASS EXPANDED em 1080: altura máxima
+PASS IDLE em 2560x1440: centralização
+PASS IDLE em 2560x1440: margem superior
+PASS IDLE em 2560x1440: dentro da tela
+PASS IDLE em 2560x1440: margem inferior
+PASS COMPACT em 2560x1440: centralização
+PASS COMPACT em 2560x1440: margem superior
+PASS COMPACT em 2560x1440: dentro da tela
+PASS COMPACT em 2560x1440: margem inferior
+PASS EXPANDED em 2560x1440: centralização
+PASS EXPANDED em 2560x1440: margem superior
+PASS EXPANDED em 2560x1440: dentro da tela
+PASS EXPANDED em 2560x1440: margem inferior
+PASS EXPANDED em 2560: largura = min(600, largura - 30)
+PASS EXPANDED em 1440: altura máxima
+PASS IDLE em 1280x720: centralização
+PASS IDLE em 1280x720: margem superior
+PASS IDLE em 1280x720: dentro da tela
+PASS IDLE em 1280x720: margem inferior
+PASS COMPACT em 1280x720: centralização
+PASS COMPACT em 1280x720: margem superior
+PASS COMPACT em 1280x720: dentro da tela
+PASS COMPACT em 1280x720: margem inferior
+PASS EXPANDED em 1280x720: centralização
+PASS EXPANDED em 1280x720: margem superior
+PASS EXPANDED em 1280x720: dentro da tela
+PASS EXPANDED em 1280x720: margem inferior
+PASS EXPANDED em 1280: largura = min(600, largura - 30)
+PASS EXPANDED em 720: altura máxima
+PASS IDLE em 800x600: centralização
+PASS IDLE em 800x600: margem superior
+PASS IDLE em 800x600: dentro da tela
+PASS IDLE em 800x600: margem inferior
+PASS COMPACT em 800x600: centralização
+PASS COMPACT em 800x600: margem superior
+PASS COMPACT em 800x600: dentro da tela
+PASS COMPACT em 800x600: margem inferior
+PASS EXPANDED em 800x600: centralização
+PASS EXPANDED em 800x600: margem superior
+PASS EXPANDED em 800x600: dentro da tela
+PASS EXPANDED em 800x600: margem inferior
+PASS EXPANDED em 800: largura = min(600, largura - 30)
+PASS EXPANDED em 600: altura máxima
+PASS IDLE em 500x400: centralização
+PASS IDLE em 500x400: margem superior
+PASS IDLE em 500x400: dentro da tela
+PASS IDLE em 500x400: margem inferior
+PASS COMPACT em 500x400: centralização
+PASS COMPACT em 500x400: margem superior
+PASS COMPACT em 500x400: dentro da tela
+PASS COMPACT em 500x400: margem inferior
+PASS EXPANDED em 500x400: centralização
+PASS EXPANDED em 500x400: margem superior
+PASS EXPANDED em 500x400: dentro da tela
+PASS EXPANDED em 500x400: margem inferior
+PASS EXPANDED em 500: largura = min(600, largura - 30)
+PASS EXPANDED em 400: altura máxima
+PASS tela estreita de 500: largura expandida
+PASS tela estreita de 500: largura compacta
+PASS conteúdo alto limitado pela altura disponível
+PASS dimensão inválida usa valor padrão
+PASS dimensão não numérica usa valor padrão
+PASS hitbox IDLE: largura
+PASS hitbox IDLE: altura
+PASS hitbox IDLE: centralizada sobre o círculo
+PASS hitbox IDLE: não sai da tela
+PASS hitbox COMPACT acompanha a superfície
+PASS smoothstep abaixo do início
+PASS smoothstep acima do fim
+PASS smoothstep no meio
+RESULT geometry: 106 passed, 0 failed
+OK geometria
+== eventos
+PASS volume.changed: aceito
+PASS volume.changed: campo id
+PASS volume.changed: campo type
+PASS volume.changed: campo timestamp
+PASS volume.changed: campo priority
+PASS volume.changed: campo payload
+PASS volume.changed: campo duration
+PASS volume.changed: campo state
+PASS volume.changed: estado ativo
+PASS volume.changed: marcado como simulado
+PASS volume.muted: aceito
+PASS volume.muted: campo id
+PASS volume.muted: campo type
+PASS volume.muted: campo timestamp
+PASS volume.muted: campo priority
+PASS volume.muted: campo payload
+PASS volume.muted: campo duration
+PASS volume.muted: campo state
+PASS volume.muted: estado ativo
+PASS volume.muted: marcado como simulado
+PASS notification.received: aceito
+PASS notification.received: campo id
+PASS notification.received: campo type
+PASS notification.received: campo timestamp
+PASS notification.received: campo priority
+PASS notification.received: campo payload
+PASS notification.received: campo duration
+PASS notification.received: campo state
+PASS notification.received: estado ativo
+PASS notification.received: marcado como simulado
+PASS media.track.changed: aceito
+PASS media.track.changed: campo id
+PASS media.track.changed: campo type
+PASS media.track.changed: campo timestamp
+PASS media.track.changed: campo priority
+PASS media.track.changed: campo payload
+PASS media.track.changed: campo duration
+PASS media.track.changed: campo state
+PASS media.track.changed: estado ativo
+PASS media.track.changed: marcado como simulado
+PASS media.playback.changed: aceito
+PASS media.playback.changed: campo id
+PASS media.playback.changed: campo type
+PASS media.playback.changed: campo timestamp
+PASS media.playback.changed: campo priority
+PASS media.playback.changed: campo payload
+PASS media.playback.changed: campo duration
+PASS media.playback.changed: campo state
+PASS media.playback.changed: estado ativo
+PASS media.playback.changed: marcado como simulado
+PASS device.connected: aceito
+PASS device.connected: campo id
+PASS device.connected: campo type
+PASS device.connected: campo timestamp
+PASS device.connected: campo priority
+PASS device.connected: campo payload
+PASS device.connected: campo duration
+PASS device.connected: campo state
+PASS device.connected: estado ativo
+PASS device.connected: marcado como simulado
+PASS device.disconnected: aceito
+PASS device.disconnected: campo id
+PASS device.disconnected: campo type
+PASS device.disconnected: campo timestamp
+PASS device.disconnected: campo priority
+PASS device.disconnected: campo payload
+PASS device.disconnected: campo duration
+PASS device.disconnected: campo state
+PASS device.disconnected: estado ativo
+PASS device.disconnected: marcado como simulado
+PASS system.task.completed: aceito
+PASS system.task.completed: campo id
+PASS system.task.completed: campo type
+PASS system.task.completed: campo timestamp
+PASS system.task.completed: campo priority
+PASS system.task.completed: campo payload
+PASS system.task.completed: campo duration
+PASS system.task.completed: campo state
+PASS system.task.completed: estado ativo
+PASS system.task.completed: marcado como simulado
+PASS system.task.failed: aceito
+PASS system.task.failed: campo id
+PASS system.task.failed: campo type
+PASS system.task.failed: campo timestamp
+PASS system.task.failed: campo priority
+PASS system.task.failed: campo payload
+PASS system.task.failed: campo duration
+PASS system.task.failed: campo state
+PASS system.task.failed: estado ativo
+PASS system.task.failed: marcado como simulado
+PASS tipo desconhecido rejeitado
+PASS coalescência: um evento ativo
+PASS coalescência: último volume
+PASS coalescência: contador
+PASS coalescência: fila vazia
+PASS coalescência: temporizador reiniciado
+PASS coalescência: mute atualiza o mesmo evento
+PASS coalescência: estado mudo
+PASS prioridade inferior entra na fila
+PASS prioridade inferior não substitui o ativo
+PASS prioridade superior substitui o ativo
+PASS prioridade superior ativa
+PASS eventos anteriores aguardam
+PASS prioridade crítica substitui alta
+PASS antes do prazo não expira
+PASS no prazo expira
+PASS expiração contabilizada
+PASS após expirar, o próximo evento da fila é exibido
+PASS cancelamento remove o evento
+PASS cancelamento contabilizado
+PASS cancelamento sem evento não altera
+PASS extensão adia o término
+PASS limpeza remove eventos
+PASS fixture volume
+PASS fixture volume-muted
+PASS fixture notification
+PASS fixture media
+PASS fixture device
+PASS fixture task-completed
+PASS fixture task-failed
+PASS fixture desconhecida
+RESULT events: 121 passed, 0 failed
+OK eventos
+== interface de linha de comando
+OK interface de linha de comando
+== integração com o Core
+OK integração com o Core
+== sintaxe QML
+OK sintaxe QML
+== integração em execução
+PASS IDLE 30 × 30
+PASS IDLE centralizado
+PASS IDLE margem superior de 15 px
+PASS hitbox IDLE 44 × 44
+PASS janela única com namespace rice-island
+PASS IDLE sem foco de teclado
+PASS zona exclusiva ignorada
+PASS COMPACT 540 × 30
+PASS COMPACT centralizado
+PASS COMPACT margem superior de 15 px
+PASS COMPACT sem foco de teclado
+PASS região de entrada de COMPACT igual à cápsula
+PASS EXPANDED largura = min(600, largura da tela - 30)
+PASS EXPANDED centralizado
+PASS EXPANDED margem superior de 15 px
+PASS EXPANDED respeita margem inferior
+PASS EXPANDED com foco de teclado sob demanda
+PASS mesma superfície nos três estados
+PASS transição IDLE->COMPACT
+PASS transição COMPACT->IDLE
+PASS transição COMPACT->EXPANDED
+PASS transição EXPANDED->COMPACT
+PASS transição IDLE->EXPANDED
+PASS transição EXPANDED->IDLE
+PASS idempotência no estado atual
+PASS estado inválido rejeitado em execução
+PASS cadência de quadros registrada
+  frame pacing: {'samples': 241, 'median_ms': 13.33, 'p95_ms': 13.69, 'max_ms': 14.09}
+PASS interrupção mantém geometria contínua entre quadros
+PASS interrupção termina no destino solicitado
+PASS interrupção contabilizada
+PASS geometria intermediária observada antes do redirecionamento
+PASS redirecionamento parte de dimensão intermediária
+PASS duração IDLE->COMPACT entre 200 e 240 ms
+PASS duração COMPACT->IDLE entre 180 e 220 ms
+PASS duração IDLE->EXPANDED entre 320 e 380 ms
+PASS duração EXPANDED->COMPACT entre 220 e 280 ms
+PASS duração COMPACT->EXPANDED entre 260 e 320 ms
+PASS duração EXPANDED->IDLE entre 280 e 350 ms
+  durações: {'IDLE->COMPACT': 220, 'COMPACT->IDLE': 200, 'IDLE->EXPANDED': 350, 'EXPANDED->COMPACT': 250, 'COMPACT->EXPANDED': 290, 'EXPANDED->IDLE': 320}
+PASS clique programático em IDLE abre EXPANDED
+PASS clique dentro de EXPANDED mantém EXPANDED
+PASS Escape programático recolhe EXPANDED
+PASS rolagem para baixo em IDLE abre EXPANDED
+PASS rolagem para cima em EXPANDED recolhe
+PASS rolagem abaixo do limiar é ignorada
+PASS clique externo programático recolhe EXPANDED
+PASS dez alterações de volume agrupadas
+PASS volume agrupado mostra o último valor
+PASS evento de volume leva a COMPACT
+PASS evento de dispositivo exibido em COMPACT
+PASS retorno automático a IDLE após o evento
+PASS fechar EXPANDED com evento ativo retorna a COMPACT
+PASS cancelar evento retorna a IDLE
+PASS movimento reduzido chega imediatamente a EXPANDED
+PASS 100 transições consecutivas terminam no destino
+  100 transições em 8.11 s; transições registradas: 143
+RESULT integration: 54 passed, 0 failed
+OK integração em execução

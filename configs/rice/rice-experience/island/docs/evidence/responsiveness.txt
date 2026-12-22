@@ -1,0 +1,27 @@
+1366 x 768 IDLE size 30 x 30 pos 668 15 center 683 input 661 8 44 44 bottom 45
+1366 x 768 COMPACT size 540 x 30 pos 413 15 center 683 input 413 15 540 30 bottom 45
+1366 x 768 EXPANDED size 600 x 400 pos 383 15 center 683 input 383 15 600 400 bottom 415
+1366 x 768 tall EXPANDED size 600 x 738 bottom 753 limit 753 scrollable True content 1156 viewport 672
+2560 x 1440 IDLE size 30 x 30 pos 1265 15 center 1280 input 1258 8 44 44 bottom 45
+2560 x 1440 COMPACT size 540 x 30 pos 1010 15 center 1280 input 1010 15 540 30 bottom 45
+2560 x 1440 EXPANDED size 600 x 400 pos 980 15 center 1280 input 980 15 600 400 bottom 415
+2560 x 1440 tall EXPANDED size 600 x 1100 bottom 1115 limit 1425 scrollable True content 1156 viewport 1034
+500 x 400 IDLE size 30 x 30 pos 235 15 center 250 input 228 8 44 44 bottom 45
+500 x 400 COMPACT size 470 x 30 pos 15 15 center 250 input 15 15 470 30 bottom 45
+500 x 400 EXPANDED size 470 x 370 pos 15 15 center 250 input 15 15 470 370 bottom 385
+500 x 400 tall IDLE size 30 x 30 bottom 45 limit 385 scrollable False content 1156 viewport -36
+800 x 600 IDLE size 30 x 30 pos 385 15 center 400 input 378 8 44 44 bottom 45
+800 x 600 COMPACT size 540 x 30 pos 130 15 center 400 input 130 15 540 30 bottom 45
+800 x 600 EXPANDED size 600 x 400 pos 100 15 center 400 input 100 15 600 400 bottom 415
+800 x 600 tall EXPANDED size 600 x 570 bottom 585 limit 585 scrollable True content 1156 viewport 504
+physical {'name': 'HDMI-A-1', 'width': 1920, 'height': 1080, 'devicePixelRatio': 1, 'logicalWidth': 1920, 'logicalHeight': 1080} 30 IDLE
+
+Repetição em 500 × 400, com o conteúdo alto:
+expanded EXPANDED EXPANDED 470 x 370 scrollable True scrollY 0 outside 0
+tall+0.1 EXPANDED EXPANDED 470 x 370 scrollable True scrollY 0 outside 0
+tall+0.4 EXPANDED EXPANDED 470 x 370 scrollable True scrollY 0 outside 0
+tall+0.9 EXPANDED EXPANDED 470 x 370 scrollable True scrollY 0 outside 0
+tall+1.5 IDLE IDLE 30 x 30 scrollable False scrollY 0 outside 1 last outside-click
+
+Na primeira execução, a leitura do conteúdo alto em 500 × 400 encontrou IDLE. A repetição mostrou EXPANDED com 470 × 370 e conteúdo rolável. Depois, o contador de clique externo passou de 0 para 1 e o estado voltou a IDLE. Durante essa verificação, a posição do cursor mudou entre leituras.
+Uma nova execução em 500 × 400, sem ativar o conteúdo alto, manteve EXPANDED durante duas séries de 3 s, com o contador de clique externo em 0.

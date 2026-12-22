@@ -1,0 +1,28 @@
+# RICE — opções de SSH incluídas por ~/.ssh/config.
+# O include fica no final do arquivo do usuário, para que as opções
+# específicas já definidas continuem prevalecendo quando o OpenSSH usa
+# o primeiro valor encontrado.
+#
+# A verificação de chaves do servidor permanece ativa.
+# O encaminhamento do agente não é habilitado.
+# Nenhuma chave privada é copiada.
+
+Host *
+    # Multiplexação: reutiliza uma conexão já autenticada com o mesmo host.
+    ControlMaster auto
+    ControlPath ~/.ssh/rice-control/%r@%h:%p
+    ControlPersist 10m
+
+    # Mantém a conexão ativa durante períodos sem tráfego.
+    ServerAliveInterval 30
+    ServerAliveCountMax 3
+
+    # Verificação das chaves dos servidores.
+    StrictHostKeyChecking ask
+
+    # Não encaminha o agente SSH.
+    ForwardAgent no
+
+    # Identificação no título pode usar o nome do host remoto quando o
+    # shell remoto envia o título. O kitten ssh preserva a integração do Kitty.
+    # Uso: kitten ssh usuario@host

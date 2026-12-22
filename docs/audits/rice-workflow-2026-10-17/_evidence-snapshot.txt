@@ -1,0 +1,18 @@
+# Evidence snapshot 2026-10-17T20:21:04-03:00
+
+## hyprctl version
+Hyprland 0.55.2 built from branch v0.55.2 at commit 39d7e209c79d451efab1b21151d5938289da838d clean (version: bump to 0.55.2).
+Date: Sat May 16 12:59:19 2026
+Tag: v0.55.2, commits: 7319
+
+Libraries:
+Hyprgraphics: built against 0.5.1, system has unknown
+Hyprutils: built against 0.13.1, system has unknown
+Hyprcursor: built against 0.1.13, system has unknown
+## qs rss
+    PID   RSS     ELAPSED CMD
+ 475458 361252      02:49 qs -c /home/gaab/.config/panacea
+## hub
+{"hostname": "gaab", "ssh": true, "docker": true, "ollama": true, "failed_services": 0, "sections": [{"id": "sys", "label": "SYS", "ok": true, "hint": "load 3.27 \u00b7 mem 34%"}, {"id": "net", "label": "NET", "ok": true, "hint": "network"}, {"id": "dev", "label": "DEV", "ok": true, "hint": "projects"}, {"id": "run", "label": "BACKGROUND", "ok": true, "hint": "terminals"}, {"id": "logs", "label": "LOGS", "ok": true, "hint": "journal"}, {"id": "docker", "label": "DOCKER", "ok": true, "hint": "online"}, {"id": "ai", "label": "AI", "ok": true, "hint": "ollama"}, {"id": "storage", "label": "STORAGE", "ok": true, "hint": "/ 75%"}], "ts": 1792279264507}
+## bind_count
+93

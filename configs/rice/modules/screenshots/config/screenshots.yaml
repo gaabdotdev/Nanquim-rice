@@ -1,0 +1,20 @@
+# Capturas e gravações de tela.
+# Caminhos relativos ao diretório pessoal usam os diretórios XDG do usuário.
+screenshots:
+  # Vazio: usa o diretório XDG de imagens, em Screenshots.
+  directory: ""
+  subdirectory: Screenshots
+  filename_prefix: rice
+  format: png
+  include_cursor: false
+  copy_to_clipboard: false
+
+recordings:
+  # Vazio: usa o diretório XDG de vídeos, em Gravações.
+  directory: ""
+  subdirectory: Gravações
+  filename_prefix: rice
+  container: mp4
+  audio: false
+  # A gravação usa wf-recorder --no-damage para que o encerramento por SIGINT
+  # finalize o arquivo mesmo quando a tela permanece sem alterações.

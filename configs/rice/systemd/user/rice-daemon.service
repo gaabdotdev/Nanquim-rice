@@ -1,0 +1,22 @@
+[Unit]
+Description=RICE — daemon local da plataforma
+Documentation=file://%h/Documentos/gitHub/RICE/docs/platform/DAEMON.md
+Requires=rice-daemon.socket
+After=rice-daemon.socket
+
+[Service]
+Type=simple
+ExecStart=%h/Documentos/gitHub/RICE/rice-daemon
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillMode=control-group
+MemoryMax=512M
+TasksMax=128
+UMask=0077
+NoNewPrivileges=yes
+# Executado com o usuário da sessão. Não é habilitado automaticamente.
+# A inicialização sob demanda ocorre pela unidade rice-daemon.socket.
+
+[Install]
+WantedBy=default.target

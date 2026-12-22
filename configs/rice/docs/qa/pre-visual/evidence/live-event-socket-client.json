@@ -1,0 +1,25 @@
+{
+  "query": "event-socket",
+  "socket": "/run/user/1000/rice/events.sock",
+  "status": "PASS",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "CONNECTED",
+      "socket_mode": "0o600",
+      "read_timeout": true
+    },
+    {
+      "attempt": 2,
+      "status": "CONNECTED",
+      "socket_mode": "0o600",
+      "read_timeout": false
+    }
+  ],
+  "received": 4,
+  "names": [
+    "window.focus.changed",
+    "workspace.changed"
+  ],
+  "invalid": 0
+}

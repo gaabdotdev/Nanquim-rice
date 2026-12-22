@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Dados de execução e segredos não pertencem ao repositório.
+*.log
+*.jsonl
+.env
+.env.*
+token.json
+tokens.json
+credentials.json
+*.secret
+media.local.yaml
+clipboard.local.yaml

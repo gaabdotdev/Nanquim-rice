@@ -1,0 +1,11 @@
+-- Perfis de monitores específicos.
+--
+-- Nenhum perfil fixo foi definido: a saída conectada, HDMI-A-1, já usa o
+-- modo preferido pela regra de detecção. Perfis por saída podem ser
+-- adicionados aqui quando houver necessidade, por exemplo:
+--
+-- hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = 1.0 })
+--
+-- Consulte as saídas e os modos disponíveis com:
+--   rice workspace monitors
+--   hyprctl monitors

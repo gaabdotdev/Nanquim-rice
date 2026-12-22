@@ -1,0 +1,11 @@
+name: ai-lab
+title: AI Lab
+description: Laboratório de IA com a sessão ai-lab do Kitty. Nenhum agente é iniciado automaticamente.
+kitty_session: ai-lab
+applications: []
+workspaces: []
+tools:
+  - kitty
+optional_services: []
+do_not_disturb: false
+power_profile: null

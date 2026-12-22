@@ -1,0 +1,29 @@
+name: system-health
+version: 1.0.0
+description: Diagnóstico de CPU, GPU, memória, armazenamento, bateria e sensores.
+entrypoint: python/commands.py
+cli:
+  names:
+    - health
+    - system-health
+dependencies:
+  modules: []
+  commands:
+    - sensors
+packages:
+  required:
+    - lm-sensors
+  optional:
+    - smartmontools
+    - nvme-cli
+deploy: []
+services: []
+permissions:
+  - Consultas somente de leitura.
+  - SMART pode exigir privilégios de leitura do dispositivo; o módulo não eleva privilégios automaticamente.
+optional_features:
+  - SMART com smartmontools
+  - Saúde NVMe com nvme-cli
+tests:
+  - tests/integration/test_live_readonly.py
+installation_state: source

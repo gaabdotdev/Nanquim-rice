@@ -1,0 +1,8 @@
+# Ferramentas de terminal com saída visual.
+# Formato: grupo|pacote Debian|comando|descrição
+# O instalador instala os pacotes e não altera a configuração de aparência
+# dessas ferramentas. A configuração existente do CAVA é preservada.
+
+visual|cava|cava|Visualizador de áudio no terminal
+visual|cbonsai|cbonsai|Animação de árvore bonsai, instalada em /usr/games/cbonsai
+visual|cmatrix|cmatrix|Animação estilo Matrix

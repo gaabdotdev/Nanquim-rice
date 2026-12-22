@@ -1,0 +1,7 @@
+{
+  "name": "@rice/sdk-examples",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Exemplos TypeScript do SDK do RICE, executados como módulos ES."
+}

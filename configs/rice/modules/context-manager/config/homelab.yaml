@@ -1,0 +1,13 @@
+name: homelab
+title: Homelab
+description: Administração do homelab com a sessão homelab do Kitty. Nenhum serviço ou conexão SSH é iniciado.
+kitty_session: homelab
+applications: []
+workspaces: []
+tools:
+  - kitty
+  - docker
+  - ssh
+optional_services: []
+do_not_disturb: false
+power_profile: null

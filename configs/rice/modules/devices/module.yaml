@@ -1,0 +1,28 @@
+name: devices
+version: 1.0.0
+description: Consulta de dispositivos Bluetooth, USB e áudio.
+entrypoint: python/commands.py
+cli:
+  names:
+    - devices
+dependencies:
+  modules:
+    - system-services
+  commands:
+    - lsusb
+packages:
+  required: []
+  optional:
+    - bluez
+    - usbutils
+deploy: []
+services:
+  - bluetooth.service
+permissions:
+  - Pareamento, conexão e remoção de Bluetooth somente por comando explícito.
+  - Remoção de dispositivo Bluetooth exige confirmação.
+  - Não monta discos e não implementa gerenciador de arquivos.
+optional_features: []
+tests:
+  - tests/integration/test_live_readonly.py
+installation_state: source

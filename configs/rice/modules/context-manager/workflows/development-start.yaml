@@ -1,0 +1,35 @@
+name: development-start
+version: 1
+description: Identifica o perfil development, valida dependências e consulta a sessão do terminal sem abrir aplicativos.
+timeout: 120
+steps:
+  - id: project
+    operation: context.show
+    arguments:
+      name: development
+    description: Identifica o perfil de desenvolvimento definido no repositório.
+  - id: dependencies
+    operation: doctor
+    arguments:
+      module: terminal
+    description: Verifica as dependências do módulo de terminal.
+    depends_on: [project]
+    on_failure: continue
+  - id: environment
+    operation: terminal
+    arguments:
+      argv: [status]
+    description: Consulta o estado do ambiente de terminal, incluindo as ferramentas disponíveis.
+    depends_on: [dependencies]
+    on_failure: continue
+  - id: sessions
+    operation: terminal
+    arguments:
+      argv: [session, list]
+    description: Lista as sessões do Kitty disponíveis.
+    depends_on: [environment]
+    on_failure: continue
+  - id: context
+    operation: context.status
+    description: Consulta o perfil operacional atual.
+    depends_on: [project]

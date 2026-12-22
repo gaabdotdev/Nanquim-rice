@@ -1,0 +1,11 @@
+name: general
+title: General
+description: Uso geral do desktop, sem sessão especializada.
+kitty_session: general
+applications: []
+workspaces: []
+tools:
+  - kitty
+optional_services: []
+do_not_disturb: false
+power_profile: null
