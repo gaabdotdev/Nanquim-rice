@@ -66,6 +66,7 @@ FocusScope {
         { id: "weather",       cat: "Calendar",  name: "Calendar & Weather",    keys: "weather clima previsão forecast calendar tempo" },
         { id: "focustime",     cat: "System",    name: "Open FocusTime",        keys: "focustime focus usage uso aplicativos tempo histórico" },
         { id: "screenshot",    cat: "System",    name: "Screenshot Tools",      keys: "screenshot captura print satty qr annotate record gravação" },
+        { id: "convert",       cat: "System",    name: "Converter",             keys: "convert converter imagem pdf docx markdown webp" },
         { id: "sysload",       cat: "System",    name: "Open System Monitor",   keys: "system sysload cpu ram gpu processes monitor load" },
         { id: "sys-history",   cat: "System",    name: "System History",        keys: "history metrics 5m 15m 30m sparkline" },
         { id: "sys-happening", cat: "System",    name: "What's Happening",      keys: "happening now activity what" },
@@ -83,7 +84,14 @@ FocusScope {
         { id: "ws5",           cat: "Workspaces", name: "Go to Workspace 5",    keys: "workspace 5 ws5 desk" },
         { id: "controls",      cat: "System",    name: "Open Control Center",   keys: "controls panel main tiles" },
         { id: "notif",         cat: "System",    name: "Open Notifications",   keys: "notifications notif dnd" },
-        { id: "shortcuts",     cat: "System",    name: "Show Shortcuts",        keys: "shortcuts keys binds help ?" }
+        { id: "shortcuts",     cat: "System",    name: "Show Shortcuts",        keys: "shortcuts keys binds help ?" },
+        { id: "calc",          cat: "Tools",     name: "Calculator",            keys: "calc calculator math units currency fx" },
+        { id: "cheat",         cat: "Tools",     name: "Cheat Sheet",           keys: "cheat tldr command help tar git" },
+        { id: "picker",        cat: "Tools",     name: "Color & Glyph Picker",  keys: "picker color hex nerd glyph" },
+        { id: "regex",         cat: "Tools",     name: "Regex",                 keys: "regex regular expression ollama" },
+        { id: "profile",       cat: "Tools",     name: "GitHub Profile",        keys: "github profile repos" },
+        { id: "gamemode",      cat: "System",    name: "Gaming Mode",           keys: "gaming game performance tearing" },
+        { id: "batterymode",   cat: "System",    name: "Battery Mode",          keys: "battery saver power visual" }
     ]
 
     readonly property var filtered: {
@@ -154,6 +162,11 @@ FocusScope {
             Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/panacea/scripts/screenshot.sh"])
             return
         }
+        if (id === "convert") {
+            s.collapse()
+            if (s.openConverter) s.openConverter([])
+            return
+        }
         if (id === "sysload") {
             if (s.patchUiMemory) s.patchUiMemory({ sysloadTab: "current" })
             s.togglePage("sysload"); return
@@ -181,6 +194,13 @@ FocusScope {
         if (id === "controls") { s.togglePage("main"); return }
         if (id === "notif") { s.togglePage("notif"); return }
         if (id === "shortcuts") { s.toggleKeysWindow(); s.collapse(); return }
+        if (id === "calc") { s.togglePage("calc"); return }
+        if (id === "cheat") { s.togglePage("cheat"); return }
+        if (id === "picker") { s.togglePage("picker"); return }
+        if (id === "regex") { s.togglePage("regex"); return }
+        if (id === "profile") { s.togglePage("profile"); return }
+        if (id === "gamemode") { s.collapse(); Quickshell.execDetached(["bash", s.scriptDir + "/gamemode.sh", "toggle"]); return }
+        if (id === "batterymode") { s.collapse(); Quickshell.execDetached(["bash", s.scriptDir + "/battery_mode.sh", "toggle"]); return }
         if (id.indexOf("preset:") === 0) {
             var pid = id.slice(7)
             s.collapse()

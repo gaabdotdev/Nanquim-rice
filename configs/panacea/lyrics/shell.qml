@@ -114,6 +114,12 @@ PanelWindow {
             property int    notifTimeout: 5000       // обычные, мс
             property int    notifCritTimeout: 0      // 0 — висят до ответа
             property bool   notifPreview: true       // текст в свёрнутом виде
+            property bool   notifSound: true
+            property string keyboardLayouts: ""
+            property string keyboardVariants: ""
+            property string keyboardModel: ""
+            property string keyboardOptions: ""
+            property bool   widgetShowSystem: false
 
             // ---------------------------------------------- Lock Screen
             property int    lockBlur: 32
@@ -245,6 +251,11 @@ PanelWindow {
             // emptyWorkspace off: SUPER+Space = playerctl (custom/keybindings.lua).
             property string bind_emptyWorkspace: ""
             property string bind_specialWorkspace: "SUPER + S"
+            property string bind_pillCalc: "SUPER + ALT + C"
+            property string bind_pillCheat: "SUPER + ALT + K"
+            property string bind_pillPicker: "SUPER + ALT + G"
+            property string bind_pillRegex: "SUPER + ALT + X"
+            property string bind_pillProfile: "SUPER + ALT + Y"
         }
     }
     // Заводские сочетания. Держим одним списком, чтобы «Сбросить»
@@ -281,7 +292,12 @@ PanelWindow {
         screenOff:      "SUPER + SHIFT + F12",
         packWorkspaces: "SUPER + SHIFT + A",
         emptyWorkspace: "",
-        specialWorkspace: "SUPER + S"
+        specialWorkspace: "SUPER + S",
+        pillCalc: "SUPER + ALT + C",
+        pillCheat: "SUPER + ALT + K",
+        pillPicker: "SUPER + ALT + G",
+        pillRegex: "SUPER + ALT + X",
+        pillProfile: "SUPER + ALT + Y"
     })
 
     readonly property var cfg: cfgFile.adapter
@@ -311,7 +327,8 @@ PanelWindow {
         recFps: 60, recDir: "~/Videos", recSysAudio: false, recMic: false, recMicDevice: "",
         weatherKey: "", weatherCity: "", weatherUnits: "metric",
         weatherOnIsland: true, featWidgets: false, termAlpha: 0.90,
-        uiSounds: true
+        uiSounds: true, notifSound: true, widgetShowSystem: false,
+        keyboardLayouts: "", keyboardVariants: "", keyboardModel: "", keyboardOptions: ""
     })
 
     // ------------------------------------------------------------------ звуки
@@ -438,6 +455,28 @@ PanelWindow {
                     + "case \"$out\" in ok*) ;; *) " + legacy + " ;; esac";
         pInput.running = false;
         pInput.running = true;
+        root.saveCfg();
+    }
+
+    Process { id: pKeyboard; property string args: ""; command: ["sh", "-c", pKeyboard.args] }
+    function applyKeyboard() {
+        var layouts = String(root.cfg.keyboardLayouts || "").trim();
+        if (!layouts.length) { root.saveCfg(); return; }
+        var variants = String(root.cfg.keyboardVariants || "");
+        var model = String(root.cfg.keyboardModel || "");
+        var options = String(root.cfg.keyboardOptions || "grp:alt_shift_toggle");
+        var safe = /^[A-Za-z0-9_,:+-]*$/;
+        if (!safe.test(layouts) || !safe.test(variants) || !safe.test(model) || !safe.test(options)) {
+            root.saveCfg();
+            return;
+        }
+        var lua = "hl.config({ input = { kb_layout = \"" + layouts
+                + "\", kb_variant = \"" + variants
+                + "\", kb_model = \"" + model
+                + "\", kb_options = \"" + options + "\" } })";
+        pKeyboard.args = "hyprctl eval '" + lua + "' >/dev/null 2>&1 || true";
+        pKeyboard.running = false;
+        pKeyboard.running = true;
         root.saveCfg();
     }
 
@@ -1512,6 +1551,7 @@ PanelWindow {
         onTriggered: {
             root.monReplay();
             root.applyInput();
+            if (String(root.cfg.keyboardLayouts || "").trim().length) root.applyKeyboard();
             pVibrance.command = ["sh", "-c",
                 Quickshell.env("HOME") + "/.config/panacea/scripts/vibrance.sh set "
                 + root.cfg.vibrance];
@@ -2017,6 +2057,14 @@ PanelWindow {
         pShotSay.running = false;
         pShotSay.running = true;
         root.playSound("screenshot");
+        if (path && String(path).length) screenshotLens.openLens(String(path));
+    }
+
+    function openQuickLook(path, paths) {
+        quickLook.openWith(path, paths || [path]);
+    }
+    function openConverter(paths) {
+        converterWin.openWith(paths || []);
     }
 
     // Настройки — единственная страница, которая отрывается от верхней кромки
@@ -2989,6 +3037,11 @@ PanelWindow {
                 isTransient = true;
             }
 
+            var dndSilent = root.dnd && n.urgency !== NotificationUrgency.Critical;
+            if (!isTransient && !dndSilent && root.cfg.notifSound !== false && root.cfg.uiSounds !== false) {
+                root.playSound("notification");
+            }
+
             if (!isTransient) {
                 notifModel.insert(0, {
                     nId: Number(n.id),
@@ -3264,7 +3317,7 @@ PanelWindow {
         pVaultSave.stdinEnabled = false;
     }
 
-    function vaultAdd(label, login, pw) {
+    function vaultAdd(label, login, pw, totp) {
         if (!root.vaultUnlocked) return;
         var a = root.vaultEntries.slice();
         a.unshift({
@@ -3272,17 +3325,19 @@ PanelWindow {
             label: String(label || root.tr("Без названия")),
             login: String(login || ""),
             pw: String(pw || ""),
+            totp: String(totp || ""),
             at: Qt.formatDateTime(new Date(), "dd.MM.yyyy HH:mm")
         });
         root.vaultEntries = a;
         vaultSave();
     }
-    function vaultUpdate(id, label, login, pw) {
+    function vaultUpdate(id, label, login, pw, totp) {
         var a = root.vaultEntries.slice();
         for (var i = 0; i < a.length; i++) {
             if (a[i].id !== id) continue;
             a[i] = { id: id, label: String(label), login: String(login),
-                     pw: String(pw), at: a[i].at };
+                     pw: String(pw), totp: totp !== undefined ? String(totp) : String(a[i].totp || ""),
+                     at: a[i].at };
             break;
         }
         root.vaultEntries = a;
@@ -3817,6 +3872,10 @@ PanelWindow {
     property string recFile: ""
     property string recError: ""
     property int    recNow: 0            // «сейчас» для таймера, тикает раз в секунду
+    property int    recWorkspace: 0      // workspace onde a gravação começou
+    // A pílula é uma layer global. Os controlos de gravação só aparecem na
+    // workspace de origem; o processo de gravação continua nas outras.
+    readonly property bool recUiHere: !recActive || recWorkspace <= 0 || recWorkspace === wsId
 
     readonly property int recSeconds:
         recActive ? Math.max(0, recNow - recStarted - recPausedTotal) : 0
@@ -3910,6 +3969,7 @@ PanelWindow {
                 if (p[0] === "idle") {
                     root.recActive = false;
                     root.recPaused = false;
+                    root.recWorkspace = 0;
                     return;
                 }
                 root.recActive = true;
@@ -3917,6 +3977,7 @@ PanelWindow {
                 root.recStarted = parseInt(p[2]) || 0;
                 root.recPausedTotal = parseInt(p[3]) || 0;
                 root.recFile = p[4] || "";
+                root.recWorkspace = parseInt(p[5]) || 0;
             }
         }
     }
@@ -4234,7 +4295,10 @@ PanelWindow {
         }
         function screenshotOpen(path: string, edit: string): void { screenshotOverlay.openOverlay(path, edit); }
         function screenshotClose(): void { screenshotOverlay.closeOverlay(true); }
-        function screenshotRecording(state: string): void { root.gaabRecording = state === "started"; }
+        function screenshotRecording(state: string): void {
+            root.gaabRecording = state === "started";
+            if (state === "started") root.recWorkspace = root.wsId;
+        }
         function smartClose(): string {
             if (!root.cfg.closePanaceaFirst) return "disabled";
             var anyOpen = root.expanded || root.overviewOpen || root.wallsOpen || root.keysWindowOpen || root.whatsNewOpen || root.weatherDetailsOpen || root.focusTimeOpen || screenshotOverlay.opened;
@@ -4262,6 +4326,7 @@ PanelWindow {
         function calRefresh(): void { root.calRefresh(); }
         function theme(): void { root.toggleWalls(); }
         function record(): void { root.togglePage("record"); }
+        function convert(): void { root.openConverter([]); }
         function files(): void { root.togglePage("files"); }
         // Открыть проводник сразу в нужном каталоге. Нужно, чтобы система
         // могла назначить его обработчиком inode/directory: без пути «открыть
@@ -4270,6 +4335,13 @@ PanelWindow {
         function passwords(): void { root.togglePage("vault"); }
         function agents(): void { root.openAgents(); }
         function homelab(): void { root.openHomelab(); }
+        function calc(): void { root.togglePage("calc"); }
+        function cheat(): void { root.togglePage("cheat"); }
+        function picker(): void { root.togglePage("picker"); }
+        function regex(): void { root.togglePage("regex"); }
+        function profile(): void { root.togglePage("profile"); }
+        function gamemode(): void { Quickshell.execDetached(["bash", root.scriptDir + "/gamemode.sh", "toggle"]); }
+        function batterymode(): void { Quickshell.execDetached(["bash", root.scriptDir + "/battery_mode.sh", "toggle"]); }
         function media(path: string): void { root.openMedia(path); }
         // переключить выделение области в плеере (то же, что кнопка «Кроп»)
         function mediaCrop(): void { root.mediaCropToggle(); }
@@ -5614,7 +5686,7 @@ PanelWindow {
             // идёт запись — мигающая точка и таймер слева от даты
             RowLayout {
                 spacing: 6
-                visible: root.recActive
+                visible: root.recActive && root.recUiHere
 
                 Rectangle {
                     Layout.preferredWidth: 9
@@ -5801,7 +5873,7 @@ PanelWindow {
                     Layout.preferredHeight: 7
                     Layout.alignment: Qt.AlignVCenter
                     radius: 4
-                    visible: root.recActive
+                    visible: root.recActive && root.recUiHere
                     color: root.recPaused ? root.colWarn : root.colCrit
                     SequentialAnimation on opacity {
                         running: root.recActive && !root.recPaused
@@ -6193,7 +6265,7 @@ PanelWindow {
                     Layout.preferredWidth: 8
                     Layout.preferredHeight: 8
                     radius: 4
-                    visible: root.recActive
+                    visible: root.recActive && root.recUiHere
                     color: root.recPaused ? root.colWarn : root.colCrit
                 }
 
@@ -6422,6 +6494,11 @@ PanelWindow {
                            : root.page === "vaultsave" ? vaultSaveComp
                            : root.page === "agents"   ? agentsComp
                            : root.page === "homelab"  ? homelabComp
+                           : root.page === "calc"     ? calcComp
+                           : root.page === "cheat"    ? cheatComp
+                           : root.page === "picker"   ? pickerComp
+                           : root.page === "regex"    ? regexComp
+                           : root.page === "profile"  ? profileComp
                                                       : controlsComp
         }
         } // contentFlick
@@ -6445,6 +6522,11 @@ PanelWindow {
         Component { id: vaultSaveComp; VaultSaveView { sys: root } }
         Component { id: agentsComp;    AgentsView { sys: root } }
         Component { id: homelabComp;   HomelabView { sys: root } }
+        Component { id: calcComp;      CalcView { sys: root } }
+        Component { id: cheatComp;     CheatView { sys: root } }
+        Component { id: pickerComp;    PickerView { sys: root } }
+        Component { id: regexComp;     RegexView { sys: root } }
+        Component { id: profileComp;   ProfileView { sys: root } }
 
         // Capa e letra sincronizada na ilha recolhida.
         LyricsIsland {
@@ -6967,6 +7049,21 @@ PanelWindow {
 // anotação no Satty, leitura de QR e gravação com gpu-screen-recorder.
 ScreenshotOverlay {
     id: screenshotOverlay
+}
+
+QuickLook {
+    id: quickLook
+    sys: root
+}
+
+ConverterView {
+    id: converterWin
+    sys: root
+}
+
+ScreenshotLens {
+    id: screenshotLens
+    sys: root
 }
 
 // Registro de uso dos aplicativos para o FocusTime.
