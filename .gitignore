@@ -3,3 +3,4 @@ state/
 *.gaab-bak.*
 .DS_Store
 *.log
+.env
