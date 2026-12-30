@@ -3,8 +3,7 @@ hl.config({
         kb_layout  = "br",
         kb_variant = "abnt2",
         kb_model   = "",
-        -- Alt+Shift переключает раскладку
-        kb_options = "grp:alt_shift_toggle",
+        kb_options = "",
         kb_rules   = "",
         follow_mouse = 1,
         sensitivity = 0,

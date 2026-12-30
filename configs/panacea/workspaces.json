@@ -2,6 +2,8 @@
   "music": {
     "label": "Music",
     "icon": "󰎆",
+    "color": "#c65a47",
+    "description": "Spotify, EasyEffects and the cava visualizer",
     "workspace": 10,
     "audio_preset": "quality",
     "switch_on_load": true,
@@ -23,6 +25,8 @@
   "dev": {
     "label": "Dev",
     "icon": "󰅴",
+    "color": "#7b9198",
+    "description": "Cursor and a dedicated development terminal",
     "workspace": 2,
     "audio_preset": null,
     "switch_on_load": true,

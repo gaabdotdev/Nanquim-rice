@@ -134,6 +134,23 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("path")
     p.add_argument("--to", required=True)
 
+    sub.add_parser("tools")
+
+    p = sub.add_parser("inspect")
+    p.add_argument("path")
+
+    p = sub.add_parser("copy-image")
+    p.add_argument("path")
+
+    p = sub.add_parser("copy-text")
+    p.add_argument("--text")
+
+    p = sub.add_parser("save-copy")
+    p.add_argument("path")
+
+    p = sub.add_parser("open")
+    p.add_argument("target")
+
     args = parser.parse_args(argv)
     install_cancel_handler()
     try:
@@ -207,6 +224,19 @@ def main(argv: list[str] | None = None) -> int:
             return emit(lens.mask_rect(args.path, args.x, args.y, args.w, args.h, args.dest))
         if args.cmd == "export":
             return emit(lens.export_image(args.path, args.to))
+        if args.cmd == "tools":
+            return emit(lens.tools())
+        if args.cmd == "inspect":
+            return emit(lens.inspect(args.path))
+        if args.cmd == "copy-image":
+            return emit(lens.copy_image(args.path))
+        if args.cmd == "copy-text":
+            text = args.text if args.text is not None else sys.stdin.read()
+            return emit(lens.copy_text(text))
+        if args.cmd == "save-copy":
+            return emit(lens.save_copy(args.path))
+        if args.cmd == "open":
+            return emit(lens.open_target(args.target))
         return emit({"ok": False, "error": "comando desconhecido"}, 1)
     except Exception as exc:
         return fail(exc)

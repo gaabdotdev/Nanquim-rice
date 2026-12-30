@@ -8,3 +8,10 @@ state/
 # Python / runtime caches
 __pycache__/
 *.py[cod]
+
+# QA evidence (media and benchmark artifacts)
+configs/rice/**/docs/evidence/**/*.png
+configs/rice/**/docs/evidence/**/*.mp4
+configs/rice/**/docs/evidence/**/*.json
+configs/rice/docs/qa/**/evidence/*.json
+configs/rice/docs/qa/**/evidence/*.txt

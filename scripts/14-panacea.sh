@@ -93,8 +93,21 @@ fi
 
 if [[ -d "$ROOT/configs/kitty/active" ]]; then
   ensure_dir "$home/.config/kitty" 755 "$u:$u"
-  rsync -a "$ROOT/configs/kitty/active/" "$home/.config/kitty/"
+  rsync -a --exclude='rice/' "$ROOT/configs/kitty/active/" "$home/.config/kitty/"
   log_success "overlaid kitty configs from repo"
+fi
+
+# Single source for ~/.config/kitty/rice: the terminal module.
+if [[ -d "$ROOT/configs/rice/modules/terminal/kitty" ]]; then
+  kitty_src="$ROOT/configs/rice/modules/terminal/kitty"
+  kitty_dst="$home/.config/kitty/rice"
+  ensure_dir "$kitty_dst" 755 "$u:$u"
+  rsync -a --delete "$kitty_src/rice/" "$kitty_dst/"
+  rsync -a --delete "$kitty_src/deep-atlantic/" "$kitty_dst/deep-atlantic/"
+  rsync -a --delete "$kitty_src/sessions/" "$kitty_dst/sessions/"
+  rsync -a --delete "$kitty_src/profiles/" "$kitty_dst/profiles/"
+  rsync -a "$kitty_src/quick-access-terminal.conf" "$kitty_dst/quick-access-terminal.conf"
+  log_success "installed kitty/rice from terminal module source"
 fi
 
 # Repo configs are snapshots from /home/gaab; rewrite owner path for new users.

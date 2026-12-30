@@ -4,9 +4,12 @@ from __future__ import annotations
 
 import colorsys
 import re
+import shutil
+import subprocess
 from pathlib import Path
 
-from .runtime import UtilError, resolve_existing, run, which
+from .detect import detect
+from .runtime import UtilError, resolve_existing, run, unique_path, which
 
 
 def _image(path: str) -> Path:
@@ -139,3 +142,171 @@ def export_image(path: str, dest_fmt: str, dest: str | None = None) -> dict:
         options["out_dir"] = str(Path(dest).parent)
     result = convert_one(path, dest_fmt, options)
     return result
+
+
+def _clipboard_available() -> bool:
+    return bool(which("wl-copy"))
+
+
+def tools() -> dict:
+    ocreg = bool(which("tesseract"))
+    langs: list[str] = []
+    if ocreg:
+        proc = run(["tesseract", "--list-langs"], timeout=10)
+        langs = [
+            ln.strip()
+            for ln in (proc.stdout or "").splitlines()
+            if ln.strip() and not ln.strip().startswith("List")
+        ]
+    return {
+        "ok": True,
+        "tools": {
+            "tesseract": ocreg,
+            "zbarimg": bool(which("zbarimg")),
+            "wl-copy": _clipboard_available(),
+            "magick": bool(which("magick") or which("convert")),
+            "xdg-open": bool(which("xdg-open")),
+        },
+        "ocr_langs": langs,
+    }
+
+
+def copy_text(text: str) -> dict:
+    if not text or not text.strip():
+        raise UtilError("não há texto para copiar", "args")
+    if not which("wl-copy"):
+        raise UtilError("wl-copy não está instalado (pacote wl-clipboard)", "missing-tool")
+    try:
+        proc = subprocess.Popen(
+            ["wl-copy"],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            start_new_session=True,
+        )
+        assert proc.stdin is not None
+        proc.stdin.write(text)
+        proc.stdin.close()
+        code = proc.wait(timeout=10)
+    except (FileNotFoundError, OSError) as exc:
+        raise UtilError(f"wl-copy falhou: {exc}", "clipboard") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise UtilError("wl-copy excedeu o tempo limite", "timeout") from exc
+    if code != 0:
+        raise UtilError("wl-copy falhou ao copiar o texto", "clipboard")
+    return {"ok": True, "chars": len(text)}
+
+
+def copy_image(path: str) -> dict:
+    image = _image(path)
+    if not which("wl-copy"):
+        raise UtilError("wl-copy não está instalado (pacote wl-clipboard)", "missing-tool")
+    mime = detect(image).get("mime") or "image/png"
+    try:
+        with image.open("rb") as handle:
+            proc = subprocess.Popen(
+                ["wl-copy", "-t", mime],
+                stdin=handle,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                start_new_session=True,
+            )
+            code = proc.wait(timeout=10)
+    except FileNotFoundError as exc:
+        raise UtilError("wl-copy não está instalado (pacote wl-clipboard)", "missing-tool") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise UtilError("wl-copy excedeu o tempo limite", "timeout") from exc
+    if code != 0:
+        raise UtilError("wl-copy falhou ao copiar a imagem", "clipboard")
+    return {"ok": True, "path": str(image), "mime": mime, "bytes": image.stat().st_size}
+
+
+def save_copy(path: str) -> dict:
+    image = _image(path)
+    name = f"{image.stem}-copia{image.suffix}"
+    dest = image.with_name(name)
+    if dest.exists():
+        dest = unique_path(image.parent, name)
+    try:
+        shutil.copy2(image, dest)
+    except OSError as exc:
+        raise UtilError(f"não foi possível salvar a cópia: {exc}", "save") from exc
+    return {"ok": True, "path": str(dest), "source": str(image)}
+
+
+def open_target(target: str) -> dict:
+    raw = str(target or "").strip()
+    if not raw:
+        raise UtilError("nada para abrir", "args")
+    is_url = raw.startswith(("http://", "https://"))
+    if is_url:
+        if not re.match(r"^https?://[^\s]+$", raw):
+            raise UtilError("link inválido", "args")
+    else:
+        raw = str(resolve_existing(raw))
+    if not which("xdg-open"):
+        raise UtilError("xdg-open não está instalado (pacote xdg-utils)", "missing-tool")
+    try:
+        proc = subprocess.Popen(
+            ["xdg-open", raw],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=True,
+        )
+    except FileNotFoundError as exc:
+        raise UtilError("xdg-open não está instalado (pacote xdg-utils)", "missing-tool") from exc
+    try:
+        _, stderr = proc.communicate(timeout=1.5)
+    except subprocess.TimeoutExpired:
+        # Continua a abrir em segundo plano; não bloquear o popup.
+        return {"ok": True, "target": raw, "launched": True}
+    if proc.returncode != 0:
+        raise UtilError((stderr or "xdg-open falhou").strip(), "open")
+    return {"ok": True, "target": raw, "launched": True}
+
+
+def inspect(path: str) -> dict:
+    image = _image(path)
+    caps = tools()["tools"]
+    codes: list[dict] = []
+    code_error = ""
+    if caps["zbarimg"]:
+        try:
+            codes = scan_codes(str(image))["codes"]
+        except UtilError as exc:
+            code_error = exc.message
+    else:
+        code_error = "zbarimg não está instalado (pacote zbar-tools)"
+    text = ""
+    ocr_error = ""
+    lang = ""
+    if caps["tesseract"]:
+        try:
+            result = ocr(str(image))
+            text = result.get("text") or ""
+            lang = result.get("lang") or ""
+        except UtilError as exc:
+            ocr_error = exc.message
+    else:
+        ocr_error = "tesseract não está instalado (pacote tesseract-ocr)"
+    urls: list[str] = []
+    sources = [c.get("data", "") for c in codes] + [text]
+    for source in sources:
+        for match in re.findall(r"https?://[^\s<>\"']+", source or ""):
+            clean = match.rstrip(").,;]}")
+            if clean and clean not in urls:
+                urls.append(clean)
+    return {
+        "ok": True,
+        "path": str(image),
+        "codes": codes,
+        "count": len(codes),
+        "text": text,
+        "lang": lang,
+        "urls": urls,
+        "tools": caps,
+        "ocr_error": ocr_error,
+        "code_error": code_error,
+    }

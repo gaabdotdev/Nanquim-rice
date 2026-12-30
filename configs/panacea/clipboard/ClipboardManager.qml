@@ -84,7 +84,7 @@ Item {
     Process {
         id: clipFetcher
         running: true
-        command: ["python3", Quickshell.env("HOME") + "/.config/hypr/scripts/quickshell/clipboard/clip_fetcher.py", window.currentOffset, window.fetchLimit, paths.getCacheDir("clipboard")]
+        command: ["python3", Quickshell.env("HOME") + "/.config/panacea/clipboard/clip_fetcher.py", window.currentOffset, window.fetchLimit, paths.getCacheDir("clipboard")]
         
         stdout: StdioCollector {
             onStreamFinished: {
@@ -133,7 +133,7 @@ Item {
         if (isLoading || !hasMore) return;
         isLoading = true;
         currentOffset += fetchLimit;
-        clipFetcher.command = ["python3", Quickshell.env("HOME") + "/.config/hypr/scripts/quickshell/clipboard/clip_fetcher.py", window.currentOffset, window.fetchLimit, paths.getCacheDir("clipboard")];
+        clipFetcher.command = ["python3", Quickshell.env("HOME") + "/.config/panacea/clipboard/clip_fetcher.py", window.currentOffset, window.fetchLimit, paths.getCacheDir("clipboard")];
         clipFetcher.running = true;
     }
 
@@ -176,7 +176,7 @@ Item {
 
     function copyToClipboard(id) {
         Quickshell.execDetached(["bash", "-c", "cliphist decode " + id + " | wl-copy"]);
-        Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/hypr/scripts/qs_manager.sh", "close"]);
+        Quickshell.execDetached(["qs", "-c", Quickshell.env("HOME") + "/.config/panacea", "ipc", "call", "pill", "close"]);
     }
 
     Timer {
@@ -206,7 +206,7 @@ Item {
                 window.currentOffset = 0;
                 window.hasMore = true;
                 window.isLoading = true;
-                clipFetcher.command = ["python3", Quickshell.env("HOME") + "/.config/hypr/scripts/quickshell/clipboard/clip_fetcher.py", 0, window.fetchLimit, paths.getCacheDir("clipboard")];
+                clipFetcher.command = ["python3", Quickshell.env("HOME") + "/.config/panacea/clipboard/clip_fetcher.py", 0, window.fetchLimit, paths.getCacheDir("clipboard")];
                 clipFetcher.running = true;
             } else {
                 searchInput.text = "";
@@ -432,7 +432,7 @@ Item {
                         if (window.previewMode) {
                             window.previewMode = false;
                         } else {
-                            Quickshell.execDetached(["bash", Quickshell.env("HOME") + "/.config/hypr/scripts/qs_manager.sh", "close"]);
+                            Quickshell.execDetached(["qs", "-c", Quickshell.env("HOME") + "/.config/panacea", "ipc", "call", "pill", "close"]);
                         }
                         event.accepted = true;
                     }

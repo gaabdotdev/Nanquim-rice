@@ -1,6 +1,6 @@
 #!/bin/bash
 # Раскладывает единственную палитру (~/.config/hypr/palette.conf) по
-# приложениям: fastfetch, foot, fish, zed, btop, neovim,
+# приложениям: fastfetch, foot, kitty, fish, zed, btop, neovim,
 # obsidian и экран входа.
 #
 # Раньше этим занимался switch_theme.sh, и цвета менялись вместе с обоями.
@@ -58,6 +58,17 @@ EOF
         sed -i 's/\[colors-dark\]/[colors]/g' "$_f"
     done
     unset _f
+fi
+
+# ------------------------------------------------------------------ kitty
+# A config ativa do Kitty inclui theme.conf no final.
+if [ -d "$HOME/.config/kitty" ]; then
+    cat > "$HOME/.config/kitty/theme.conf" <<EOF
+# Paleta Fav do Panacea, gerada por hypr/scripts/palette.sh.
+foreground $FG
+background $TERM_BG
+cursor $ACCENT
+EOF
 fi
 
 # Prefer-dark for portals (harmless on foot 1.21; needed when colors-dark exists).

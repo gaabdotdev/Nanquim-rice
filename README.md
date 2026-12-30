@@ -122,7 +122,8 @@ snapshot is overlaid from this repository:
   gauges + media/lyrics, scripts, settings, sounds, assets)
 - `configs/hypr/` → `~/.config/hypr/` (Lua config, custom keybindings incl.
   `SUPER + L` lock, autostart, scripts, wallpapers)
-- `configs/kitty/active/` → `~/.config/kitty/`
+- `configs/kitty/active/` → `~/.config/kitty/` (`kitty.conf`, `theme.conf`)
+- `configs/rice/modules/terminal/kitty/` → `~/.config/kitty/rice/` (single source)
 - `configs/rice/` → `~/.local/share/gaab-homelab/rice/` plus
   `~/.config/rice/` symlinks and `media.local.yaml`
 

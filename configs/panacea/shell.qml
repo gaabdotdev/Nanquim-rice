@@ -605,7 +605,7 @@ PanelWindow {
             "d=\"$HOME/.config/hypr/lua\"; mkdir -p \"$d\" || exit 0; " +
             "printf 'return { opacity = %s }\\n' \"$1\" > \"$d/term_data.lua\"; " +
             "hyprctl eval \"hl.window_rule({ name = 'panacea-term-opacity', " +
-            "match = { class = '^(footclient|foot)$' }, opacity = $1 })\" >/dev/null 2>&1",
+            "match = { class = '^(kitty|footclient|foot)$' }, opacity = $1 })\" >/dev/null 2>&1",
             "_", root.cfg.termAlpha.toFixed(2)]
     }
     // Сдерживаем, как и запись яркости по шине: ползунок шлёт значение на

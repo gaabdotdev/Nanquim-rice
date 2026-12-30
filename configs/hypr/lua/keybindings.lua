@@ -124,12 +124,10 @@ B("packWorkspaces", mainMod .. " + SHIFT + A", function()
     hl.dispatch(hl.dsp.focus({ workspace = new_active_ws_id }))
 end)
 
--- Movement (arrows = media/volume — Gaab; Shift+arrows still move windows)
+-- Movement (Shift+arrows still move windows).
+-- SUPER+left/right/up/down (media/volume) are defined once in
+-- custom/keybindings.lua, which is preserved across updates.
 local HOME = os.getenv("HOME")
-hl.bind(mainMod .. " + left",  hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind(mainMod .. " + right", hl.dsp.exec_cmd("playerctl next"),     { locked = true })
-hl.bind(mainMod .. " + up",    hl.dsp.exec_cmd(HOME .. "/.local/bin/smart_volume.sh up"),   { locked = true, repeating = true })
-hl.bind(mainMod .. " + down",  hl.dsp.exec_cmd(HOME .. "/.local/bin/smart_volume.sh down"), { locked = true, repeating = true })
 hl.bind(mainMod .. " + SHIFT + left",  hl.dsp.window.move({ direction = "left" }))
 hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.move({ direction = "right" }))
 hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.move({ direction = "up" }))
