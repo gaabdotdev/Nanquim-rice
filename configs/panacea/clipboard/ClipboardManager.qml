@@ -33,6 +33,7 @@ Item {
     readonly property color surface2: _theme.surface2
     readonly property color mauve: _theme.mauve || "#cba6f7"
     readonly property color blue: _theme.blue
+    readonly property string fontFam: _theme.fontFamily
 
     property var allClips: []
     
@@ -54,6 +55,68 @@ Item {
 
     // Startup state to prevent accordion layout shifts
     property bool isInitialLoad: true
+    property string feedback: ""
+    property bool feedbackError: false
+
+    function flash(msg, isError) {
+        window.feedback = String(msg || "")
+        window.feedbackError = !!isError
+        if (window.feedback.length > 0) feedbackTimer.restart()
+    }
+
+    Timer {
+        id: feedbackTimer
+        interval: 4200
+        repeat: false
+        onTriggered: {
+            window.feedback = ""
+            window.feedbackError = false
+        }
+    }
+
+    Process {
+        id: pCopyClip
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pCopyClip.errText = text
+        }
+        onExited: code => {
+            if (code !== 0) {
+                var err = String(pCopyClip.errText || "").trim().split("\n").pop()
+                window.flash(err.length
+                             ? "Falha ao copiar: " + err
+                             : "Falha ao copiar (exit " + code + ").", true)
+            } else {
+                window.closeClipboard()
+            }
+            pCopyClip.errText = ""
+        }
+    }
+
+    Process {
+        id: pClose
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pClose.errText = text
+        }
+        onExited: code => {
+            if (code !== 0) {
+                var err = String(pClose.errText || "").trim().split("\n").pop()
+                window.flash(err.length
+                             ? "Falha ao fechar: " + err
+                             : "Falha ao fechar (exit " + code + ").", true)
+            }
+            pClose.errText = ""
+        }
+    }
+
+    function closeClipboard() {
+        pClose.errText = ""
+        pClose.command = ["qs", "-c", Quickshell.env("HOME") + "/.config/panacea",
+                          "ipc", "call", "pill", "close"]
+        pClose.running = false
+        pClose.running = true
+    }
 
     onPreviewModeChanged: {
         if (!previewMode) {
@@ -175,8 +238,11 @@ Item {
     }
 
     function copyToClipboard(id) {
-        Quickshell.execDetached(["bash", "-c", "cliphist decode " + id + " | wl-copy"]);
-        Quickshell.execDetached(["qs", "-c", Quickshell.env("HOME") + "/.config/panacea", "ipc", "call", "pill", "close"]);
+        window.feedback = "";
+        pCopyClip.errText = "";
+        pCopyClip.command = ["sh", "-c", "cliphist decode \"$1\" | wl-copy", "_", String(id)];
+        pCopyClip.running = false;
+        pCopyClip.running = true;
     }
 
     Timer {
@@ -301,7 +367,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: "󰅌"
-                        font.family: "Iosevka Nerd Font"
+                        font.family: window.fontFam
                         font.pixelSize: window.s(18)
                         color: searchInput.activeFocus ? window.mauve : window.subtext0
                         
@@ -318,7 +384,7 @@ Item {
                     Text {
                         anchors.centerIn: parent
                         text: "󰈈"
-                        font.family: "Iosevka Nerd Font"
+                        font.family: window.fontFam
                         font.pixelSize: window.s(18)
                         color: window.mauve
                         
@@ -336,9 +402,9 @@ Item {
                     id: searchInput
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    background: Item {} 
+                    background: Item {}
                     color: window.text
-                    font.family: "JetBrains Mono"
+                    font.family: window.fontFam
                     font.pixelSize: window.s(16)
                     
                     placeholderText: "Search"
@@ -432,10 +498,22 @@ Item {
                         if (window.previewMode) {
                             window.previewMode = false;
                         } else {
-                            Quickshell.execDetached(["qs", "-c", Quickshell.env("HOME") + "/.config/panacea", "ipc", "call", "pill", "close"]);
+                            window.closeClipboard();
                         }
                         event.accepted = true;
                     }
+                }
+
+                Text {
+                    visible: window.feedback.length > 0
+                    Layout.maximumWidth: window.s(220)
+                    text: window.feedback
+                    elide: Text.ElideRight
+                    color: window.feedbackError
+                           ? (_theme.red || "#f38ba8")
+                           : (_theme.green || "#a6e3a1")
+                    font.family: window.fontFam
+                    font.pixelSize: window.s(11)
                 }
             }
         }
@@ -531,19 +609,20 @@ Item {
                 contentItem: Rectangle {
                     implicitWidth: window.s(4)
                     radius: window.s(2)
-                    color: window.surface2
-                    opacity: 0.5
+                    color: Qt.rgba(window.text.r, window.text.g, window.text.b, 0.22)
                 }
             }
 
             highlight: Item {
-                z: 0 
+                z: 0
                 Rectangle {
                     id: activeHighlight
                     width: clipList.cellWidth - window.s(10)
                     height: clipList.cellHeight - window.s(10)
-                    radius: window.s(8)
-                    color: window.mauve
+                    radius: window.s(10)
+                    color: Qt.rgba(window.mauve.r, window.mauve.g, window.mauve.b, 0.14)
+                    border.width: 1
+                    border.color: Qt.rgba(window.mauve.r, window.mauve.g, window.mauve.b, 0.45)
 
                     property int curIdx: clipList.currentIndex
                     property real targetX: curIdx === -1 || clipList.model === null ? 0 : (curIdx % mainBg.cols) * clipList.cellWidth
@@ -586,12 +665,14 @@ Item {
                         height: window.s(22)
                         radius: window.s(6)
                         
-                        color: index === clipList.currentIndex ? window.crust : Qt.rgba(window.surface0.r, window.surface0.g, window.surface0.b, 0.85)
-                        
+                        color: index === clipList.currentIndex
+                               ? Qt.rgba(window.mauve.r, window.mauve.g, window.mauve.b, 0.18)
+                               : Qt.rgba(window.surface0.r, window.surface0.g, window.surface0.b, 0.85)
+
                         Text {
                             anchors.centerIn: parent
                             text: (index + 1)
-                            font.family: "JetBrains Mono"
+                            font.family: window.fontFam
                             font.pixelSize: window.s(11)
                             font.weight: Font.Bold
                             color: index === clipList.currentIndex ? window.mauve : window.text
@@ -625,19 +706,20 @@ Item {
                         clip: true
 
                         Text {
+                            id: clipText
                             anchors.fill: parent
                             text: model.content
-                            font.family: "JetBrains Mono"
+                            font.family: window.fontFam
                             font.pixelSize: window.s(13)
                             font.weight: index === clipList.currentIndex ? Font.Bold : Font.Medium
-                            color: index === clipList.currentIndex ? window.base : window.text
+                            color: window.text
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
                             verticalAlignment: Text.AlignTop
                             maximumLineCount: 4 
                             
                             property real textShift: index === clipList.currentIndex ? window.s(4) : 0
-                            transform: Translate { x: textShift }
+                            transform: Translate { x: clipText.textShift }
                             Behavior on textShift { NumberAnimation { duration: 500; easing.type: Easing.OutExpo } }
                             Behavior on color { ColorAnimation { duration: 300; easing.type: Easing.OutExpo } }
                         }
@@ -741,7 +823,7 @@ Item {
                     }
                     
                     color: window.text
-                    font.family: "JetBrains Mono"
+                    font.family: window.fontFam
                     font.pixelSize: window.s(14)
                     wrapMode: TextEdit.Wrap
                     readOnly: true

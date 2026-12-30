@@ -20,6 +20,25 @@ FocusScope {
     property int index: 0
     readonly property int maxRows: 6
 
+    property string feedback: ""
+    property bool feedbackError: false
+
+    function flash(msg, isError) {
+        view.feedback = String(msg || "")
+        view.feedbackError = !!isError
+        if (view.feedback.length > 0) feedbackTimer.restart()
+    }
+
+    Timer {
+        id: feedbackTimer
+        interval: 4200
+        repeat: false
+        onTriggered: {
+            view.feedback = ""
+            view.feedbackError = false
+        }
+    }
+
     // Недавно запущенные: список идентификаторов, свежие в начале.
     // Хранится в ~/.cache/panacea/recent-apps, поэтому переживает перезапуск.
     property var recent: []
@@ -42,7 +61,22 @@ FocusScope {
             onStreamFinished: view.recent = text.trim().split("\n").filter(x => x.length)
         }
     }
-    Process { id: pRecentWrite }
+    Process {
+        id: pRecentWrite
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pRecentWrite.errText = text
+        }
+        onExited: code => {
+            if (code !== 0) {
+                var err = String(pRecentWrite.errText || "").trim().split("\n").pop()
+                view.flash(err.length
+                           ? "Falha ao salvar recentes: " + err
+                           : "Falha ao salvar recentes (exit " + code + ").", true)
+            }
+            pRecentWrite.errText = ""
+        }
+    }
 
     Process {
         id: pPinsRead
@@ -62,7 +96,22 @@ FocusScope {
             }
         }
     }
-    Process { id: pPinsWrite }
+    Process {
+        id: pPinsWrite
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pPinsWrite.errText = text
+        }
+        onExited: code => {
+            if (code !== 0) {
+                var err = String(pPinsWrite.errText || "").trim().split("\n").pop()
+                view.flash(err.length
+                           ? "Falha ao salvar pins: " + err
+                           : "Falha ao salvar pins (exit " + code + ").", true)
+            }
+            pPinsWrite.errText = ""
+        }
+    }
 
     function appId(app) {
         return String(app.id || app.name || "");
@@ -76,6 +125,7 @@ FocusScope {
     }
     function savePins() {
         var payload = JSON.stringify({ pins: view.pins }, null, 2);
+        pPinsWrite.errText = "";
         pPinsWrite.command = ["sh", "-c",
             "mkdir -p \"$(dirname \"$1\")\"; printf '%s' \"$2\" > \"$1\"",
             "_", view.pinsFile, payload];
@@ -110,9 +160,11 @@ FocusScope {
         list.unshift(id);
         if (list.length > 20) list = list.slice(0, 20);
         view.recent = list;
+        pRecentWrite.errText = "";
         pRecentWrite.command = ["sh", "-c",
             "mkdir -p \"$(dirname \"$1\")\"; printf '%s' \"$2\" > \"$1\"",
             "_", view.recentFile, list.join("\n")];
+        pRecentWrite.running = false;
         pRecentWrite.running = true;
     }
 
@@ -317,12 +369,31 @@ FocusScope {
         }
     }
 
-    Process { id: pCopyCalc }
+    Process {
+        id: pCopyCalc
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pCopyCalc.errText = text
+        }
+        onExited: code => {
+            if (code === 0) {
+                view.flash("", false);
+                view.sys.closeLauncher();
+            } else {
+                var err = String(pCopyCalc.errText || "").trim().split("\n").pop();
+                view.flash(err.length
+                           ? "Falha ao copiar: " + err
+                           : "Falha ao copiar (exit " + code + ").", true);
+            }
+            pCopyCalc.errText = "";
+        }
+    }
     function copyResult() {
         if (mathResult.length === 0) return;
+        pCopyCalc.errText = "";
         pCopyCalc.command = ["sh", "-c", "printf '%s' \"$1\" | wl-copy", "_", mathResult];
+        pCopyCalc.running = false;
         pCopyCalc.running = true;
-        sys.closeLauncher();
     }
 
     onQueryChanged: index = 0
@@ -362,14 +433,17 @@ FocusScope {
         width: parent.width
         spacing: 10
 
-        // ------------------------------------------------------------ поиск
+        // ------------------------------------------------------------ busca
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 42
-            radius: 13
-            color: Qt.rgba(1, 1, 1, 0.06)
-            border.color: input.activeFocus ? Qt.rgba(1, 1, 1, 0.22) : view.sys.colLine
+            radius: 12
+            color: Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.05)
+            border.color: input.activeFocus
+                          ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.55)
+                          : view.sys.colLine
             border.width: 1
+            Behavior on color { ColorAnimation { duration: 150 } }
             Behavior on border.color { ColorAnimation { duration: 150 } }
 
             RowLayout {
@@ -379,7 +453,7 @@ FocusScope {
                 spacing: 9
 
                 Text {
-                    text: ""
+                    text: String.fromCodePoint(0xF0349)
                     color: view.sys.colMuted
                     font { family: view.sys.fontFam; pixelSize: 14 }
                 }
@@ -408,7 +482,15 @@ FocusScope {
                     }
                 }
                 Text {
-                    visible: view.results.length > 0
+                    visible: view.feedback.length > 0
+                    Layout.maximumWidth: 220
+                    text: view.feedback
+                    elide: Text.ElideRight
+                    color: view.feedbackError ? view.sys.colCrit : view.sys.colOk
+                    font { family: view.sys.fontFam; pixelSize: 10 }
+                }
+                Text {
+                    visible: view.feedback.length === 0 && view.results.length > 0
                     text: view.results.length
                     color: view.sys.colMuted
                     font { family: view.sys.fontFam; pixelSize: 11 }
@@ -416,8 +498,8 @@ FocusScope {
             }
         }
 
-        // ------------------------------------------------------------ список
-        // результат вычисления — первой строкой
+        // ------------------------------------------------------------ lista
+        // resultado do cálculo — primeira linha
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 52
@@ -481,7 +563,10 @@ FocusScope {
             ScrollBar.vertical: ScrollBar {
                 policy: ScrollBar.AsNeeded
                 width: 3
-                contentItem: Rectangle { radius: 2; color: Qt.rgba(1, 1, 1, 0.22) }
+                contentItem: Rectangle {
+                    radius: 2
+                    color: Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.22)
+                }
             }
 
             delegate: Rectangle {
@@ -492,8 +577,13 @@ FocusScope {
                 width: list.width
                 height: 44
                 radius: 12
-                color: index === view.index ? Qt.rgba(1, 1, 1, 0.11)
-                     : (rowMa.containsMouse ? Qt.rgba(1, 1, 1, 0.06) : "transparent")
+                color: index === view.index
+                       ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.16)
+                       : (rowMa.containsMouse
+                          ? Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.06)
+                          : "transparent")
+                border.width: index === view.index ? 1 : 0
+                border.color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.35)
                 Behavior on color { ColorAnimation { duration: 120 } }
 
                 RowLayout {
@@ -502,7 +592,7 @@ FocusScope {
                     anchors.rightMargin: 12
                     spacing: 11
 
-                    // иконка приложения из системной темы
+                    // ícone do aplicativo vindo do tema do sistema
                     Item {
                         Layout.preferredWidth: 26
                         Layout.preferredHeight: 26
@@ -518,14 +608,16 @@ FocusScope {
                             sourceSize.height: 52
                             visible: status === Image.Ready
                         }
-                        // запасной значок, если иконки нет в теме
+                        // ícone de reserva quando o tema não tem o ícone
                         Rectangle {
                             anchors.fill: parent
                             visible: !appIcon.visible
                             radius: 7
-                            color: Qt.rgba(1, 1, 1, 0.10)
-                            // у своих строк иконки в теме нет и быть не может —
-                            // рисуем глиф, а буквой обходятся только приложения
+                            color: Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.08)
+                            border.width: 1
+                            border.color: view.sys.colLine
+                            // linhas próprias não têm ícone no tema — desenhamos
+                            // o glifo; a letra fica só para aplicativos
                             Glyph {
                                 anchors.centerIn: parent
                                 visible: String(row.modelData.glyph || "").length > 0

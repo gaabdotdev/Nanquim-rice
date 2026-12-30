@@ -120,6 +120,7 @@ Item {
     // ========================================================== само окно
     RowLayout {
         anchors.fill: parent
+        anchors.margins: 14
         spacing: 0
 
         // ----------------------------------------------------- сайдбар
@@ -154,14 +155,19 @@ Item {
             Layout.fillHeight: true
             spacing: 10
 
-            // поиск по разделам
+            // busca por seções
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 36
+                Layout.preferredHeight: 38
                 radius: 12
                 color: Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b,
-                               searchInput.activeFocus ? 0.12 : 0.07)
+                               searchInput.activeFocus ? 0.08 : 0.05)
+                border.width: 1
+                border.color: searchInput.activeFocus
+                              ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.55)
+                              : view.sys.colLine
                 Behavior on color { ColorAnimation { duration: view.sys.animFade } }
+                Behavior on border.color { ColorAnimation { duration: view.sys.animFade } }
 
                 Text {
                     id: searchIcon
@@ -186,7 +192,7 @@ Item {
                     selectionColor: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.4)
                     font { family: view.sys.fontBody; pixelSize: view.sys.fontSize - 2 }
                     onTextChanged: view.query = text
-                    // Enter открывает первый подошедший раздел
+                    // Enter abre a primeira seção correspondente
                     onAccepted: {
                         for (var i = 0; i < view.sections.length; i++)
                             if (view.matches(view.sections[i])) { view.go(i); break; }
@@ -204,7 +210,7 @@ Item {
                 }
             }
 
-            // список разделов
+            // lista de seções
             ListView {
                 id: nav
                 Layout.fillWidth: true
@@ -296,7 +302,7 @@ Item {
             Layout.leftMargin: 18
             spacing: 12
 
-            // стрелки истории
+            // setas de histórico
             RowLayout {
                 Layout.fillWidth: true
                 spacing: 8
@@ -309,13 +315,18 @@ Item {
                         readonly property bool armed: navArrow.modelData.fwd ? view.canForward : view.canBack
 
                         Layout.preferredWidth: 34
-                        Layout.preferredHeight: 28
-                        radius: 9
+                        Layout.preferredHeight: 30
+                        radius: 10
                         opacity: navArrow.armed ? 1 : 0.35
                         color: arrowMa.containsMouse && navArrow.armed
-                               ? Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.12)
-                               : Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.06)
+                               ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.16)
+                               : Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.05)
+                        border.width: 1
+                        border.color: arrowMa.containsMouse && navArrow.armed
+                                      ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.40)
+                                      : view.sys.colLine
                         Behavior on color { ColorAnimation { duration: view.sys.animFade } }
+                        Behavior on border.color { ColorAnimation { duration: view.sys.animFade } }
 
                         Text {
                             anchors.centerIn: parent

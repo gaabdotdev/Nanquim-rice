@@ -19,20 +19,44 @@ def _image(path: str) -> Path:
     return target
 
 
+def _ocr_langs() -> list[str]:
+    proc = run(["tesseract", "--list-langs"], timeout=10)
+    return [
+        ln.strip()
+        for ln in (proc.stdout or "").splitlines()
+        if ln.strip() and not ln.strip().startswith("List")
+    ]
+
+def _default_ocr_lang(available: list[str]) -> str:
+    # Português primeiro quando instalado; eng continua como fallback seguro.
+    if "por" in available and "eng" in available:
+        return "por+eng"
+    if "por" in available:
+        return "por"
+    if "eng" in available:
+        return "eng"
+    usable = [code for code in available if code != "osd"]
+    return usable[0] if usable else "eng"
+
 def ocr(path: str, lang: str = "") -> dict:
     image = _image(path)
     if not which("tesseract"):
         raise UtilError("tesseract não está instalado", "missing-tool")
-    langs_proc = run(["tesseract", "--list-langs"], timeout=10)
-    available = [ln.strip() for ln in (langs_proc.stdout or "").splitlines() if ln.strip() and not ln.startswith("List")]
+    available = _ocr_langs()
     chosen = lang.strip()
     detected = ""
     if not chosen:
-        # OSD não identifica idioma de escrita latina com segurança; preferir eng
-        chosen = "eng" if "eng" in available else (available[0] if available else "eng")
+        chosen = _default_ocr_lang(available)
         detected = chosen
-    elif chosen not in available:
-        raise UtilError(f"idioma OCR indisponível: {chosen}. Disponíveis: {', '.join(available)}", "missing-lang")
+    else:
+        requested = [part.strip() for part in chosen.split("+") if part.strip()]
+        missing = [part for part in requested if part not in available]
+        if not requested or missing:
+            raise UtilError(
+                f"idioma OCR indisponível: {chosen}. Disponíveis: {', '.join(available)}",
+                "missing-lang",
+            )
+        chosen = "+".join(requested)
     proc = run(["tesseract", str(image), "stdout", "-l", chosen], timeout=60)
     if proc.returncode != 0:
         raise UtilError((proc.stderr or "OCR falhou").strip(), "ocr")
