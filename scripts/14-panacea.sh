@@ -76,6 +76,53 @@ else
   exit 1
 fi
 
+# ---------------------------------------------------------------------------
+# Personal rice overlay — exact configs used by this repository.
+# The upstream installer lays down defaults; the versioned configs below are
+# the source of truth for the rice (lock screen, lyrics, Hyprland, kitty).
+# ---------------------------------------------------------------------------
+if [[ -d "$ROOT/configs/panacea" ]]; then
+  rsync -a --exclude='homelab-hooks/' "$ROOT/configs/panacea/" "$home/.config/panacea/"
+  log_success "overlaid Panacea configs from repo"
+fi
+
+if [[ -d "$ROOT/configs/hypr" ]]; then
+  rsync -a --exclude='hyprland.conf.stub' "$ROOT/configs/hypr/" "$home/.config/hypr/"
+  log_success "overlaid Hyprland configs from repo"
+fi
+
+if [[ -d "$ROOT/configs/kitty/active" ]]; then
+  ensure_dir "$home/.config/kitty" 755 "$u:$u"
+  rsync -a "$ROOT/configs/kitty/active/" "$home/.config/kitty/"
+  log_success "overlaid kitty configs from repo"
+fi
+
+# Repo configs are snapshots from /home/gaab; rewrite owner path for new users.
+for cfgdir in "$home/.config/hypr" "$home/.config/panacea"; do
+  [[ -d "$cfgdir" ]] || continue
+  find "$cfgdir" -type f \( -name '*.lua' -o -name '*.conf' -o -name '*.sh' -o -name '*.py' \) -print0 \
+    | xargs -0 -r grep -Il '/home/gaab' 2>/dev/null \
+    | xargs -r sed -i "s|/home/gaab|$home|g" || true
+done
+
+# Bundled RICE source (lyrics / Spotify config) so the rice is self-contained.
+if [[ -d "$ROOT/configs/rice" ]]; then
+  RICE_DEST="$home/.local/share/gaab-homelab/rice"
+  ensure_dir "$RICE_DEST" 755 "$u:$u"
+  rsync -a "$ROOT/configs/rice/" "$RICE_DEST/"
+  ensure_dir "$home/.config/rice" 755 "$u:$u"
+  ln -sfn "$RICE_DEST/modules/media/config/media.yaml" "$home/.config/rice/media.yaml"
+  ln -sfn "$RICE_DEST/modules/screenshots/config/screenshots.yaml" "$home/.config/rice/screenshots.yaml"
+  if [[ -f "$ROOT/configs/rice-overlay/media.local.yaml" ]]; then
+    install -o "$u" -g "$u" -m 644 "$ROOT/configs/rice-overlay/media.local.yaml" \
+      "$home/.config/rice/media.local.yaml"
+  fi
+  log_success "installed bundled RICE source and media config"
+fi
+
+chown -R "$u:$u" "$home/.config/panacea" "$home/.config/hypr" "$home/.config/kitty" "$home/.config/rice" 2>/dev/null || true
+[[ -d "$home/.local/share/gaab-homelab/rice" ]] && chown -R "$u:$u" "$home/.local/share/gaab-homelab/rice" || true
+
 # Marker for future console
 ensure_dir "$home/.config/panacea" 755 "$u:$u"
 MARKER="$home/.config/panacea/gaab-homelab.json"

@@ -115,9 +115,20 @@ Hyprland is an **optional admin GUI**. If the graphical session dies:
 
 - Docker, SSH, Ollama, and systemd keep running.
 
-Panacea is installed reproducibly from upstream. Homelab console navbar panels
-(`SYS`…`TERM`) are **stubs** under `/opt/gaab/homelab-console/hooks` — no
-dashboard UI in v1.
+Panacea is installed reproducibly from upstream, then the exact personal rice
+snapshot is overlaid from this repository:
+
+- `configs/panacea/` → `~/.config/panacea/` (shell, lock screen with weather
+  gauges + media/lyrics, scripts, settings, sounds, assets)
+- `configs/hypr/` → `~/.config/hypr/` (Lua config, custom keybindings incl.
+  `SUPER + L` lock, autostart, scripts, wallpapers)
+- `configs/kitty/active/` → `~/.config/kitty/`
+- `configs/rice/` → `~/.local/share/gaab-homelab/rice/` plus
+  `~/.config/rice/` symlinks and `media.local.yaml`
+
+Module `14-panacea.sh` applies the overlay automatically after the upstream
+install. Homelab console navbar panels (`SYS`…`TERM`) are **stubs** under
+`/opt/gaab/homelab-console/hooks` — no dashboard UI in v1.
 
 ## Firewall ↔ Docker
 

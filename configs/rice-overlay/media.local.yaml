@@ -1,0 +1,6 @@
+# Configuração local da integração opcional com a Spotify Web API.
+# O Client ID é público. Não há Client Secret com PKCE.
+spotify:
+  enabled: true
+  client_id: "8773d8b3d5c547a390f0f4e8b6b0774c"
+  redirect_uri: "http://127.0.0.1:8765/callback"

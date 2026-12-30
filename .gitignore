@@ -4,3 +4,7 @@ state/
 .DS_Store
 *.log
 .env
+
+# Python / runtime caches
+__pycache__/
+*.py[cod]
