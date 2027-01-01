@@ -906,12 +906,13 @@ Item {
             color: backMa.containsMouse ? view.sys.colHover : "transparent"
             Behavior on color { ColorAnimation { duration: 130 } }
             Text {
-                anchors.centerIn: parent; text: ""
+                anchors.centerIn: parent; text: "󰁍"
                 color: view.sys.colFg
                 font { family: view.sys.fontFam; pixelSize: 13 }
             }
             MouseArea {
-                id: backMa; anchors.fill: parent; hoverEnabled: true
+                id: backMa; anchors.fill: parent; anchors.margins: -3
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: parent.parent.back()
             }
@@ -919,6 +920,7 @@ Item {
         Text {
             Layout.fillWidth: true
             text: parent.title
+            elide: Text.ElideRight
             color: view.sys.colFg
             font { family: view.sys.fontFam; pixelSize: 13; bold: true }
         }
@@ -939,7 +941,8 @@ Item {
                 }
             }
             MouseArea {
-                id: refMa; anchors.fill: parent; hoverEnabled: true
+                id: refMa; anchors.fill: parent; anchors.margins: -3
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: parent.parent.refresh()
             }
@@ -985,8 +988,10 @@ Item {
                     font { family: view.sys.fontFam; pixelSize: 12; bold: rowMa.parent.highlight }
                 }
                 Text {
+                    Layout.fillWidth: true
                     text: rowMa.parent.sub
                     visible: text.length > 0
+                    elide: Text.ElideRight
                     color: view.sys.colMuted
                     font { family: view.sys.fontFam; pixelSize: 10 }
                 }
@@ -2403,13 +2408,15 @@ Item {
                         color: pwField.text.length ? view.sys.colOn : Qt.rgba(1, 1, 1, 0.10)
                         Behavior on color { ColorAnimation { duration: 150 } }
                         Text {
-                            anchors.centerIn: parent; text: ""
+                            anchors.centerIn: parent; text: "󰄬"
                             color: "#ffffff"
                             font { family: view.sys.fontFam; pixelSize: 13 }
                         }
                         MouseArea {
                             anchors.fill: parent
-                            cursorShape: Qt.PointingHandCursor
+                            enabled: pwField.text.length > 0
+                            cursorShape: pwField.text.length > 0
+                                         ? Qt.PointingHandCursor : Qt.ArrowCursor
                             onClicked: connectBtn.go()
                         }
                     }
@@ -2638,7 +2645,7 @@ Item {
                             // стрелка у подменю
                             Text {
                                 visible: entry.modelData.hasChildren
-                                text: ""
+                                text: "󰅂"
                                 color: view.sys.colMuted
                                 font { family: view.sys.fontFam; pixelSize: 11 }
                             }

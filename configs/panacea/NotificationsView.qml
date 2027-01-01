@@ -47,6 +47,8 @@ Item {
                 border.width: 1
                 Behavior on color { ColorAnimation { duration: 160 } }
                 Behavior on border.color { ColorAnimation { duration: 160 } }
+                scale: dndMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                 RowLayout {
                     id: dndRow
@@ -66,6 +68,7 @@ Item {
                 MouseArea {
                     id: dndMa
                     anchors.fill: parent
+                    anchors.margins: -1
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: view.sys.toggleDnd()
@@ -74,13 +77,16 @@ Item {
 
             // очистить историю
             Rectangle {
-                Layout.preferredWidth: 90
+                Layout.preferredWidth: Math.max(90, clearLabel.implicitWidth + 24)
                 Layout.preferredHeight: 30
                 radius: 10
                 visible: view.sys.notifications.count > 0
                 color: clearMa.containsMouse ? Qt.rgba(1, 1, 1, 0.13) : Qt.rgba(1, 1, 1, 0.06)
                 Behavior on color { ColorAnimation { duration: 150 } }
+                scale: clearMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
                 Text {
+                    id: clearLabel
                     anchors.centerIn: parent
                     text: view.sys.tr("Очистить")
                     color: view.sys.colMuted
@@ -89,6 +95,7 @@ Item {
                 MouseArea {
                     id: clearMa
                     anchors.fill: parent
+                    anchors.margins: -1
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: view.sys.clearNotifications()
@@ -115,6 +122,17 @@ Item {
                 contentItem: Rectangle { radius: 2; color: Qt.rgba(1, 1, 1, 0.22) }
             }
 
+            add: Transition {
+                NumberAnimation { property: "opacity"; from: 0; to: 1; duration: 150; easing.type: Easing.OutCubic }
+                NumberAnimation { property: "y"; from: 6; to: 0; duration: 150; easing.type: Easing.OutCubic }
+            }
+            displaced: Transition {
+                NumberAnimation { property: "y"; duration: 150; easing.type: Easing.OutCubic }
+            }
+            remove: Transition {
+                NumberAnimation { property: "opacity"; to: 0; duration: 140; easing.type: Easing.OutCubic }
+            }
+
             delegate: Rectangle {
                 id: row
                 required property int index
@@ -133,6 +151,9 @@ Item {
                 border.color: row.nUrgent ? Qt.rgba(1, 0.27, 0.27, 0.35) : view.sys.colLine
                 border.width: 1
                 Behavior on color { ColorAnimation { duration: 140 } }
+                Behavior on border.color { ColorAnimation { duration: 140 } }
+                scale: rowMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                 RowLayout {
                     id: inner
@@ -184,7 +205,10 @@ Item {
                                 font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 2; bold: true }
                             }
                             Text {
+                                Layout.maximumWidth: Math.max(72, view.width * 0.34)
                                 text: row.nApp + "  " + row.nTime
+                                elide: Text.ElideRight
+                                horizontalAlignment: Text.AlignRight
                                 color: Qt.rgba(1, 1, 1, 0.30)
                                 font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 5 }
                             }
@@ -204,16 +228,25 @@ Item {
                         }
                     }
 
-                    Text {
+                    Rectangle {
                         Layout.alignment: Qt.AlignTop
-                        text: "×"
-                        color: delMa.containsMouse ? view.sys.colCrit : view.sys.colMuted
-                        font { family: view.sys.fontFam; pixelSize: view.sys.fontSize }
+                        Layout.preferredWidth: 32
+                        Layout.preferredHeight: 32
+                        radius: 9
+                        color: delMa.containsMouse ? Qt.rgba(1, 1, 1, 0.08) : "transparent"
                         Behavior on color { ColorAnimation { duration: 150 } }
+                        Text {
+                            anchors.centerIn: parent
+                            text: "×"
+                            color: delMa.containsMouse ? view.sys.colCrit : view.sys.colMuted
+                            font { family: view.sys.fontFam; pixelSize: view.sys.fontSize }
+                            Behavior on color { ColorAnimation { duration: 150 } }
+                            scale: delMa.pressed ? 0.92 : 1.0
+                            Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
+                        }
                         MouseArea {
                             id: delMa
                             anchors.fill: parent
-                            anchors.margins: -6
                             hoverEnabled: true
                             cursorShape: Qt.PointingHandCursor
                             onClicked: view.sys.forgetNotification(row.index)

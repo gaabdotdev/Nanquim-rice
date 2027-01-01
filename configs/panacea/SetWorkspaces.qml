@@ -426,7 +426,9 @@ ColumnLayout {
 
             Text {
                 visible: page.editingExisting
+                Layout.maximumWidth: 260
                 text: "id: " + page.editingId
+                elide: Text.ElideRight
                 color: page.sys.colMuted
                 font { family: page.sys.fontFam; pixelSize: page.sys.fontSize - 4 }
             }
@@ -455,6 +457,7 @@ ColumnLayout {
                     border.width: 1
                     border.color: labelInput.activeFocus ? page.sys.colOn : page.sys.colLine
                     Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                    Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                     TextInput {
                         id: labelInput
@@ -463,6 +466,7 @@ ColumnLayout {
                         anchors.rightMargin: 11
                         verticalAlignment: TextInput.AlignVCenter
                         color: page.sys.colFg
+                        enabled: !page.busy
                         clip: true
                         selectByMouse: true
                         selectionColor: Qt.rgba(page.sys.colOn.r, page.sys.colOn.g, page.sys.colOn.b, 0.4)
@@ -501,6 +505,7 @@ ColumnLayout {
                     border.width: 1
                     border.color: wsInput.activeFocus ? page.sys.colOn : page.sys.colLine
                     Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                    Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                     TextInput {
                         id: wsInput
@@ -509,6 +514,7 @@ ColumnLayout {
                         anchors.rightMargin: 11
                         verticalAlignment: TextInput.AlignVCenter
                         color: page.sys.colFg
+                        enabled: !page.busy
                         clip: true
                         selectByMouse: true
                         inputMethodHints: Qt.ImhDigitsOnly
@@ -547,6 +553,7 @@ ColumnLayout {
                     border.width: 1
                     border.color: iconInput.activeFocus ? page.sys.colOn : page.sys.colLine
                     Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                    Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                     TextInput {
                         id: iconInput
@@ -555,6 +562,7 @@ ColumnLayout {
                         anchors.rightMargin: 9
                         verticalAlignment: TextInput.AlignVCenter
                         color: page.sys.colFg
+                        enabled: !page.busy
                         clip: true
                         selectByMouse: true
                         text: page.editIcon
@@ -592,6 +600,7 @@ ColumnLayout {
                     border.width: 1
                     border.color: audioInput.activeFocus ? page.sys.colOn : page.sys.colLine
                     Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                    Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                     TextInput {
                         id: audioInput
@@ -600,6 +609,7 @@ ColumnLayout {
                         anchors.rightMargin: 11
                         verticalAlignment: TextInput.AlignVCenter
                         color: page.sys.colFg
+                        enabled: !page.busy
                         clip: true
                         selectByMouse: true
                         text: page.editAudio
@@ -684,6 +694,7 @@ ColumnLayout {
                         border.width: 1
                         border.color: matchInput.activeFocus ? page.sys.colOn : page.sys.colLine
                         Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                        Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                         TextInput {
                             id: matchInput
@@ -692,6 +703,7 @@ ColumnLayout {
                             anchors.rightMargin: 9
                             verticalAlignment: TextInput.AlignVCenter
                             color: page.sys.colFg
+                            enabled: !page.busy
                             clip: true
                             selectByMouse: true
                             selectionColor: Qt.rgba(page.sys.colOn.r, page.sys.colOn.g, page.sys.colOn.b, 0.4)
@@ -721,6 +733,7 @@ ColumnLayout {
                         border.width: 1
                         border.color: cmdInput.activeFocus ? page.sys.colOn : page.sys.colLine
                         Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                        Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                         TextInput {
                             id: cmdInput
@@ -729,6 +742,7 @@ ColumnLayout {
                             anchors.rightMargin: 9
                             verticalAlignment: TextInput.AlignVCenter
                             color: page.sys.colFg
+                            enabled: !page.busy
                             clip: true
                             selectByMouse: true
                             selectionColor: Qt.rgba(page.sys.colOn.r, page.sys.colOn.g, page.sys.colOn.b, 0.4)
@@ -760,6 +774,8 @@ ColumnLayout {
                         border.color: page.sys.colLine
                         opacity: page.busy ? 0.45 : 1
                         Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                        scale: removeMa.pressed ? 0.96 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                         Text {
                             anchors.centerIn: parent
@@ -837,13 +853,28 @@ ColumnLayout {
             }
         }
 
-        Text {
-            visible: page.statusMsg.length > 0
+        Item {
+            id: statusEditorWrap
             Layout.fillWidth: true
-            text: page.statusMsg
-            color: page.statusError ? page.sys.colCrit : page.sys.colMuted
-            wrapMode: Text.WordWrap
-            font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 3 }
+            property real reveal: page.statusMsg.length > 0 ? statusEditorText.implicitHeight : 0
+            Layout.preferredHeight: reveal
+            implicitHeight: reveal
+            opacity: page.statusMsg.length > 0 ? 1 : 0
+            visible: opacity > 0
+            clip: true
+            Behavior on reveal { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 140 } }
+
+            Text {
+                id: statusEditorText
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                text: page.statusMsg
+                color: page.statusError ? page.sys.colCrit : page.sys.colMuted
+                wrapMode: Text.WordWrap
+                font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 3 }
+            }
         }
     }
 
@@ -880,6 +911,7 @@ ColumnLayout {
                 border.width: 1
                 border.color: row.active ? page.sys.colOn : page.sys.colLine
                 Behavior on color { ColorAnimation { duration: page.sys.animFade } }
+                Behavior on border.color { ColorAnimation { duration: page.sys.animFade } }
 
                 RowLayout {
                     id: rowInner
@@ -906,7 +938,9 @@ ColumnLayout {
                             }
 
                             Text {
+                                Layout.fillWidth: true
                                 text: String(row.modelData.label || row.modelData.id)
+                                elide: Text.ElideRight
                                 color: page.sys.colFg
                                 font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 1; bold: true }
                             }
@@ -994,21 +1028,43 @@ ColumnLayout {
 
             Item { Layout.fillWidth: true }
 
-            Text {
+            Rectangle {
                 visible: page.busy
-                text: "Working…"
-                color: page.sys.colMuted
-                font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 3 }
+                Layout.preferredWidth: 22
+                Layout.preferredHeight: 2
+                radius: 1
+                color: page.sys.colOn
+                SequentialAnimation on opacity {
+                    running: page.busy
+                    loops: Animation.Infinite
+                    NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                    NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+                }
             }
         }
 
-        Text {
-            visible: page.statusMsg.length > 0
+        Item {
+            id: statusListWrap
             Layout.fillWidth: true
-            text: page.statusMsg
-            color: page.statusError ? page.sys.colCrit : page.sys.colMuted
-            wrapMode: Text.WordWrap
-            font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 3 }
+            property real reveal: page.statusMsg.length > 0 ? statusListText.implicitHeight : 0
+            Layout.preferredHeight: reveal
+            implicitHeight: reveal
+            opacity: page.statusMsg.length > 0 ? 1 : 0
+            visible: opacity > 0
+            clip: true
+            Behavior on reveal { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+            Behavior on opacity { NumberAnimation { duration: 140 } }
+
+            Text {
+                id: statusListText
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                text: page.statusMsg
+                color: page.statusError ? page.sys.colCrit : page.sys.colMuted
+                wrapMode: Text.WordWrap
+                font { family: page.sys.fontBody; pixelSize: page.sys.fontSize - 3 }
+            }
         }
     }
 }

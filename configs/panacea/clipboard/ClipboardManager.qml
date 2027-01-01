@@ -49,6 +49,7 @@ Item {
     property bool previewAnimationDone: false
     property string fullTextPreview: ""
     property int pendingIndex: -1
+    property bool animateClipModel: true
 
     property real layoutWidth: width
     property real layoutHeight: height
@@ -172,7 +173,7 @@ Item {
 
                             if (isDifferent || window.allClips.length === 0) {
                                 window.allClips = newItems;
-                                window.filterClips(searchInput.text);
+                                window.filterClips(searchInput.text, true);
                             }
                         } else {
                             window.appendClips(newItems);
@@ -219,7 +220,8 @@ Item {
         }
     }
 
-    function filterClips(query) {
+    function filterClips(query, animate) {
+        window.animateClipModel = animate === true;
         clipList.currentIndex = -1;
         clipList.positionViewAtBeginning();
 
@@ -235,9 +237,11 @@ Item {
         if (clipModel.count > 0) {
             clipList.currentIndex = 0;
         }
+        Qt.callLater(function () { window.animateClipModel = true; });
     }
 
     function copyToClipboard(id) {
+        if (pCopyClip.running) return;
         window.feedback = "";
         pCopyClip.errText = "";
         pCopyClip.command = ["sh", "-c", "cliphist decode \"$1\" | wl-copy", "_", String(id)];
@@ -278,7 +282,7 @@ Item {
                 searchInput.text = "";
                 window.pendingIndex = -1;
                 
-                window.filterClips("");
+                window.filterClips("", false);
                 if (clipModel.count > 0) {
                     clipList.currentIndex = 0;
                     clipList.positionViewAtBeginning();
@@ -289,7 +293,8 @@ Item {
 
     property real globalOrbitAngle: 0
     NumberAnimation on globalOrbitAngle {
-        from: 0; to: Math.PI * 2; duration: 90000; loops: Animation.Infinite; running: true
+        from: 0; to: Math.PI * 2; duration: 90000; loops: Animation.Infinite
+        running: window.visible
     }
 
     property real introPhase: 0
@@ -416,7 +421,7 @@ Item {
                     onTextChanged: {
                         if (window.previewMode) { window.previewMode = false; }
                         window.pendingIndex = -1;
-                        filterClips(text);
+                        filterClips(text, false);
                     }
 
                     Keys.onTabPressed: {
@@ -555,6 +560,7 @@ Item {
             
             add: Transition {
                 id: addTrans
+                enabled: window.animateClipModel
                 SequentialAnimation {
                     PropertyAction { property: "opacity"; value: 0 }
                     PropertyAction { property: "scale"; value: 0.8 }
@@ -567,6 +573,7 @@ Item {
             }
             
             displaced: Transition {
+                enabled: window.animateClipModel
                 NumberAnimation { properties: "x,y"; duration: 400; easing.type: Easing.OutExpo }
             }
             
@@ -747,6 +754,22 @@ Item {
             }
         }
 
+        Rectangle {
+            visible: window.isLoading && !window.previewMode
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            height: 1
+            z: 110
+            color: window.mauve
+            SequentialAnimation on opacity {
+                running: window.isLoading && !window.previewMode
+                loops: Animation.Infinite
+                NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+            }
+        }
+
         // FULL SCREEN PREVIEW OVERLAY
         Rectangle {
             id: previewMorph
@@ -794,7 +817,8 @@ Item {
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
                 anchors.margins: window.s(20)
-                
+
+                enabled: window.previewMode
                 contentWidth: width
                 contentHeight: textPreviewContent.paintedHeight
                 clip: true
@@ -808,6 +832,8 @@ Item {
                 TextEdit {
                     id: textPreviewContent
                     width: parent.width
+                    enabled: window.previewMode
+                    activeFocusOnTab: false
                     
                     text: {
                         if (!window.previewMode || !previewMorph.curItem || previewMorph.curItem.type !== "text") return "";

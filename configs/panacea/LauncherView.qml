@@ -508,6 +508,10 @@ FocusScope {
             color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.14)
             border.color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.40)
             border.width: 1
+            Behavior on color { ColorAnimation { duration: 150 } }
+            Behavior on border.color { ColorAnimation { duration: 150 } }
+            scale: mathMa.pressed ? 0.96 : 1.0
+            Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
             RowLayout {
                 anchors.fill: parent
@@ -538,7 +542,9 @@ FocusScope {
             }
 
             MouseArea {
+                id: mathMa
                 anchors.fill: parent
+                hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
                 onClicked: view.copyResult()
             }
@@ -582,9 +588,14 @@ FocusScope {
                        : (rowMa.containsMouse
                           ? Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.06)
                           : "transparent")
-                border.width: index === view.index ? 1 : 0
-                border.color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.35)
+                border.width: 1
+                border.color: index === view.index
+                              ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.35)
+                              : "transparent"
                 Behavior on color { ColorAnimation { duration: 120 } }
+                Behavior on border.color { ColorAnimation { duration: 150 } }
+                scale: rowMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                 RowLayout {
                     anchors.fill: parent
@@ -661,8 +672,8 @@ FocusScope {
                     }
 
                     Item {
-                        Layout.preferredWidth: 22
-                        Layout.preferredHeight: 22
+                        Layout.preferredWidth: 32
+                        Layout.preferredHeight: 32
                         visible: row.modelData.builtin !== "bootos"
                                  && (view.isPinned(row.modelData)
                                      || row.index === view.index
@@ -676,6 +687,8 @@ FocusScope {
                                    ? view.sys.colOn
                                    : (pinMa.containsMouse ? view.sys.colFg : view.sys.colMuted)
                             font { family: view.sys.fontFam; pixelSize: 14 }
+                            scale: pinMa.pressed ? 0.92 : 1.0
+                            Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
                         }
                         MouseArea {
                             id: pinMa
@@ -699,7 +712,7 @@ FocusScope {
                 MouseArea {
                     id: rowMa
                     anchors.fill: parent
-                    anchors.rightMargin: 40
+                    anchors.rightMargin: 48
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onEntered: view.index = row.index

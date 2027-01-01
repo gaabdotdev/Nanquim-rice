@@ -40,6 +40,8 @@ Rectangle {
 
     Behavior on color { ColorAnimation { duration: btn.sys.animFade } }
     Behavior on opacity { NumberAnimation { duration: btn.sys.animFade } }
+    scale: ma.pressed ? 0.96 : 1.0
+    Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
     Text {
         id: btnLabel

@@ -507,7 +507,7 @@ FocusScope {
                                     anchors.fill: parent
                                     anchors.margins: 1
                                     captureSource: win.modelData.wayland
-                                    live: true
+                                    live: card.picked || card.live
                                     paintCursor: false
                                     visible: hasContent
                                     // Кадр окна ужимается в разы, и без
@@ -609,6 +609,8 @@ FocusScope {
                         opacity: view.loadingPresetId.length > 0 ? 0.45 : 1
                         Behavior on color { ColorAnimation { duration: 120 } }
                         Behavior on border.color { ColorAnimation { duration: 120 } }
+                        scale: saveHintMa.pressed ? 0.96 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                         Text {
                             id: saveHintTxt
@@ -621,6 +623,7 @@ FocusScope {
                         MouseArea {
                             id: saveHintMa
                             anchors.fill: parent
+                            anchors.margins: -3
                             hoverEnabled: true
                             enabled: view.loadingPresetId.length === 0 && !view.saveModalOpen
                             cursorShape: Qt.PointingHandCursor
@@ -647,6 +650,8 @@ FocusScope {
                         border.width: 1
                         Behavior on color { ColorAnimation { duration: 120 } }
                         Behavior on border.color { ColorAnimation { duration: 120 } }
+                        scale: loadHintMa.pressed ? 0.96 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                         RowLayout {
                             anchors.centerIn: parent
@@ -669,6 +674,7 @@ FocusScope {
                         MouseArea {
                             id: loadHintMa
                             anchors.fill: parent
+                            anchors.margins: -2
                             hoverEnabled: true
                             enabled: view.loadingPresetId.length === 0 && !view.saveModalOpen
                             cursorShape: Qt.PointingHandCursor
@@ -713,10 +719,23 @@ FocusScope {
 
                                 Text {
                                     Layout.fillWidth: true
-                                    text: view.loadingPresetId.length > 0
-                                          ? "LOADING PRESET…" : "LOAD PRESET"
+                                    text: "LOAD PRESET"
                                     color: view.sys.colMuted
                                     font { family: view.sys.fontFam; pixelSize: 9; bold: true; letterSpacing: 1.0 }
+                                }
+
+                                Rectangle {
+                                    visible: view.loadingPresetId.length > 0
+                                    Layout.preferredWidth: 18
+                                    Layout.preferredHeight: 2
+                                    radius: 1
+                                    color: view.sys.colOn
+                                    SequentialAnimation on opacity {
+                                        running: view.loadingPresetId.length > 0
+                                        loops: Animation.Infinite
+                                        NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                                        NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+                                    }
                                 }
 
                                 Rectangle {
@@ -726,6 +745,8 @@ FocusScope {
                                     color: closeMa.containsMouse
                                            ? Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.14)
                                            : "transparent"
+                                    scale: closeMa.pressed ? 0.92 : 1.0
+                                    Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                                     Text {
                                         anchors.centerIn: parent
@@ -737,7 +758,7 @@ FocusScope {
                                     MouseArea {
                                         id: closeMa
                                         anchors.fill: parent
-                                        anchors.margins: -3
+                                        anchors.margins: -7
                                         hoverEnabled: true
                                         enabled: view.loadingPresetId.length === 0
                                         cursorShape: Qt.PointingHandCursor
@@ -778,6 +799,26 @@ FocusScope {
                                     Behavior on color { ColorAnimation { duration: 120 } }
                                     Behavior on border.color { ColorAnimation { duration: 120 } }
                                     Behavior on opacity { NumberAnimation { duration: 120 } }
+                                    scale: pRowMa.pressed ? 0.96 : 1.0
+                                    Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
+
+                                    Rectangle {
+                                        visible: pRow.loading
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.bottom: parent.bottom
+                                        anchors.leftMargin: 7
+                                        anchors.rightMargin: 8
+                                        anchors.bottomMargin: 1
+                                        height: 1
+                                        color: pRow.accent
+                                        SequentialAnimation on opacity {
+                                            running: pRow.loading
+                                            loops: Animation.Infinite
+                                            NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                                            NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+                                        }
+                                    }
 
                                     RowLayout {
                                         anchors.fill: parent
@@ -886,6 +927,8 @@ FocusScope {
         opacity: view.saveModalOpen ? 0.4 : 1
         Behavior on color { ColorAnimation { duration: 120 } }
         Behavior on border.color { ColorAnimation { duration: 120 } }
+        scale: manageMa.pressed ? 0.96 : 1.0
+        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
         Text {
             id: manageTxt
@@ -962,6 +1005,8 @@ FocusScope {
                                ? Qt.rgba(view.sys.colFg.r, view.sys.colFg.g, view.sys.colFg.b, 0.14)
                                : "transparent"
                         opacity: view.saving ? 0.4 : 1
+                        scale: modalCloseMa.pressed ? 0.92 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                         Text {
                             anchors.centerIn: parent
@@ -973,7 +1018,7 @@ FocusScope {
                         MouseArea {
                             id: modalCloseMa
                             anchors.fill: parent
-                            anchors.margins: -3
+                            anchors.margins: -6
                             hoverEnabled: true
                             enabled: !view.saving
                             cursorShape: Qt.PointingHandCursor
@@ -1006,6 +1051,7 @@ FocusScope {
                     border.width: 1
                     border.color: saveNameInput.activeFocus ? view.sys.colOn : view.sys.colLine
                     Behavior on color { ColorAnimation { duration: view.sys.animFade } }
+                    Behavior on border.color { ColorAnimation { duration: view.sys.animFade } }
 
                     TextInput {
                         id: saveNameInput
@@ -1062,6 +1108,9 @@ FocusScope {
                                : "transparent"
                         border.width: 1
                         border.color: view.sys.colLine
+                        scale: cancelMa.pressed ? 0.96 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
+                        Behavior on color { ColorAnimation { duration: 150 } }
 
                         Text {
                             anchors.centerIn: parent
@@ -1091,11 +1140,31 @@ FocusScope {
                         border.width: 1
                         border.color: view.sys.colOn
                         Behavior on color { ColorAnimation { duration: view.sys.animFade } }
+                        scale: saveMa.pressed ? 0.96 : 1.0
+                        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
+
+                        Rectangle {
+                            visible: view.saving
+                            anchors.left: parent.left
+                            anchors.right: parent.right
+                            anchors.bottom: parent.bottom
+                            anchors.leftMargin: 8
+                            anchors.rightMargin: 8
+                            anchors.bottomMargin: 2
+                            height: 1
+                            color: view.sys.colOn
+                            SequentialAnimation on opacity {
+                                running: view.saving
+                                loops: Animation.Infinite
+                                NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                                NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+                            }
+                        }
 
                         Text {
                             id: saveBtnTxt
                             anchors.centerIn: parent
-                            text: view.saving ? "Saving…" : "Save preset"
+                            text: "Save preset"
                             color: view.sys.colFg
                             font { family: view.sys.fontBody; pixelSize: view.sys.fontSize - 3; bold: true }
                         }
@@ -1131,6 +1200,7 @@ FocusScope {
                       ? Qt.rgba(view.sys.colCrit.r, view.sys.colCrit.g, view.sys.colCrit.b, 0.75)
                       : Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.55)
         Behavior on opacity { NumberAnimation { duration: 150 } }
+        Behavior on border.color { ColorAnimation { duration: 150 } }
 
         Text {
             id: toastText

@@ -34,6 +34,7 @@ FocusScope {
     property string saveDir: ""        // "" — рядом с оригиналом
     property string savedPath: ""
     property string busyText: ""
+    property string saveError: ""
 
     // границы обрезки видео, секунды
     property real trimIn: 0
@@ -65,11 +66,26 @@ FocusScope {
 
     Process {
         id: pSave
+        property string errText: ""
+        stderr: StdioCollector {
+            onStreamFinished: pSave.errText = text
+        }
         stdout: SplitParser {
             onRead: line => {
                 var t = line.trim();
                 if (t.length) view.savedPath = t;
             }
+        }
+        onExited: code => {
+            if (code !== 0) {
+                var err = String(pSave.errText || "").trim().split("\n").pop();
+                view.saveError = err.length
+                    ? err
+                    : view.sys.tr("Не удалось сохранить") + " (exit " + code + ").";
+            } else {
+                view.saveError = "";
+            }
+            pSave.errText = "";
         }
         onRunningChanged: {
             if (running) return;
@@ -94,8 +110,10 @@ FocusScope {
 
     // ------------------------------------------------------------- сохранение
     function saveCut() {
+        if (pSave.running) return;
         if (!view.isVideo) return;
         if (view.trimOut - view.trimIn < 0.2) return;
+        view.saveError = "";
         view.busyText = view.sys.tr("Режу…");
         var r = view.cropRegion();
         pSave.command = r
@@ -132,10 +150,12 @@ FocusScope {
     }
 
     function saveCrop() {
+        if (pSave.running) return;
         if (view.isVideo) return;
         var r = view.cropRegion();
         if (!r) return;
 
+        view.saveError = "";
         view.busyText = view.sys.tr("Режу…");
         pSave.command = ["sh", "-c",
             view.script + " crop \"$1\" \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", "_",
@@ -183,6 +203,9 @@ FocusScope {
                              : view.sys.colLine
         border.width: 1
         Behavior on color { ColorAnimation { duration: 150 } }
+        Behavior on border.color { ColorAnimation { duration: 150 } }
+        scale: cMa.pressed ? 0.96 : 1.0
+        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
         Text {
             id: cText
@@ -215,7 +238,7 @@ FocusScope {
         border.width: 1
         Behavior on color { ColorAnimation { duration: 140 } }
         scale: ibMa.pressed ? 0.92 : 1.0
-        Behavior on scale { NumberAnimation { duration: 130; easing.type: Easing.OutBack } }
+        Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
         Glyph {
             anchors.fill: parent
@@ -288,7 +311,13 @@ FocusScope {
                               ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.5)
                               : view.sys.colLine
                 border.width: 1
+                enabled: !pSave.running
+                opacity: enabled ? 1 : 0.4
                 Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on border.color { ColorAnimation { duration: 150 } }
+                Behavior on opacity { NumberAnimation { duration: 150 } }
+                scale: cropMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                 RowLayout {
                     anchors.centerIn: parent
@@ -768,8 +797,8 @@ FocusScope {
                 Layout.preferredWidth: saveText.implicitWidth + 34
                 Layout.preferredHeight: 40
                 radius: 14
-                enabled: view.isVideo ? (view.trimOut - view.trimIn > 0.2)
-                                      : (view.cropMode && cropRect.valid)
+                enabled: !pSave.running && (view.isVideo ? (view.trimOut - view.trimIn > 0.2)
+                                      : (view.cropMode && cropRect.valid))
                 opacity: enabled ? 1 : 0.4
                 color: saveMa.containsMouse
                        ? Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.34)
@@ -777,6 +806,10 @@ FocusScope {
                 border.color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.5)
                 border.width: 1
                 Behavior on color { ColorAnimation { duration: 150 } }
+                Behavior on border.color { ColorAnimation { duration: 150 } }
+                Behavior on opacity { NumberAnimation { duration: 150 } }
+                scale: saveMa.pressed ? 0.96 : 1.0
+                Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
                 RowLayout {
                     anchors.centerIn: parent
@@ -810,6 +843,16 @@ FocusScope {
                     onClicked: view.isVideo ? view.saveCut() : view.saveCrop()
                 }
             }
+        }
+
+        Text {
+            Layout.fillWidth: true
+            visible: view.saveError.length > 0
+            text: view.saveError
+            color: view.sys.colCrit
+            wrapMode: Text.WordWrap
+            elide: Text.ElideRight
+            font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 3 }
         }
     }
 }

@@ -282,7 +282,10 @@ PanelWindow {
         border.width: 1
         focus: root.opened
         Keys.onEscapePressed: {
-            if (root.menuOpen) root.menuOpen = false
+            if (root.linkConfirm) {
+                root.linkConfirm = false
+                root.pendingUrl = ""
+            } else if (root.menuOpen) root.menuOpen = false
             else if (root.maskMode) { root.maskMode = false; root.maskVisible = false }
             else root.closeLens()
         }
@@ -312,6 +315,10 @@ PanelWindow {
             border.color: ab.primary
                           ? Qt.rgba(root.cOn.r, root.cOn.g, root.cOn.b, 0.55)
                           : (active ? root.cOn : root.cLine)
+            Behavior on color { ColorAnimation { duration: 150 } }
+            Behavior on border.color { ColorAnimation { duration: 150 } }
+            scale: ma.pressed ? 0.96 : 1.0
+            Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
             Text {
                 id: txt
@@ -325,6 +332,7 @@ PanelWindow {
             MouseArea {
                 id: ma
                 anchors.fill: parent
+                anchors.margins: ab.compact ? -2 : 0
                 hoverEnabled: true
                 enabled: ab.enabled
                 cursorShape: ab.enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
@@ -345,6 +353,9 @@ PanelWindow {
             radius: 8
             opacity: enabled ? 1.0 : 0.4
             color: maRow.containsMouse && enabled ? root.cHover : "transparent"
+            Behavior on color { ColorAnimation { duration: 150 } }
+            scale: maRow.pressed ? 0.96 : 1.0
+            Behavior on scale { NumberAnimation { duration: 100; easing.type: Easing.OutCubic } }
 
             Text {
                 anchors.verticalCenter: parent.verticalCenter
@@ -379,11 +390,18 @@ PanelWindow {
                     color: root.cFg
                     font { family: root.fontFam; pixelSize: 15; bold: true }
                 }
-                Text {
+                Rectangle {
                     visible: root.busy
-                    text: "trabalhando…"
-                    color: root.cMuted
-                    font { family: root.fontFam; pixelSize: 11 }
+                    Layout.preferredWidth: 22
+                    Layout.preferredHeight: 2
+                    radius: 1
+                    color: root.cOn
+                    SequentialAnimation on opacity {
+                        running: root.busy
+                        loops: Animation.Infinite
+                        NumberAnimation { from: 0.25; to: 1.0; duration: 480; easing.type: Easing.InOutSine }
+                        NumberAnimation { from: 1.0; to: 0.25; duration: 480; easing.type: Easing.InOutSine }
+                    }
                 }
                 Item { Layout.fillWidth: true }
 
@@ -405,6 +423,7 @@ PanelWindow {
                     MouseArea {
                         id: closeMa
                         anchors.fill: parent
+                        anchors.margins: -4
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
                         onClicked: root.closeLens()
