@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Wrapper sobre homelab.sh docker: containers resumidos em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "homelab.sh"), "docker"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        d = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    if not d.get("ok"):
+        print(json.dumps({"available": False, "containers": []}, separators=(",", ":")))
+        return
+    containers = []
+    for c in d.get("containers") or []:
+        containers.append({
+            "name": c.get("name"),
+            "status": c.get("status"),
+        })
+    print(json.dumps({
+        "available": True,
+        "count": len(containers),
+        "containers": containers,
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

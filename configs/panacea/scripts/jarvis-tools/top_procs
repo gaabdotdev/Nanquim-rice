@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Top 5 processos por CPU e por RAM. Read-only JSON."""
+import json
+import os
+import subprocess
+
+SKIP_NAMES = {"ps", "top_procs"}
+
+
+def main():
+    raw = ""
+    me = os.getpid()
+    try:
+        raw = subprocess.check_output(
+            ["ps", "-eo", "pid=,comm=,%cpu=,%mem="],
+            text=True, stderr=subprocess.DEVNULL, timeout=3,
+        )
+    except Exception:
+        raw = ""
+    rows = []
+    for line in raw.splitlines():
+        p = line.split()
+        if len(p) < 4:
+            continue
+        try:
+            pid = int(p[0])
+            name = p[1][:24]
+            if pid == me or name in SKIP_NAMES:
+                continue
+            rows.append((name, float(p[2]), float(p[3])))
+        except Exception:
+            continue
+    top_cpu = [
+        {"name": n, "cpu_pct": c}
+        for n, c, _ in sorted(rows, key=lambda r: r[1], reverse=True)[:5]
+    ]
+    top_ram = [
+        {"name": n, "mem_pct": m}
+        for n, _, m in sorted(rows, key=lambda r: r[2], reverse=True)[:5]
+    ]
+    print(json.dumps({"top_cpu": top_cpu, "top_ram": top_ram}, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

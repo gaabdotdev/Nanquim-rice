@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Calendário: wrapper sobre calendar_api.sh today + deadlines. Read-only JSON."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+API = SCRIPTS / "calendar_api.sh"
+
+
+def call(args):
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(API), *args],
+            text=True, stderr=subprocess.DEVNULL, timeout=3,
+        )
+        return json.loads(raw)
+    except Exception:
+        return None
+
+
+def trim(e):
+    return {
+        "title": e.get("title"),
+        "time": e.get("start_time"),
+        "end": e.get("end_time"),
+        "type": e.get("type"),
+    }
+
+
+def main():
+    today = call(["today"])
+    if today is None:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    deadlines = call(["deadlines"]) or {}
+    events = [
+        trim(e) for e in (today.get("events") or [])[:10] if isinstance(e, dict)
+    ]
+    dls = [
+        {"title": e.get("title"), "date": e.get("date"), "time": e.get("start_time")}
+        for e in (deadlines.get("deadlines") or [])[:8] if isinstance(e, dict)
+    ]
+    out = {
+        "available": True,
+        "date": today.get("date"),
+        "events": events,
+        "deadlines": dls,
+    }
+    print(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

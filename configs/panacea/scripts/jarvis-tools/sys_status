@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Wrapper mínimo sobre sysload.sh: estado do sistema em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def num(v, cast):
+    try:
+        if v == "" or v is None:
+            return None
+        return cast(v)
+    except Exception:
+        return None
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "sysload.sh")],
+            text=True, stderr=subprocess.DEVNULL, timeout=3,
+        ).strip()
+    except Exception:
+        pass
+    vals = (raw.split("|") + [""] * 5)[:5] if raw else [""] * 5
+    cpu, mem, gpu, tcpu, tgpu = vals
+
+    out = {
+        "available": bool(raw),
+        "cpu_pct": num(cpu, float),
+        "ram_pct": num(mem, float),
+        "gpu_pct": num(gpu, float),
+        "cpu_temp_c": num(tcpu, float),
+        "gpu_temp_c": num(tgpu, float),
+    }
+
+    try:
+        kv = {}
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            p = line.split()
+            if len(p) >= 2 and p[0].endswith(":"):
+                kv[p[0][:-1]] = int(p[1])
+        total = kv.get("MemTotal", 0) * 1024
+        avail = kv.get("MemAvailable", 0) * 1024
+        used = max(0, total - avail)
+        out["ram_used_gb"] = round(used / 1073741824, 1)
+        out["ram_total_gb"] = round(total / 1073741824, 1)
+        out["ram_free_gb"] = round(avail / 1073741824, 1)
+    except Exception:
+        out["ram_used_gb"] = None
+        out["ram_total_gb"] = None
+        out["ram_free_gb"] = None
+
+    try:
+        out["loadavg"] = [float(x) for x in Path("/proc/loadavg").read_text().split()[:3]]
+    except Exception:
+        out["loadavg"] = None
+    try:
+        out["uptime_s"] = int(float(Path("/proc/uptime").read_text().split()[0]))
+    except Exception:
+        out["uptime_s"] = None
+
+    print(json.dumps(out, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

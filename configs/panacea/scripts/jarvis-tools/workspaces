@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Wrapper sobre ws-preset list: workspaces e presets em JSON curto."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            [sys.executable, str(SCRIPTS / "ws-preset"), "list"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        items = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    presets = []
+    if isinstance(items, list):
+        for p in items:
+            if not isinstance(p, dict):
+                continue
+            apps = []
+            for app in p.get("apps") or []:
+                if isinstance(app, dict):
+                    match = app.get("match") or app.get("class") or ""
+                    if match:
+                        apps.append(str(match))
+            presets.append({
+                "id": p.get("id"),
+                "label": p.get("label"),
+                "workspace": p.get("workspace"),
+                "app_count": p.get("app_count", len(apps)),
+                "apps": apps[:6],
+            })
+
+    active = None
+    if shutil.which("hyprctl"):
+        try:
+            raw_ws = subprocess.check_output(
+                ["hyprctl", "activeworkspace", "-j"],
+                text=True, stderr=subprocess.DEVNULL, timeout=1,
+            )
+            ws = json.loads(raw_ws)
+            active = {"id": ws.get("id"), "name": ws.get("name")}
+        except Exception:
+            active = None
+
+    print(json.dumps({
+        "available": True,
+        "active_workspace": active,
+        "presets": presets,
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

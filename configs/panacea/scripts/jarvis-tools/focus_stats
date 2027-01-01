@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Wrapper sobre focustime/get_stats.py: estatísticas de foco enxutas."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+GET_STATS = ROOT / "focustime" / "get_stats.py"
+
+
+def mins(sec):
+    try:
+        return round(float(sec) / 60.0, 1)
+    except Exception:
+        return None
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            [sys.executable, str(GET_STATS)],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        d = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    apps = []
+    for a in (d.get("apps") or [])[:5]:
+        name = str(a.get("name") or a.get("class") or "")
+        apps.append({
+            "name": name[:40],
+            "min": mins(a.get("seconds")),
+            "pct": a.get("percent"),
+        })
+    week_total = 0
+    for day in d.get("week") or []:
+        try:
+            week_total += int(day.get("total") or 0)
+        except Exception:
+            pass
+    print(json.dumps({
+        "available": True,
+        "date": d.get("selected_date"),
+        "total_min": mins(d.get("total") or 0),
+        "yesterday_min": mins(d.get("yesterday") or 0),
+        "week_total_min": mins(week_total),
+        "peak_window": d.get("peak_usage_str"),
+        "top_apps": apps,
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

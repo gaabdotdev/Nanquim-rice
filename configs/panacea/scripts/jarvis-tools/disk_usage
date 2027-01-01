@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Wrapper sobre homelab.sh storage: uso de disco enxuto em JSON."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def conv(part):
+    if not isinstance(part, dict):
+        return None
+    try:
+        return {
+            "mount": part.get("mount"),
+            "size_gb": round(part.get("size_kb", 0) / 1048576, 1),
+            "used_gb": round(part.get("used_kb", 0) / 1048576, 1),
+            "free_gb": round(part.get("avail_kb", 0) / 1048576, 1),
+            "pct": part.get("pct"),
+        }
+    except Exception:
+        return None
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "homelab.sh"), "storage"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        d = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    root = conv(d.get("root"))
+    srv = conv(d.get("srv"))
+    if srv and root and srv.get("mount") == root.get("mount"):
+        srv = None
+    disks = []
+    for disk in d.get("disks") or []:
+        if isinstance(disk, dict):
+            disks.append({
+                "name": disk.get("name"),
+                "size": disk.get("size"),
+                "model": disk.get("model"),
+            })
+    print(json.dumps({
+        "available": True,
+        "root": root,
+        "srv": srv,
+        "disks": disks,
+        "health": d.get("health"),
+        "io": {
+            "dev": d.get("io_dev"),
+            "read_kb_s": round((d.get("read_bps") or 0) / 1024),
+            "write_kb_s": round((d.get("write_bps") or 0) / 1024),
+        },
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

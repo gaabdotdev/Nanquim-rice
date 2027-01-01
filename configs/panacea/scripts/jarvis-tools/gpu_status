@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""GPU: wrapper sobre metrics_sample.py (sysfs) com fallback sysload.sh/nvidia-smi. Read-only JSON."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    gpu_pct = gpu_temp = vram_used = vram_total = None
+    try:
+        raw = subprocess.check_output(
+            [sys.executable, str(SCRIPTS / "metrics_sample.py")],
+            text=True, stderr=subprocess.DEVNULL, timeout=3,
+        )
+        m = json.loads(raw)
+        gpu_pct = m.get("gpu_pct")
+        gpu_temp = m.get("gpu_temp")
+        if m.get("vram_used") is not None and m.get("vram_total") is not None:
+            vram_used = round(m["vram_used"] / 1073741824, 1)
+            vram_total = round(m["vram_total"] / 1073741824, 1)
+    except Exception:
+        pass
+    if gpu_pct is None or gpu_temp is None:
+        try:
+            line = subprocess.check_output(
+                [str(SCRIPTS / "sysload.sh")],
+                text=True, stderr=subprocess.DEVNULL, timeout=3,
+            ).strip()
+            cols = line.split("|")
+            if len(cols) >= 5:
+                if gpu_pct is None and cols[2] != "":
+                    gpu_pct = float(cols[2])
+                if gpu_temp is None and cols[4] != "":
+                    gpu_temp = float(cols[4])
+        except Exception:
+            pass
+    if gpu_pct is None and gpu_temp is None and vram_used is None:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    out = {
+        "available": True,
+        "gpu_pct": gpu_pct,
+        "gpu_temp_c": round(gpu_temp, 1) if gpu_temp is not None else None,
+        "vram_used_gb": vram_used,
+        "vram_total_gb": vram_total,
+    }
+    print(json.dumps(out, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

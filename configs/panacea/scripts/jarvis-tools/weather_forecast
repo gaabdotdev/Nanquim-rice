@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Wrapper mínimo sobre weather_forecast.sh: previsão enxuta em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "weather_forecast.sh"), "", "", "metric", "en"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        d = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    if not isinstance(d, dict) or "err" in d:
+        print(json.dumps({"available": False, "error": d.get("err") if isinstance(d, dict) else None}, separators=(",", ":")))
+        return
+    cur = d.get("current") or {}
+    daily = d.get("daily") or []
+    hourly = d.get("hourly") or []
+    today = {}
+    if daily:
+        t = daily[0]
+        today = {
+            "date": t.get("date"),
+            "temp_min": t.get("tempMin"),
+            "temp_max": t.get("tempMax"),
+            "rain_pct": t.get("pop"),
+            "wind": t.get("wind"),
+            "sunrise": t.get("sunrise"),
+            "sunset": t.get("sunset"),
+            "desc": t.get("desc"),
+        }
+    next_hours = [
+        {
+            "time": h.get("time"),
+            "temp": h.get("temp"),
+            "rain_pct": h.get("pop"),
+            "desc": h.get("desc"),
+        }
+        for h in hourly[:6]
+    ]
+    print(json.dumps({
+        "available": True,
+        "city": d.get("city"),
+        "now": {
+            "temp": cur.get("temp"),
+            "feels": cur.get("feels"),
+            "humidity": cur.get("humidity"),
+            "wind": cur.get("wind"),
+            "desc": cur.get("desc"),
+        },
+        "today": today,
+        "next_hours": next_hours,
+    }, ensure_ascii=False, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

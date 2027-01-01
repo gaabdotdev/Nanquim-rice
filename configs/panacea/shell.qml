@@ -3873,9 +3873,15 @@ PanelWindow {
     property string recError: ""
     property int    recNow: 0            // «сейчас» для таймера, тикает раз в секунду
     property int    recWorkspace: 0      // workspace onde a gravação começou
-    // A pílula é uma layer global. Os controlos de gravação só aparecem na
-    // workspace de origem; o processo de gravação continua nas outras.
-    readonly property bool recUiHere: !recActive || recWorkspace <= 0 || recWorkspace === wsId
+    property string recMode: ""          // screen | workspace
+    property int    recTargetWs: 0       // workspace gravado no modo isolado
+    property string recSelMode: "screen" // выбор режима в пульте
+    property int    recSelWs: 0          // выбранный рабочий стол
+    property var    recWorkspaces: []
+    // A pílula é uma layer global. No modo isolado os controlos aparecem em
+    // qualquer workspace; nos restantes só na workspace de origem.
+    readonly property bool recUiHere: !recActive || recMode === "workspace"
+                                      || recWorkspace <= 0 || recWorkspace === wsId
 
     readonly property int recSeconds:
         recActive ? Math.max(0, recNow - recStarted - recPausedTotal) : 0
@@ -3970,6 +3976,8 @@ PanelWindow {
                     root.recActive = false;
                     root.recPaused = false;
                     root.recWorkspace = 0;
+                    root.recMode = "";
+                    root.recTargetWs = 0;
                     return;
                 }
                 root.recActive = true;
@@ -3978,8 +3986,48 @@ PanelWindow {
                 root.recPausedTotal = parseInt(p[3]) || 0;
                 root.recFile = p[4] || "";
                 root.recWorkspace = parseInt(p[5]) || 0;
+                root.recMode = p[6] || "screen";
+                root.recTargetWs = parseInt(p[7]) || 0;
             }
         }
+    }
+    Process {
+        id: pRecWsList
+        command: ["hyprctl", "workspaces", "-j"]
+        running: false
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var list = [];
+                try {
+                    var arr = JSON.parse(text);
+                    if (Array.isArray(arr)) {
+                        for (var i = 0; i < arr.length; i++) {
+                            var w = arr[i] || {};
+                            var id = parseInt(w.id) || 0;
+                            if (id <= 0) continue;
+                            list.push({ id: id, monitor: String(w.monitor || ""),
+                                        windows: parseInt(w.windows) || 0 });
+                        }
+                    }
+                } catch (e) { list = []; }
+                list.sort(function (a, b) { return a.id - b.id; });
+                root.recWorkspaces = list;
+                var found = false;
+                for (var j = 0; j < list.length; j++)
+                    if (list[j].id === root.recSelWs) { found = true; break; }
+                if (!found) {
+                    var cur = root.wsId;
+                    var hasCur = false;
+                    for (var k = 0; k < list.length; k++)
+                        if (list[k].id === cur) { hasCur = true; break; }
+                    root.recSelWs = hasCur ? cur : (list.length ? list[0].id : cur);
+                }
+            }
+        }
+    }
+    function refreshRecordWorkspaces() {
+        pRecWsList.running = false;
+        pRecWsList.running = true;
     }
     // Пока запись не идёт, секундная стрелка никому не нужна: таймер сам
     // переходит на редкий шаг и перестаёт будить процессор каждую секунду.
@@ -3995,12 +4043,20 @@ PanelWindow {
     Process {
         id: pRecCmd
         onRunningChanged: if (!running) pRecStatus.running = true
+        onExited: code => {
+            if (code !== 0 && !root.recError.length)
+                root.recError = root.tr("Не удалось начать запись");
+            pRecStatus.running = false;
+            pRecStatus.running = true;
+        }
         stderr: SplitParser {
             onRead: line => {
                 var t = line.trim();
                 if (!t.length) return;
                 root.recError = t === "already" ? root.tr("Запись уже идёт")
                               : t === "no-recorder" ? root.tr("wf-recorder не найден")
+                              : t === "no-workspace" || t === "bad-workspace"
+                                  ? root.tr("Рабочий стол не найден")
                               : t === "failed"  ? root.tr("Не удалось начать запись")
                                                 : t;
                 recErrorClear.restart();
@@ -4018,6 +4074,10 @@ PanelWindow {
     function startRecord() {
         if (root.recActive) return;
         root.recError = "";
+        if (root.recSelMode === "workspace") {
+            root.startRecordWorkspace(root.recSelWs > 0 ? root.recSelWs : root.wsId);
+            return;
+        }
         var scr = Quickshell.screens;
         if (scr && scr.length > 1) {
             var list = [];
@@ -4041,6 +4101,21 @@ PanelWindow {
             root.cfg.recMic ? "1" : "0",
             String(root.cfg.recMicDevice),
             String(output)];
+        pRecCmd.running = false;
+        pRecCmd.running = true;
+    }
+    function startRecordWorkspace(wsId) {
+        if (root.recActive) return;
+        root.recPick = false;
+        root.recError = "";
+        var ws = parseInt(wsId) || root.wsId;
+        pRecCmd.command = ["sh", "-c",
+            root.recScript + " workspace \"$1\" \"$2\" \"$3\" \"$4\" \"$5\" \"$6\"", "_",
+            String(ws), String(root.cfg.recFps), String(root.cfg.recDir),
+            root.cfg.recSysAudio ? "1" : "0",
+            root.cfg.recMic ? "1" : "0",
+            String(root.cfg.recMicDevice)];
+        pRecCmd.running = false;
         pRecCmd.running = true;
     }
     function cancelRecPick() { root.recPick = false; }

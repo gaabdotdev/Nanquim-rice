@@ -22,7 +22,10 @@ Item {
     focus: true
     Component.onCompleted: {
         forceActiveFocus();
-        if (view.sys.cfg.recMic) view.sys.refreshMics();
+        if (view.sys && view.sys.cfg) {
+            if (view.sys.cfg.recMic) view.sys.refreshMics();
+            if (view.sys.refreshRecordWorkspaces) view.sys.refreshRecordWorkspaces();
+        }
     }
     // Esc возвращает к плиткам, а не закрывает пилюлю целиком: страницу
     // открыли из quick settings, туда же логично и вернуться.
@@ -268,7 +271,9 @@ Item {
                 Text {
                     text: !view.sys.recActive ? view.sys.tr("Запись экрана")
                         : view.sys.recPaused  ? view.sys.tr("Пауза")
-                                              : view.sys.tr("Идёт запись")
+                        : view.sys.recMode === "workspace"
+                          ? view.sys.tr("Запись рабочего стола") + " WS " + view.sys.recTargetWs
+                          : view.sys.tr("Идёт запись")
                     color: view.sys.colFg
                     font { family: view.sys.fontFam; pixelSize: view.sys.fontSize; bold: true }
                 }
@@ -297,6 +302,175 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 1
             color: view.sys.colLine
+        }
+
+        // ------------------------------------------------ статус изолированной записи
+        Rectangle {
+            Layout.fillWidth: true
+            visible: view.sys.recActive && view.sys.recMode === "workspace"
+            Layout.preferredHeight: wsStatusRow.implicitHeight + 20
+            radius: 12
+            color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.08)
+            border.color: Qt.rgba(view.sys.colOn.r, view.sys.colOn.g, view.sys.colOn.b, 0.35)
+            border.width: 1
+
+            RowLayout {
+                id: wsStatusRow
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.verticalCenter: parent.verticalCenter
+                anchors.leftMargin: 12
+                anchors.rightMargin: 10
+                spacing: 10
+
+                Rectangle {
+                    Layout.preferredWidth: 8
+                    Layout.preferredHeight: 8
+                    radius: 4
+                    color: view.sys.colCrit
+                }
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: 1
+                    Text {
+                        Layout.fillWidth: true
+                        text: view.sys.tr("Запись рабочего стола") + " WS " + view.sys.recTargetWs
+                        color: view.sys.colFg
+                        elide: Text.ElideRight
+                        font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 2; bold: true }
+                    }
+                    Text {
+                        Layout.fillWidth: true
+                        text: view.sys.tr("Виртуальный монитор · стол вернётся после остановки")
+                        color: view.sys.colMuted
+                        elide: Text.ElideRight
+                        font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 5 }
+                    }
+                }
+                Rectangle {
+                    Layout.preferredWidth: wsStopText.implicitWidth + 22
+                    Layout.preferredHeight: 32
+                    radius: 16
+                    color: wsStopMa.containsMouse
+                           ? Qt.rgba(view.sys.colCrit.r, view.sys.colCrit.g, view.sys.colCrit.b, 0.36)
+                           : Qt.rgba(view.sys.colCrit.r, view.sys.colCrit.g, view.sys.colCrit.b, 0.20)
+                    border.color: Qt.rgba(view.sys.colCrit.r, view.sys.colCrit.g, view.sys.colCrit.b, 0.5)
+                    border.width: 1
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Text {
+                        id: wsStopText
+                        anchors.centerIn: parent
+                        text: view.sys.tr("Остановить")
+                        color: view.sys.colFg
+                        font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 4; bold: true }
+                    }
+                    MouseArea {
+                        id: wsStopMa
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: view.sys.stopRecord()
+                    }
+                }
+            }
+        }
+
+        // ---------------------------------------------------------- режим
+        RowLayout {
+            Layout.fillWidth: true
+            visible: !view.sys.recActive
+            spacing: 8
+
+            Text {
+                Layout.preferredWidth: 74
+                text: view.sys.tr("Режим")
+                color: view.sys.colMuted
+                font {
+                    family: view.sys.fontFam; pixelSize: view.sys.fontSize - 4
+                    bold: true; capitalization: Font.AllUppercase; letterSpacing: 1
+                }
+            }
+            Chip {
+                label: view.sys.tr("Экран")
+                active: view.sys.recSelMode !== "workspace"
+                onPicked: view.sys.recSelMode = "screen"
+            }
+            Chip {
+                label: view.sys.tr("Рабочий стол")
+                active: view.sys.recSelMode === "workspace"
+                onPicked: {
+                    view.sys.recSelMode = "workspace";
+                    view.sys.refreshRecordWorkspaces();
+                }
+            }
+            Item { Layout.fillWidth: true }
+        }
+
+        // ------------------------------------------- выбор рабочего стола
+        ColumnLayout {
+            Layout.fillWidth: true
+            visible: !view.sys.recActive && view.sys.recSelMode === "workspace"
+            spacing: 8
+
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                Text {
+                    Layout.preferredWidth: 74
+                    Layout.alignment: Qt.AlignTop
+                    Layout.topMargin: 7
+                    text: view.sys.tr("Стол")
+                    color: view.sys.colMuted
+                    font {
+                        family: view.sys.fontFam; pixelSize: view.sys.fontSize - 4
+                        bold: true; capitalization: Font.AllUppercase; letterSpacing: 1
+                    }
+                }
+                Flow {
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Repeater {
+                        model: view.sys.recWorkspaces || []
+                        Chip {
+                            required property var modelData
+                            label: "WS " + modelData.id
+                            active: view.sys.recSelWs === modelData.id
+                            onPicked: view.sys.recSelWs = modelData.id
+                        }
+                    }
+                    Text {
+                        visible: !(view.sys.recWorkspaces && view.sys.recWorkspaces.length)
+                        text: view.sys.tr("Нет активных рабочих столов")
+                        color: view.sys.colMuted
+                        font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 4 }
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: wsNoticeText.implicitHeight + 18
+                radius: 10
+                color: Qt.rgba(1, 1, 1, 0.035)
+                border.color: Qt.rgba(view.sys.colWarn.r, view.sys.colWarn.g,
+                                      view.sys.colWarn.b, 0.28)
+                border.width: 1
+
+                Text {
+                    id: wsNoticeText
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
+                    anchors.topMargin: 9
+                    wrapMode: Text.Wrap
+                    text: view.sys.tr("Рабочий стол будет перенесён на невидимый виртуальный монитор на время записи и вернётся автоматически после остановки.")
+                    color: view.sys.colMuted
+                    font { family: view.sys.fontFam; pixelSize: view.sys.fontSize - 5 }
+                }
+            }
         }
 
         // ------------------------------------------------------------ FPS
@@ -434,7 +608,8 @@ Item {
             BigButton {
                 visible: view.sys.recActive
                 glyph: String.fromCodePoint(0xF04DB)   // md-stop
-                label: view.sys.tr("Закончить")
+                label: view.sys.recMode === "workspace"
+                       ? view.sys.tr("Остановить") : view.sys.tr("Закончить")
                 tint: view.sys.colCrit
                 filled: true
                 onPressedAction: view.sys.stopRecord()

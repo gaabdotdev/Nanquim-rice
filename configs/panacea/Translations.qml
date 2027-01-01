@@ -367,6 +367,18 @@ QtObject {
         "Запись уже идёт": "Already recording",
         "Не удалось начать запись": "Could not start recording",
         "Записать экран": "Record screen",
+        "Режим": "Mode",
+        "Экран": "Screen",
+        "Рабочий стол": "Workspace",
+        "Стол": "Workspace",
+        "Нет активных рабочих столов": "No active workspaces",
+        "Рабочий стол не найден": "Workspace not found",
+        "Рабочий стол будет перенесён на невидимый виртуальный монитор на время записи и вернётся автоматически после остановки.":
+            "The workspace will be moved to an invisible virtual monitor while recording and restored automatically when you stop.",
+        "Запись рабочего стола": "Workspace recording",
+        "Виртуальный монитор · стол вернётся после остановки":
+            "Virtual monitor · workspace restored on stop",
+        "Остановить": "Stop",
         "Слушаю…": "Listening…",
         "Расшифровываю…": "Transcribing…",
         "voxtype не установлен": "voxtype is not installed",

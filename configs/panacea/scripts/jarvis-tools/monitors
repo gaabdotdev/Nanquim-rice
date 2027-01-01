@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Wrapper sobre monitors.sh list: monitores conectados em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "monitors.sh"), "list"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        items = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    monitors = []
+    if isinstance(items, list):
+        for m in items:
+            if not isinstance(m, dict):
+                continue
+            ws = m.get("activeWorkspace") or {}
+            try:
+                refresh = round(float(m.get("refreshRate")), 1)
+            except Exception:
+                refresh = None
+            monitors.append({
+                "name": m.get("name"),
+                "width": m.get("width"),
+                "height": m.get("height"),
+                "refresh_hz": refresh,
+                "x": m.get("x"),
+                "y": m.get("y"),
+                "scale": m.get("scale"),
+                "focused": m.get("focused"),
+                "disabled": m.get("disabled"),
+                "active_workspace": ws.get("id") if isinstance(ws, dict) else None,
+            })
+    print(json.dumps({
+        "available": True,
+        "count": len(monitors),
+        "monitors": monitors,
+    }, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

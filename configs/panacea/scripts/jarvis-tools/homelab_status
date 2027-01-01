@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Wrapper sobre homelab.sh hub: resumo do homelab em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "homelab.sh"), "hub"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    try:
+        d = json.loads(raw)
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    notes = {}
+    for sec in d.get("sections") or []:
+        if isinstance(sec, dict) and sec.get("id"):
+            if not sec.get("ok") or sec.get("id") in ("sys", "storage"):
+                notes[sec["id"]] = sec.get("hint")
+    print(json.dumps({
+        "available": True,
+        "hostname": d.get("hostname"),
+        "ssh": d.get("ssh"),
+        "docker": d.get("docker"),
+        "ollama": d.get("ollama"),
+        "failed_services": d.get("failed_services"),
+        "notes": notes,
+    }, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

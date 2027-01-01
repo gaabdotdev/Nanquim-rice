@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Wrapper mínimo sobre weather.sh: clima atual em JSON curto."""
+import json
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def flt(v):
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+
+def main():
+    raw = ""
+    try:
+        raw = subprocess.check_output(
+            ["bash", str(SCRIPTS / "weather.sh"), "", "", "metric", "en"],
+            text=True, stderr=subprocess.DEVNULL, timeout=4,
+        )
+    except Exception:
+        print(json.dumps({"available": False}, separators=(",", ":")))
+        return
+    data = {}
+    for line in raw.splitlines():
+        if "=" in line:
+            k, v = line.split("=", 1)
+            data[k.strip()] = v.strip()
+    if not data or "err" in data:
+        print(json.dumps({"available": False, "error": data.get("err")}, separators=(",", ":")))
+        return
+    print(json.dumps({
+        "available": True,
+        "city": data.get("city") or None,
+        "temp_c": flt(data.get("temp")),
+        "feels_c": flt(data.get("feels")),
+        "humidity_pct": flt(data.get("humidity")),
+        "pressure_hpa": flt(data.get("pressure")),
+        "wind": flt(data.get("wind")),
+        "clouds_pct": flt(data.get("clouds")),
+        "condition": data.get("cond") or None,
+        "desc": data.get("desc") or None,
+    }, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()

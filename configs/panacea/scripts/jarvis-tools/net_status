@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Wrapper sobre homelab.sh net + wifi.sh status: rede/Wi-Fi em JSON curto."""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent
+
+
+def run(cmd, timeout=4):
+    try:
+        return subprocess.check_output(
+            cmd, text=True, stderr=subprocess.DEVNULL, timeout=timeout,
+        ).strip()
+    except Exception:
+        return ""
+
+
+def main():
+    net = {}
+    raw_net = run(["bash", str(SCRIPTS / "homelab.sh"), "net"], timeout=4)
+    if raw_net:
+        try:
+            net = json.loads(raw_net)
+        except Exception:
+            net = {}
+
+    raw_wifi = run(["bash", str(SCRIPTS / "wifi.sh"), "status"], timeout=2)
+    wifi = {"available": False}
+    if raw_wifi:
+        parts = raw_wifi.split("|")
+        if len(parts) >= 3:
+            quality = None
+            try:
+                quality = int(float(parts[2]))
+            except Exception:
+                pass
+            wifi = {
+                "available": True,
+                "radio": parts[0] or None,
+                "ssid": parts[1] or None,
+                "quality_pct": quality,
+            }
+
+    ts = {"available": False}
+    if shutil.which("tailscale"):
+        raw_ts = run(["tailscale", "status", "--json"], timeout=2)
+        if raw_ts:
+            try:
+                data = json.loads(raw_ts)
+                self_node = data.get("Self", {})
+                ips = self_node.get("TailscaleIPs") or []
+                ts = {
+                    "available": True,
+                    "ip": ips[0] if ips else None,
+                    "online": bool(self_node.get("Online")),
+                    "state": data.get("BackendState"),
+                }
+            except Exception:
+                ts = {"available": False}
+
+    ip = net.get("ip")
+    if isinstance(ip, str) and "/" in ip:
+        ip = ip.split("/", 1)[0]
+    print(json.dumps({
+        "available": bool(net) or wifi.get("available", False),
+        "iface": net.get("iface"),
+        "ip": ip,
+        "state": net.get("state"),
+        "speed": net.get("speed"),
+        "internet": net.get("internet"),
+        "ssh": net.get("ssh"),
+        "wifi": wifi,
+        "tailscale": ts,
+    }, separators=(",", ":")))
+
+
+if __name__ == "__main__":
+    main()
